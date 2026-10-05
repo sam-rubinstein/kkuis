@@ -1,4 +1,4 @@
--- Bookshelf settings from Reddit_Message.txt, for settings/bookshelf/settings.lua.
+-- Bookshelf settings from the original Reddit setup post, for settings/bookshelf/settings.lua.
 -- Built for Bookshelf 5.3.1. Font faces are bare file names, resolved through
 -- KOReader's font dirs (koreader/fonts/*, /mnt/us/fonts).
 

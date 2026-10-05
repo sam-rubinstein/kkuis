@@ -94,7 +94,7 @@ local function sleep(_ctx)
     end)
 end
 
--- "Clean up" tile: patches/2-manga-cleanup.lua does the work.
+-- "Clean up" tile: 2-manga-cleanup.lua does the work.
 local function cleanup(_ctx)
     local Cleanup = package.loaded["kindle_ui_cleanup"]
     if Cleanup then Cleanup.cleanupFinished() end

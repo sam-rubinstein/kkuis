@@ -8,7 +8,7 @@ downloaded by the home server, and read from one catalog.
 | On the Kindle | Talks to | Does |
 |---|---|---|
 | **Shelfmark** tab | Shelfmark | Search a book, the server downloads it into Grimmory |
-| **Suwayomi** tab (`plugins/manga.koplugin`) | Suwayomi-Server (+ Byparr) | Search manga across sources, the server downloads chapters into Grimmory |
+| **Suwayomi** tab (`kindle/plugins/manga.koplugin`) | Suwayomi-Server (+ Byparr) | Search manga across sources, the server downloads chapters into Grimmory |
 | **Catalog** tab | Grimmory (OPDS) | Browse and download anything in the library |
 | Progress sync | Grimmory | Reading position, matched by file |
 
@@ -23,7 +23,7 @@ and opens the next chapter. The home screen's last page has **Clean up**
 - PC: Windows PowerShell (`install.ps1`, bundled Lua), or bash with Lua 5.3+
   (`install.sh`, macOS/Linux/Git Bash).
 - Server: Shelfmark, Grimmory, Suwayomi-Server with Byparr. An Unraid
-  template for Suwayomi is in `unraid/`.
+  template for Suwayomi is in `server/unraid/`.
 
 ## Install
 
@@ -42,11 +42,13 @@ Settings files are backed up to `Backups/` before every change.
 
 - `install.ps1`, `install.sh`: the installers (same steps).
 - `recipes/`: settings merged into the Kindle's files by `tools/apply_settings.lua`.
-- `patches/`: KOReader user patches (Simple UI actions, manga filing and
+- `kindle/plugins/`: bundled KOReader plugins, including Shelfmark and manga.
+- `kindle/patches/`: KOReader user patches (Simple UI actions, manga filing and
   next chapter, clean up, frontlight Min button…).
-- `plugins/`: this project's plugins (Shelfmark, Suwayomi/manga).
-- `Assets/`: third-party plugins, fonts, icons, screensavers.
-- `autostart/`: optional KOReader start on boot.
+- `kindle/fonts/`, `kindle/icons/`, `kindle/screensavers/`: UI assets.
+- `kindle/autostart/`: optional KOReader start on boot.
+- `server/unraid/`: Suwayomi server template.
+- `tools/`: settings helper, SSH helper, and bundled Windows Lua.
 
 ## Not in the repo
 

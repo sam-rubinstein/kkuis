@@ -23,7 +23,7 @@
 # Leave a username empty to keep the login the Kindle already has.
 #
 # Needs Lua 5.3 or newer (lua5.4 from your package manager, or Homebrew's lua).
-# On Windows the bundled Lua/lua55.exe is used. Set LUA=/path/to/lua to pick one.
+# On Windows the bundled tools/lua/lua55.exe is used. Set LUA=/path/to/lua to pick one.
 #
 # Usage: ./install.sh [--drive PATH] [--dry-run] [--scale N]
 #   -d, --drive PATH  Kindle mount point, e.g. /Volumes/Kindle or /media/$USER/Kindle
@@ -37,7 +37,7 @@
 #                     server addresses saved in servers.local by an earlier run
 
 ROOT=$(cd "$(dirname "$0")" && pwd)
-ASSETS="$ROOT/Assets"
+KINDLE="$ROOT/kindle"   # everything that goes onto the Kindle
 APPLY="$ROOT/tools/apply_settings.lua"
 
 # KOReader version this setup was built and tested on.
@@ -89,7 +89,7 @@ find_lua() {
     if [ -n "$LUA" ]; then echo "$LUA"; return; fi
     case "$(uname -s)" in
         MINGW*|MSYS*|CYGWIN*)
-            if [ -x "$ROOT/Lua/lua55.exe" ]; then echo "$ROOT/Lua/lua55.exe"; return; fi ;;
+            if [ -x "$ROOT/tools/lua/lua55.exe" ]; then echo "$ROOT/tools/lua/lua55.exe"; return; fi ;;
     esac
     for l in lua5.5 lua55 lua5.4 lua54 lua5.3 lua53 lua; do
         if command -v "$l" >/dev/null 2>&1; then echo "$l"; return; fi
@@ -238,7 +238,7 @@ fi
 # Copies a folder's contents into another, skipping git files.
 copy_dir() {
     local from=$1 to=$2
-    if [ ! -d "$from" ]; then warn "Missing in Assets: $from"; return; fi
+    if [ ! -d "$from" ]; then warn "Missing: $from"; return; fi
     [ "$DRY_RUN" = 1 ] && return
     mkdir -p "$to" || fail "Copy failed: $from -> $to"
     if command -v rsync >/dev/null 2>&1; then
@@ -271,30 +271,13 @@ copy_files() {
 }
 
 step Plugins
-P="$ASSETS/Plugins"
-PLUGINS="simpleui|$P/Main/simpleui-2.7.5/simpleui.koplugin
-bookshelf|$P/Main/bookshelf.koplugin/bookshelf.koplugin
-storefront|$P/Main/storefront.koplugin/storefront.koplugin
-shortcutstoolbar|$P/Main/shortcutstoolbar-v0.0.2.koplugin/shortcutstoolbar.koplugin
-bookends|$P/Main/bookends.koplugin-v5.29.1/bookends.koplugin
-readinginsights|$P/Main/readinginsights.koplugin/readinginsights.koplugin
-annotationsviewer|$P/Main/annotationsviewer.koplugin
-annas|$P/Other/annas.koplugin-v0.2.3/annas.koplugin
-airplanemode|$P/Other/airplanemode-v2.0.0/airplanemode.koplugin
-floatingdictionary|$P/Other/floatingdictionary.koplugin/floatingdictionary.koplugin
-rebind|$P/Other/rebind.koplugin/rebind.koplugin
-glimpse|$P/Other/glimpse-v1.6.0.koplugin/glimpse.koplugin
-page_scrubber|$P/Other/page_scrubber.koplugin-v7.7.2/page_scrubber.koplugin
-readingstyle|$P/Other/readingstyle.koplugin/readingstyle.koplugin
-DoctorBattery|$P/Other/DoctorBattery.koplugin/DoctorBattery.koplugin
-shelfmark|$ROOT/plugins/shelfmark.koplugin
-manga|$ROOT/plugins/manga.koplugin"
-while IFS='|' read -r name src; do
-    copy_dir "$src" "$KO/plugins/$name.koplugin"
-    info "$name"
-done <<EOF
-$PLUGINS
-EOF
+# Every plugin in kindle/plugins, under the same folder name.
+for src in "$KINDLE"/plugins/*.koplugin; do
+    [ -d "$src" ] || continue
+    name=$(basename "$src")
+    copy_dir "$src" "$KO/plugins/$name"
+    info "${name%.koplugin}"
+done
 # Replaced by manga.koplugin (manga is downloaded by the home server now).
 for old in "$KO/plugins/rakuyomi.koplugin" "$KO/rakuyomi" "$KO/settings/suwayomi_thumbnails" \
            "$KO/plugins/suwayomi.koplugin" \
@@ -306,25 +289,31 @@ for old in "$KO/plugins/rakuyomi.koplugin" "$KO/rakuyomi" "$KO/settings/suwayomi
 done
 
 step Patches
-copy_files "$ASSETS/Patches" '*.lua' "$KO/patches";            n=$COPIED
-copy_files "$ASSETS/Patches" '*.lua.txt' "$KO/patches" '' .txt; n=$((n + COPIED))
-copy_files "$ROOT/patches" '*.lua' "$KO/patches";              n=$((n + COPIED))
-info "$n patches"
+copy_files "$KINDLE/patches" '*.lua' "$KO/patches"
+info "$COPIED patches"
 
 step Fonts
-copy_files "$ASSETS/Fonts/InclusiveSans" '*.otf' "$KO/fonts/inclusivesans"
-copy_files "$ASSETS/Fonts/chareink" 'ChareInk-*.ttf' "$KO/fonts/chareink"
-# Only the four Merriweather styles the setup uses.
-for style in Regular Bold Italic BoldItalic; do
-    copy_files "$ASSETS/Fonts/Merriweather/static" "Merriweather_24pt-$style.ttf" "$KO/fonts/merriweather"
+# Each folder in kindle/fonts becomes koreader/fonts/<folder>.
+families=
+for family in "$KINDLE"/fonts/*/; do
+    [ -d "$family" ] || continue
+    name=$(basename "$family")
+    found=0
+    for f in "$family"*.ttf "$family"*.otf; do
+        [ -f "$f" ] || continue
+        found=1
+        [ "$DRY_RUN" = 1 ] && continue
+        mkdir -p "$KO/fonts/$name" && cp "$f" "$KO/fonts/$name/" || fail "Copy failed: $f"
+    done
+    [ "$found" = 1 ] || warn "No fonts in $family"
+    families="${families:+$families, }$name"
 done
-copy_files "$ASSETS/Fonts/Caveat" '*.ttf' "$KO/fonts/caveat"
 # KOReader caches its font list; drop it so the new fonts are picked up.
 [ "$DRY_RUN" = 0 ] && rm -rf "$KO/cache/fontlist"
-info 'Inclusive Sans, Merriweather, ChareInk, Caveat'
+info "$families"
 
 step Icons
-I="$ASSETS/Icons"
+I="$KINDLE/icons"
 copy_files "$I/stroke10" '*.svg' "$KO/settings/simpleui/sui_icons" hg-
 copy_files "$I/stroke15" '*.svg' "$KO/icons/hugeicons15"
 copy_files "$I/white15"  '*.svg' "$KO/icons/hugeicons15w"
@@ -395,7 +384,7 @@ resize_image() {
 }
 
 copied=0 skipped=0 found=0
-for f in "$ASSETS"/Screensavers/*.png "$ASSETS"/Screensavers/*.jpg "$ASSETS"/Screensavers/*.jpeg; do
+for f in "$KINDLE"/screensavers/*.png "$KINDLE"/screensavers/*.jpg "$KINDLE"/screensavers/*.jpeg; do
     [ -f "$f" ] || continue
     found=$((found + 1))
     name=$(basename "$f"); name=${name%.*}
@@ -407,7 +396,7 @@ for f in "$ASSETS"/Screensavers/*.png "$ASSETS"/Screensavers/*.jpg "$ASSETS"/Scr
     resize_image "$f" "$dst" || fail "Couldn't copy screensaver $f"
 done
 if [ "$found" = 0 ]; then
-    info 'None in Assets/Screensavers'
+    info 'None in kindle/screensavers'
 elif [ -n "$RESIZER" ]; then
     info "$copied copied at ${WIDTH}x${HEIGHT}, $skipped already there"
 else
@@ -424,7 +413,7 @@ elif [ -f "$AUTOSTART_DST" ] && ! grep -q 'KOReader autostart' "$AUTOSTART_DST";
     warn "Autostart skipped: $AUTOSTART_DST is someone else's emergency script. Leaving it alone."
 else
     if [ "$DRY_RUN" = 0 ]; then
-        cp "$ROOT/autostart/emergency.sh" "$AUTOSTART_DST" || fail "Couldn't copy the autostart script."
+        cp "$KINDLE/autostart/emergency.sh" "$AUTOSTART_DST" || fail "Couldn't copy the autostart script."
     fi
     info 'KOReader starts after a reboot (delete emergency.sh on the Kindle to turn off)'
 fi

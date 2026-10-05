@@ -58,8 +58,8 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $Root   = $PSScriptRoot
-$Assets = Join-Path $Root 'Assets'
-$Lua    = Join-Path $Root 'Lua\lua55.exe'
+$Kindle = Join-Path $Root 'kindle'   # everything that goes onto the Kindle
+$Lua    = Join-Path $Root 'tools\lua\lua55.exe'
 $Apply  = Join-Path $Root 'tools\apply_settings.lua'
 
 # KOReader version this setup was built and tested on.
@@ -170,7 +170,7 @@ if (-not $DryRun) {
 # ── Copy files ──────────────────────────────────────────────────────────────
 
 function Copy-Dir($from, $to) {
-    if (-not (Test-Path $from)) { Warn "Missing in Assets: $from"; return }
+    if (-not (Test-Path $from)) { Warn "Missing: $from"; return }
     $flags = @('/E', '/XD', '.git', '.github', '/XF', '.gitignore', '/NFL', '/NDL', '/NJH', '/NJS', '/NP', '/R:1', '/W:1')
     if ($DryRun) { $flags += '/L' }
     robocopy $from $to @flags | Out-Null
@@ -189,29 +189,10 @@ function Copy-Files($fromDir, $pattern, $toDir, [scriptblock]$rename) {
 }
 
 Step 'Plugins'
-$P = "$Assets\Plugins"
-$plugins = [ordered]@{
-    'simpleui'           = "$P\Main\simpleui-2.7.5\simpleui.koplugin"
-    'bookshelf'          = "$P\Main\bookshelf.koplugin\bookshelf.koplugin"
-    'storefront'         = "$P\Main\storefront.koplugin\storefront.koplugin"
-    'shortcutstoolbar'   = "$P\Main\shortcutstoolbar-v0.0.2.koplugin\shortcutstoolbar.koplugin"
-    'bookends'           = "$P\Main\bookends.koplugin-v5.29.1\bookends.koplugin"
-    'readinginsights'    = "$P\Main\readinginsights.koplugin\readinginsights.koplugin"
-    'annotationsviewer'  = "$P\Main\annotationsviewer.koplugin"
-    'annas'              = "$P\Other\annas.koplugin-v0.2.3\annas.koplugin"
-    'airplanemode'       = "$P\Other\airplanemode-v2.0.0\airplanemode.koplugin"
-    'floatingdictionary' = "$P\Other\floatingdictionary.koplugin\floatingdictionary.koplugin"
-    'rebind'             = "$P\Other\rebind.koplugin\rebind.koplugin"
-    'glimpse'            = "$P\Other\glimpse-v1.6.0.koplugin\glimpse.koplugin"
-    'page_scrubber'      = "$P\Other\page_scrubber.koplugin-v7.7.2\page_scrubber.koplugin"
-    'readingstyle'       = "$P\Other\readingstyle.koplugin\readingstyle.koplugin"
-    'DoctorBattery'      = "$P\Other\DoctorBattery.koplugin\DoctorBattery.koplugin"
-    'shelfmark'          = "$Root\plugins\shelfmark.koplugin"
-    'manga'              = "$Root\plugins\manga.koplugin"
-}
-foreach ($name in $plugins.Keys) {
-    Copy-Dir $plugins[$name] "$KO\plugins\$name.koplugin"
-    Info "$name"
+# Every plugin in kindle\plugins, under the same folder name.
+foreach ($plugin in @(Get-ChildItem "$Kindle\plugins" -Directory -Filter '*.koplugin' | Sort-Object Name)) {
+    Copy-Dir $plugin.FullName "$KO\plugins\$($plugin.Name)"
+    Info ($plugin.Name -replace '\.koplugin$', '')
 }
 # Replaced by manga.koplugin (manga is downloaded by the home server now).
 $retired = @(
@@ -230,25 +211,26 @@ foreach ($old in $retired) {
 }
 
 Step 'Patches'
-$n1 = Copy-Files "$Assets\Patches" '*.lua' "$KO\patches"
-$n2 = Copy-Files "$Assets\Patches" '*.lua.txt' "$KO\patches" { param($n) $n -replace '\.txt$', '' }
-$n3 = Copy-Files "$Root\patches" '*.lua' "$KO\patches"
-Info "$($n1 + $n2 + $n3) patches"
+$n = Copy-Files "$Kindle\patches" '*.lua' "$KO\patches"
+Info "$n patches"
 
 Step 'Fonts'
-$null = Copy-Files "$Assets\Fonts\InclusiveSans" '*.otf' "$KO\fonts\inclusivesans"
-$null = Copy-Files "$Assets\Fonts\chareink" 'ChareInk-*.ttf' "$KO\fonts\chareink"
-# Only the four Merriweather styles the setup uses.
-foreach ($style in @('Regular', 'Bold', 'Italic', 'BoldItalic')) {
-    $null = Copy-Files "$Assets\Fonts\Merriweather\static" "Merriweather_24pt-$style.ttf" "$KO\fonts\merriweather"
+# Each folder in kindle\fonts becomes koreader\fonts\<folder>.
+$families = @(Get-ChildItem "$Kindle\fonts" -Directory | Sort-Object Name)
+foreach ($family in $families) {
+    $fonts = @(Get-ChildItem $family.FullName -File | Where-Object { $_.Extension -match '^\.(ttf|otf)$' })
+    if ($fonts.Count -eq 0) { Warn "No fonts in $($family.FullName)"; continue }
+    if (-not $DryRun) {
+        New-Item -ItemType Directory -Force "$KO\fonts\$($family.Name)" | Out-Null
+        foreach ($f in $fonts) { Copy-Item $f.FullName "$KO\fonts\$($family.Name)\$($f.Name)" -Force }
+    }
 }
-$null = Copy-Files "$Assets\Fonts\Caveat" '*.ttf' "$KO\fonts\caveat"
 # KOReader caches its font list; drop it so the new fonts are picked up.
 if (-not $DryRun -and (Test-Path "$KO\cache\fontlist")) { Remove-Item "$KO\cache\fontlist" -Recurse -Force }
-Info 'Inclusive Sans, Merriweather, ChareInk, Caveat'
+Info (($families | ForEach-Object Name) -join ', ')
 
 Step 'Icons'
-$I = "$Assets\Icons"
+$I = "$Kindle\icons"
 $null = Copy-Files "$I\stroke10" '*.svg' "$KO\settings\simpleui\sui_icons" { param($n) "hg-$n" }
 $null = Copy-Files "$I\stroke15" '*.svg' "$KO\icons\hugeicons15"
 $null = Copy-Files "$I\white15"  '*.svg' "$KO\icons\hugeicons15w"
@@ -283,10 +265,10 @@ foreach ($d in @("$K\.books", "$K\.screensavers")) {
 # Kindle out of memory. Images already on the Kindle are skipped unless the
 # source is newer.
 Step 'Screensavers'
-$ssFiles = @(Get-ChildItem "$Assets\Screensavers" -File -ErrorAction SilentlyContinue |
+$ssFiles = @(Get-ChildItem "$Kindle\screensavers" -File -ErrorAction SilentlyContinue |
     Where-Object { $_.Extension -match '^\.(png|jpe?g)$' })
 if ($ssFiles.Count -eq 0) {
-    Info 'None in Assets\Screensavers'
+    Info 'None in kindle\screensavers'
 } else {
     Add-Type -AssemblyName System.Drawing
     $copied = 0; $skipped = 0
@@ -315,7 +297,7 @@ if ($ssFiles.Count -eq 0) {
 
 # KOReader autostart: the jailbreak runs /mnt/us/emergency.sh on every boot.
 Step 'Autostart'
-$autostartSrc = "$Root\autostart\emergency.sh"
+$autostartSrc = "$Kindle\autostart\emergency.sh"
 $autostartDst = "$K\emergency.sh"
 if ($NoAutostart) {
     Info 'Skipped (-NoAutostart)'

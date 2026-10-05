@@ -1,4 +1,4 @@
--- patches/2-column-separator.lua
+-- 2-column-separator.lua
 -- Draws a vertical separator line between the two columns in two-column mode.
 --
 -- INSTALL: place this file in "<koreader_dir>/patches/" folder and restart KOReader.

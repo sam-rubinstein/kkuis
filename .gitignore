@@ -6,34 +6,13 @@ servers.local
 tools/kssh.local
 *.local
 
-# ── Reference material (not needed to install) ──────────────────────────────
-Reddit_Message.txt
-Reddit_Images/
-Screens/
-Mapping/
-KPP_Patch/
-Claude_export_*.json
-testepub.epub
-
-# ── Downloaded assets the installer doesn't use ─────────────────────────────
-# FS Me: the original setup's UI font, commercial; Inclusive Sans replaces it.
-Assets/Fonts/FSME/
-Assets/Plugins/Other/appstore.koplugin/
-Assets/Plugins/Other/audiobook-koplugin-*/
-Assets/Plugins/Other/backgammon.koplugin/
-Assets/Plugins/Other/batterygraph.koplugin/
-Assets/Plugins/Other/filebrowserplus.koplugin-*/
-Assets/Plugins/Other/foot-cream-*.koplugin/
-Assets/Plugins/Other/kinamp/
-Assets/Plugins/Other/opds_plus.koplugin/
-Assets/Plugins/Other/simpleui_ext.koplugin/
-# Merriweather: only the four 24pt static styles are installed.
-Assets/Fonts/Merriweather/*.ttf
-Assets/Fonts/Merriweather/static/*
-!Assets/Fonts/Merriweather/static/Merriweather_24pt-Regular.ttf
-!Assets/Fonts/Merriweather/static/Merriweather_24pt-Bold.ttf
-!Assets/Fonts/Merriweather/static/Merriweather_24pt-Italic.ttf
-!Assets/Fonts/Merriweather/static/Merriweather_24pt-BoldItalic.ttf
+# ── Kept locally, not part of the project ───────────────────────────────────
+# Plugins and fonts downloaded but not installed (FS Me: the original setup's
+# commercial UI font, replaced by Inclusive Sans).
+unused/
+# The Reddit post this setup recreates, screenshots, settings mapping notes,
+# other projects and exports.
+reference/
 
 # ── OS and editor clutter ───────────────────────────────────────────────────
 Thumbs.db
@@ -45,3 +24,10 @@ desktop.ini
 *.swp
 .vscode/
 .idea/
+
+# AI
+.claude/
+.codex/
+.opencode/
+AGENTS.md
+CLAUDE.md

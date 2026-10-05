@@ -1,4 +1,4 @@
--- Reading Insights fonts and Shortcuts Toolbar from Reddit_Message.txt.
+-- Reading Insights fonts and Shortcuts Toolbar from the original Reddit setup post.
 -- Both plugins keep their settings in settings.reader.lua.
 
 -- Inclusive Sans (free, OFL) stands in for the post's FS Me. It stops at Bold,
@@ -33,7 +33,7 @@ end
 
 -- ── Shortcuts Toolbar (reader) ──────────────────────────────────────────
 -- Shortcuts for plugins not installed (Tarot, KOReader Remote, BatteryGraph)
--- are left out. DoctorBattery's action comes from patches/2-doctorbattery-action.lua.
+-- are left out. DoctorBattery's action comes from kindle/patches/2-doctorbattery-action.lua.
 local shortcuts = {
     { key = "cs_home",        name = "Home",             icon = "home-12",
       action = "simpleui_go_homescreen",        label = "Simple UI: Go to Homescreen" },

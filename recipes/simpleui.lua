@@ -1,4 +1,4 @@
--- Simple UI settings from Reddit_Message.txt, for settings/simpleui/sui_settings.lua.
+-- Simple UI settings from the original Reddit setup post, for settings/simpleui/sui_settings.lua.
 -- Built for Simple UI 2.7.5. The file is rebuilt from scratch so leftovers from
 -- earlier restores don't change the look; only bookkeeping flags are kept.
 
@@ -111,7 +111,7 @@ local set = {
 
     -- Quick Actions Row 1
     [HS .. QA_ROW .. "_enabled"] = true,
-    -- "open_bookshelf" (Library tile opens Bookshelf) comes from patches/2-sui-extra-actions.lua
+    -- "open_bookshelf" (Library tile opens Bookshelf) comes from kindle/patches/2-sui-extra-actions.lua
     [HS .. "qa_" .. QA_ROW .. "_items"] = { "collections", "favorites", "history",
                                             "open_bookshelf", "stats_calendar", "browse_tags" },
     [HS .. QA_ROW .. "_scale"] = 110,
@@ -120,7 +120,7 @@ local set = {
 
     -- Quick Actions Row 2 (not in the post): Clean up (finished books and
     -- chapters), Insights (was a nav tab) and DoctorBattery. All three come
-    -- from patches/2-sui-extra-actions.lua.
+    -- from kindle/patches/2-sui-extra-actions.lua.
     [HS .. QA_ROW2 .. "_enabled"] = true,
     [HS .. "qa_" .. QA_ROW2 .. "_items"] = { "kui_cleanup", "kui_insights", "kui_battery" },
     [HS .. QA_ROW2 .. "_scale"] = 110,
@@ -146,7 +146,7 @@ local set = {
 
     simpleui_bar_enabled = true,
     -- Bookshelf, Suwayomi, Home, Shelfmark, Catalog, Power
-    -- (Suwayomi replaces the post's Rakuyomi: plugins/manga.koplugin asks the
+    -- (Suwayomi replaces the post's Rakuyomi: kindle/plugins/manga.koplugin asks the
     -- home server to download manga, like Shelfmark does for books)
     -- (Shelfmark from shelfmark.koplugin is not in the post)
     -- (Catalog, KOReader's OPDS catalog for Grimmory, replaces the post's Insights)
@@ -164,7 +164,7 @@ local set = {
 
     -- Own layout (replaces the post's): Close book, Library (Bookshelf), Home,
     -- Airplane mode, Night mode, Sleep. close_book / open_bookshelf /
-    -- airplane_toggle / sleep come from patches/2-sui-extra-actions.lua; airplane
+    -- airplane_toggle / sleep come from kindle/patches/2-sui-extra-actions.lua; airplane
     -- mode needs airplanemode.koplugin. "homescreen" is Simple UI's built-in Home.
     simpleui_qs_bar_enabled = true,
     simpleui_qs_bar_slots = { "close_book", "open_bookshelf", "homescreen", "airplane_toggle",
@@ -240,6 +240,6 @@ return {
         "simpleui_settings_migrated_v8", "simpleui_updater_auto_check",
     },
     set = set,
-    -- Old custom actions replaced by patches/2-sui-extra-actions.lua.
+    -- Old custom actions replaced by kindle/patches/2-sui-extra-actions.lua.
     del = { "simpleui_qa_custom_qa_5", "simpleui_qa_custom_qa_6" },
 }

@@ -1,4 +1,4 @@
--- Bookends settings from Reddit_Message.txt ("Also easy" manual setup),
+-- Bookends settings from the original Reddit setup post ("Also easy" manual setup),
 -- for settings/bookends.lua. Built for Bookends 5.29.1 (schema 5).
 -- Page number bottom-left on odd pages, bottom-right on even pages, plus a
 -- thin full-width book progress bar along the bottom edge.

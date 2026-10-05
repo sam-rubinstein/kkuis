@@ -1,4 +1,4 @@
--- KOReader core settings from Reddit_Message.txt, for settings.reader.lua.
+-- KOReader core settings from the original Reddit setup post, for settings.reader.lua.
 
 return {
     set = {
@@ -8,7 +8,7 @@ return {
         home_dir = "/mnt/us/.books",
 
         -- Reaching the end of a book marks it finished, so the home screen's
-        -- Clean up tile (patches/2-manga-cleanup.lua) can find it. The usual
+        -- Clean up tile (kindle/patches/2-manga-cleanup.lua) can find it. The usual
         -- end-of-book choices still show.
         end_document_auto_mark = true,
 
@@ -33,7 +33,7 @@ return {
         -- Screen ▸ Rotation ▸ Lock auto rotation
         lock_rotation = true,
 
-        -- UI font (option added by patches/2--ui-font.lua); crengine family name.
+        -- UI font (option added by kindle/patches/2--ui-font.lua); crengine family name.
         -- Inclusive Sans (free, OFL) stands in for the post's FS Me (commercial).
         ui_font_name = "Inclusive Sans",
 
@@ -52,7 +52,7 @@ return {
         larger_tap_area_to_follow_links = true,
         footnote_link_in_popup = true,
 
-        -- Sleep screen: dual-state (patches/2-dual-state-screensaver-mode.lua).
+        -- Sleep screen: dual-state (kindle/patches/2-dual-state-screensaver-mode.lua).
         -- Home and reading: random image from screensaver_dir (the post used the
         -- book cover while reading). The images are transparent overlays, and
         -- background "none" draws them over the page or home screen instead of
