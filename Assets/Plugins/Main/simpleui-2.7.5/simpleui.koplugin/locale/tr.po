@@ -1,0 +1,5631 @@
+# Simple UI — KOReader plugin
+# Turkish Translation
+# Safa Burak Erenkara <safaburak@gmail.com>, 2026.
+# Ayberk Tepeli <ayberktepeli55@gmail.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: simpleui\n"
+"POT-Creation-Date: 2026-09-30 10:39\n"
+"PO-Revision-Date: 2026-05-20 16:46+0300\n"
+"Last-Translator: Ayberk Tepeli <ayberktepeli55@gmail.com>\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: modules/module_reading_goals.lua:1358
+msgid "  Set Goal  (%d hr/month)"
+msgstr "  Hedef Belirle  (%d sa/ay)"
+
+#: modules/module_reading_goals.lua:1378
+msgid "  Set Goal  (%d min/day)"
+msgstr "  Hedef Belirle  (%d dk/gün)"
+
+#: modules/module_reading_goals.lua:1338
+msgid "  Set Goal  (%s)"
+msgstr "  Hedef Belirle  (%s)"
+
+#: modules/module_reading_goals.lua:1357 modules/module_reading_goals.lua:1377
+msgid "  Set Goal  (disabled)"
+msgstr "  Hedef Belirle  (devre dışı)"
+
+#: modules/module_coverdeck.lua:110 modules/module_currently.lua:367
+msgid " et al."
+msgstr " ve ark."
+
+#: engines/sui_book_grid.lua:495 features/library/sui_foldercovers.lua:1249
+msgid " p."
+msgstr " s."
+
+#: modules/module_feat_coll.lua:169 modules/module_tbr.lua:307
+msgid "% Read (ascending)"
+msgstr "% Okundu (artan)"
+
+#: modules/module_feat_coll.lua:170 modules/module_tbr.lua:308
+msgid "% Read (descending)"
+msgstr "% Okundu (azalan)"
+
+#: modules/module_heatmap.lua:225
+msgid "%1 weeks"
+msgstr "%1 hafta"
+
+#: engines/sui_book_grid.lua:1841 engines/sui_book_grid.lua:1846
+msgid "%1 × %2"
+msgstr "%1 × %2"
+
+#: features/sui_backup.lua:666
+#, fuzzy
+msgid "%d files (%s)"
+msgstr "Modüller  (%d)"
+
+#: modules/module_reading_goals.lua:1457
+msgid "%d hr/month"
+msgstr "%d sa/ay"
+
+#: modules/module_reading_goals.lua:1472
+msgid "%d min/day"
+msgstr "%d dk/gün"
+
+#: features/sui_backup.lua:664
+#, fuzzy
+msgid "%d settings"
+msgstr "Ayarlar"
+
+#: engines/sui_book_grid.lua:904
+msgid "%d%%"
+msgstr "%%%d"
+
+#: modules/module_coverdeck.lua:1026 modules/module_new_books.lua:138
+#: modules/module_currently.lua:873 modules/module_currently.lua:882
+#: engines/sui_book_grid.lua:963 engines/sui_book_grid.lua:975
+msgid "%d%% Read"
+msgstr "%%%d Okundu"
+
+#: screens/sui_stats_windows.lua:3419
+msgid "%d/%d days · %d/%d min to next freeze"
+msgstr "%d/%d gün · sonraki dondurmaya %d/%d dk"
+
+#: modules/module_currently.lua:978
+msgid "%s left"
+msgstr "%s kaldı"
+
+#: modules/module_reading_goals.lua:854 modules/module_reading_goals.lua:874
+#: modules/module_coverdeck.lua:1031 modules/module_currently.lua:916
+#: modules/module_currently.lua:917 modules/module_currently.lua:976
+#: modules/module_currently.lua:990
+msgid "%s read"
+msgstr "%s okundu"
+
+#: modules/module_coverdeck.lua:1037 modules/module_currently.lua:939
+#: modules/module_currently.lua:943
+msgid "%s remaining"
+msgstr "%s kaldı"
+
+#: modules/module_reading_stats.lua:436 modules/module_quick_actions.lua:507
+msgid "(%d/%d — at limit)"
+msgstr "(%d/%d — sınırda)"
+
+#: modules/module_feat_coll.lua:95
+msgid "(collection not found)"
+msgstr "(koleksiyon bulunamadı)"
+
+#: screens/sui_menu.lua:2352
+msgid ""
+"0% transparent, 100% solid. Applies to the native page bar in Library, "
+"History, Collections and similar screens."
+msgstr ""
+
+#: screens/sui_menu.lua:2334
+msgid ""
+"0% transparent, 100% solid. Rounded background behind title bar buttons "
+"(back, search, menu, …)."
+msgstr ""
+
+#: infra/sui_config.lua:1170
+msgid ""
+"0% transparent, 100% solid. Values in between add a scrim over the wallpaper."
+msgstr ""
+
+#: modules/module_collections.lua:1347
+msgid "4-Cover Grid"
+msgstr "4 Kapaklı Izgara"
+
+#: screens/sui_menu.lua:2907
+msgid "4-Cover Grid (Mosaic View Only)"
+msgstr "4 Kapaklı Izgara (Yalnızca Mozaik Görünümü)"
+
+#: screens/sui_stats_windows.lua:3094
+msgid ""
+"A freeze can only bridge a single missed day right after an active one — "
+"yesterday doesn't qualify."
+msgstr ""
+"Bir dondurma yalnızca aktif bir günden hemen sonra tek bir kaçırılan günü "
+"kapatabilir — dün buna uymuyor."
+
+#: features/sui_presets.lua:941 features/sui_presets.lua:1027
+#: screens/sui_menu.lua:4103 screens/sui_menu.lua:4188
+msgid "A preset named \"%s\" already exists."
+msgstr "\"%s\" adlı bir ön ayar zaten var."
+
+#: features/sui_presets.lua:882 screens/sui_menu.lua:4049
+msgid ""
+"A preset named \"%s\" already exists.\n"
+"Overwrite it?"
+msgstr ""
+"\"%s\" adlı bir ön ayar zaten var.\n"
+"Üzerine yazılsın mı?"
+
+#: screens/sui_menu.lua:1056 screens/sui_menu.lua:1333
+msgid ""
+"A restart is required to apply the new bar size across all layouts.\n"
+"\n"
+"Restart now?"
+msgstr ""
+"Yeni çubuk boyutunu tüm düzenlerde uygulamak için yeniden başlatma "
+"gerekiyor.\n"
+"\n"
+"Şimdi yeniden başlatılsın mı?"
+
+#: screens/sui_menu.lua:4359
+msgid ""
+"A restart is required to apply the new text size everywhere.\n"
+"\n"
+"Restart now?"
+msgstr ""
+"Yeni metin boyutunu her yerde uygulamak için yeniden başlatma gerekiyor.\n"
+"\n"
+"Şimdi yeniden başlatılsın mı?"
+
+#: _meta.lua:6
+msgid "A simple UI for KOReader"
+msgstr ""
+
+#: screens/sui_stats_windows.lua:2694
+msgid "ALL TIME"
+msgstr "TÜM ZAMANLAR"
+
+#: screens/sui_menu.lua:4612 screens/sui_settings_window.lua:365
+#: screens/sui_settings_window.lua:1086
+msgid "About"
+msgstr "Hakkında"
+
+#: features/sui_quickactions.lua:2509 features/sui_quickactions.lua:2555
+msgid "Action"
+msgstr "Eylem"
+
+#: modules/module_action_list.lua:219
+msgid "Action List"
+msgstr "Eylem Listesi"
+
+#: features/sui_quickactions.lua:2759
+msgid "Action Type"
+msgstr "Eylem Türü"
+
+#: features/sui_quickactions.lua:1216
+msgid "Action error: %s"
+msgstr "Eylem hatası: %s"
+
+#: features/sui_quickactions.lua:2531
+msgid "Action name…"
+msgstr "Eylem adı…"
+
+#: features/sui_quickactions.lua:1209
+msgid "Action not available: %s"
+msgstr "Eylem kullanılamıyor: %s"
+
+#: screens/sui_quicksettings_bar.lua:1181
+#: screens/sui_quicksettings_bar.lua:1206
+msgid "Add Action"
+msgstr "Eylem Ekle"
+
+#: screens/sui_menu.lua:1607 screens/sui_menu.lua:1645
+msgid "Add Button"
+msgstr "Düğme Ekle"
+
+#: modules/module_action_list.lua:390 modules/module_action_list.lua:420
+#: modules/module_reading_stats.lua:803 modules/module_reading_stats.lua:832
+#: modules/module_reading_goals.lua:1403 modules/module_reading_goals.lua:1432
+#: modules/module_coverdeck.lua:1480 modules/module_coverdeck.lua:1502
+#: modules/module_coverdeck.lua:1617 modules/module_coverdeck.lua:1635
+#: modules/module_currently.lua:1687 modules/module_currently.lua:1734
+#: modules/module_quick_actions.lua:461 modules/module_quick_actions.lua:491
+#: engines/sui_screen_engine.lua:2173 engines/sui_window.lua:869
+#: screens/sui_menu.lua:978 screens/sui_menu.lua:1015 screens/sui_menu.lua:1207
+#: screens/sui_menu.lua:1247 screens/sui_menu.lua:2043
+#: screens/sui_menu.lua:2073 screens/sui_quicksettings_bar.lua:991
+#: screens/sui_settings_window.lua:1094
+msgid "Add Item"
+msgstr "Öğe Ekle"
+
+#: screens/sui_settings_window.lua:1091 screens/sui_settings_window.lua:1234
+msgid "Add Module"
+msgstr "Modül Ekle"
+
+#: screens/sui_settings_window.lua:1197
+msgid "Add Page"
+msgstr "Sayfa Ekle"
+
+#: modules/module_action_list.lua:301 modules/module_quick_actions.lua:366
+#: screens/sui_menu.lua:1963 screens/sui_quicksettings_bar.lua:1059
+msgid "Add at least 2 actions to arrange."
+msgstr "Düzenlemek için en az 2 eylem ekleyin."
+
+#: modules/module_feat_coll.lua:217 modules/module_tbr.lua:363
+msgid "Add at least 2 books to arrange."
+msgstr "Düzenlemek için en az 2 kitap ekleyin."
+
+#: modules/module_reading_stats.lua:752
+msgid "Add at least 2 stats to arrange."
+msgstr "Düzenlemek için en az 2 istatistik ekleyin."
+
+#: modules/module_tbr.lua:589
+msgid "Add to To Be Read"
+msgstr "Okunacaklar Listesine Ekle"
+
+#: modules/module_quote.lua:1564 modules/module_action_list.lua:473
+#: modules/module_reading_stats.lua:908 modules/module_clock.lua:1227
+#: modules/module_quick_actions.lua:675
+msgid "Alignment"
+msgstr "Hizalama"
+
+#: engines/sui_window.lua:3428 screens/sui_settings_window.lua:856
+msgid "All items have already been added."
+msgstr "Tüm öğeler zaten eklendi."
+
+#: screens/sui_settings_window.lua:834
+msgid "All modules have already been added."
+msgstr "Tüm modüller zaten eklendi."
+
+#: features/sui_quickactions.lua:3539
+msgid "All recent books are finished."
+msgstr "Tüm son kitaplar bitirildi."
+
+#: modules/module_reading_stats.lua:138
+msgid "All time — Books"
+msgstr "Tüm zamanlar — Kitaplar"
+
+#: modules/module_reading_stats.lua:137
+msgid "All time — Time"
+msgstr "Tüm zamanlar — Süre"
+
+#: screens/sui_menu.lua:2577
+msgid "Always"
+msgstr "Her zaman"
+
+#: modules/module_clock.lua:1199 modules/module_clock.lua:1218
+msgid "Analogue"
+msgstr "Analog"
+
+#: modules/module_reading_goals.lua:1325 modules/module_reading_goals.lua:1391
+#: modules/module_reading_goals.lua:1428 modules/module_reading_goals.lua:1445
+msgid "Annual Goal"
+msgstr "Yıllık Hedef"
+
+#: modules/module_reading_goals.lua:762
+msgid "Annual Reading Goal"
+msgstr "Yıllık Okuma Hedefi"
+
+#: modules/module_heatmap.lua:358 modules/module_reading_goals.lua:1541
+#: modules/module_currently.lua:1980 modules/module_quick_actions.lua:602
+#: engines/sui_book_grid.lua:1888 features/sui_module_chrome.lua:221
+#: features/sui_module_chrome.lua:224 features/sui_module_chrome.lua:268
+#: screens/sui_menu.lua:1823 screens/sui_menu.lua:1826
+msgid "Appearance"
+msgstr "Görünüm"
+
+#: features/sui_backup.lua:104
+#, fuzzy
+msgid "Appearance & Style"
+msgstr "Görünüm"
+
+#: modules/module_clock.lua:1271 infra/sui_config.lua:1131
+#: infra/sui_config.lua:1179 infra/sui_config.lua:1213
+#: infra/sui_config.lua:1328 infra/sui_config.lua:1401
+#: screens/sui_menu.lua:1040 screens/sui_menu.lua:1317
+#: screens/sui_menu.lua:2423 screens/sui_menu.lua:2495
+#: screens/sui_menu.lua:2527 screens/sui_menu.lua:2955
+#: screens/sui_menu.lua:3316 screens/sui_menu.lua:4353
+msgid "Apply"
+msgstr "Uygula"
+
+#: infra/sui_core.lua:1125
+#, fuzzy
+msgid "Applying preset…"
+msgstr "Paleti Uygula…"
+
+#: engines/sui_heatmap_widgets.lua:87
+msgid "Apr"
+msgstr "Nis"
+
+#: modules/module_clock.lua:61 screens/sui_stats_windows.lua:2815
+msgid "April"
+msgstr "Nisan"
+
+#: modules/module_feat_coll.lua:204 modules/module_feat_coll.lua:278
+#: modules/module_feat_coll.lua:297 modules/module_tbr.lua:352
+#: modules/module_tbr.lua:424 modules/module_tbr.lua:447
+msgid "Arrange"
+msgstr "Düzenle"
+
+#: modules/module_action_list.lua:321 modules/module_quick_actions.lua:384
+#: screens/sui_menu.lua:1967
+msgid "Arrange %s"
+msgstr "%s Düzenle"
+
+#: screens/sui_menu.lua:1563 screens/sui_menu.lua:1570
+#: screens/sui_menu.lua:1747 screens/sui_menu.lua:1762
+msgid "Arrange Buttons"
+msgstr "Düğmeleri Düzenle"
+
+#: modules/module_feat_coll.lua:212 modules/module_feat_coll.lua:246
+msgid "Arrange Collection"
+msgstr "Koleksiyonu Düzenle"
+
+#: modules/module_action_list.lua:294 modules/module_coverdeck.lua:1557
+#: modules/module_coverdeck.lua:1563 modules/module_currently.lua:1560
+#: modules/module_currently.lua:1603 modules/module_quick_actions.lua:359
+#: engines/sui_screen_engine.lua:2172 screens/sui_menu.lua:694
+#: screens/sui_menu.lua:761 screens/sui_menu.lua:768 screens/sui_menu.lua:1957
+#: screens/sui_topbar.lua:586 screens/sui_bottombar.lua:930
+#: screens/sui_quicksettings_bar.lua:990 screens/sui_quicksettings_bar.lua:1051
+#: screens/sui_settings_window.lua:1115
+msgid "Arrange Items"
+msgstr "Öğeleri Düzenle"
+
+#: screens/sui_quicksettings_bar.lua:1075
+msgid "Arrange Quick Settings"
+msgstr "Hızlı Ayarları Düzenle"
+
+#: modules/module_reading_stats.lua:763
+msgid "Arrange Reading Stats"
+msgstr "Okuma İstatistiklerini Düzenle"
+
+#: modules/module_coverdeck.lua:1578
+msgid "Arrange Statistics"
+msgstr "İstatistikleri Düzenle"
+
+#: screens/sui_menu.lua:306 screens/sui_menu.lua:324
+msgid "Arrange Tabs"
+msgstr "Sekmeleri Düzenle"
+
+#: modules/module_tbr.lua:357 modules/module_tbr.lua:394
+msgid "Arrange To Be Read List"
+msgstr "Okunacaklar Listesini Düzenle"
+
+#: features/sui_presets.lua:141
+msgid "At a Glance"
+msgstr "Bir Bakışta"
+
+#: engines/sui_heatmap_widgets.lua:88
+msgid "Aug"
+msgstr "Ağu"
+
+#: modules/module_clock.lua:62 screens/sui_stats_windows.lua:2816
+msgid "August"
+msgstr "Ağustos"
+
+#: modules/module_quote.lua:1591 modules/module_coverdeck.lua:156
+#: modules/module_coverdeck.lua:1653 modules/module_currently.lua:300
+#: modules/module_currently.lua:1969
+msgid "Author"
+msgstr "Yazar"
+
+#: modules/module_library.lua:213 modules/module_feat_coll.lua:168
+#: modules/module_tbr.lua:306
+msgid "Author (A–Z)"
+msgstr "Yazar (A-Z)"
+
+#: screens/sui_menu.lua:4415
+msgid "Author: %s"
+msgstr "Yazar: %s"
+
+#: features/sui_quickactions.lua:1004 infra/sui_config.lua:133
+#: features/library/sui_library_browse.lua:58
+msgid "Authors"
+msgstr "Yazarlar"
+
+#: modules/module_collections.lua:1356 screens/sui_menu.lua:2918
+msgid "Auto (Single ↔ 4-Cover Grid)"
+msgstr "Otomatik (Tek ↔ 4 Kapaklı Izgara)"
+
+#: modules/module_collections.lua:339 features/library/sui_group_actions.lua:51
+msgid "Auto (first book)"
+msgstr "Otomatik (ilk kitap)"
+
+#: screens/sui_menu.lua:2384
+msgid "Auto-rotate"
+msgstr "Otomatik döndür"
+
+#: screens/sui_menu.lua:4420
+msgid "Automatic Update Check"
+msgstr "Otomatik Güncelleme Denetimi"
+
+#: screens/sui_stats_windows.lua:1205 screens/sui_stats_windows.lua:2410
+#: screens/sui_stats_windows.lua:3879
+msgid "Average per day"
+msgstr "Günlük ortalama"
+
+#: screens/sui_stats_windows.lua:1207 screens/sui_stats_windows.lua:3881
+msgid "Average per page"
+msgstr "Sayfa başına ortalama"
+
+#: screens/sui_titlebar.lua:103 screens/sui_titlebar.lua:109
+msgid "Back"
+msgstr "Geri"
+
+#: features/sui_style.lua:93
+msgid "Back Button"
+msgstr "Geri Düğmesi"
+
+#: features/sui_module_chrome.lua:201 features/sui_module_chrome.lua:245
+#: features/sui_module_chrome.lua:256
+msgid "Background Opacity"
+msgstr ""
+
+#: features/sui_module_chrome.lua:257
+#, fuzzy
+msgid "Background width"
+msgstr "Katı Arka Plan"
+
+#: features/sui_quickactions.lua:992
+#, fuzzy
+msgid "Backup"
+msgstr "Geri"
+
+#: screens/sui_menu.lua:4442
+msgid "Backup & Restore"
+msgstr ""
+
+#: features/sui_backup.lua:642
+msgid "Backup created"
+msgstr ""
+
+#: features/sui_backup.lua:891 features/sui_backup.lua:1112
+msgid "Backup created:"
+msgstr ""
+
+#: features/sui_backup.lua:888 features/sui_backup.lua:1115
+msgid "Backup failed."
+msgstr ""
+
+#: features/sui_backup.lua:950
+msgid "Backup loaded. Choose what to import, then tap \"Restore Selected…\"."
+msgstr ""
+
+#: features/sui_backup.lua:1008
+msgid ""
+"Backup restored.\n"
+"Restart KOReader now to finish applying all changes?"
+msgstr ""
+
+#: features/sui_backup.lua:584
+msgid ""
+"Backup was made by a newer SimpleUI version. Please update this plugin first."
+msgstr ""
+
+#: modules/module_collections.lua:1378 engines/sui_book_grid.lua:2058
+#: screens/sui_menu.lua:3220 screens/sui_menu.lua:3229
+#: screens/sui_menu.lua:3235
+msgid "Badge"
+msgstr "Rozet"
+
+#: modules/module_collections.lua:1422 modules/module_collections.lua:1425
+#: engines/sui_book_grid.lua:1991 engines/sui_book_grid.lua:1993
+#: screens/sui_menu.lua:2948
+msgid "Badge Size"
+msgstr "Rozet Boyutu"
+
+#: screens/sui_menu.lua:2936
+msgid "Badges"
+msgstr "Rozetler"
+
+#: screens/sui_menu.lua:3153 screens/sui_menu.lua:3162
+#: screens/sui_menu.lua:3168 features/library/sui_foldercovers.lua:309
+msgid "Banner"
+msgstr "Afiş"
+
+#: engines/sui_book_grid.lua:1940
+msgid "Bar"
+msgstr "Çubuk"
+
+#: engines/sui_book_grid.lua:1942
+msgid "Bar + Text"
+msgstr "Çubuk + Metin"
+
+#: screens/sui_menu.lua:560 screens/sui_menu.lua:1303
+msgid "Bar Size"
+msgstr "Çubuk Boyutu"
+
+#: screens/sui_menu.lua:1261
+msgid "Bar Style"
+msgstr "Çubuk Stili"
+
+#: modules/module_quick_actions.lua:628 screens/sui_menu.lua:1288
+#: screens/sui_quicksettings_bar.lua:1289
+msgid "Bare"
+msgstr "Sade"
+
+#: features/sui_backup.lua:114 screens/sui_menu.lua:4574
+#: screens/sui_settings_window.lua:330 screens/sui_settings_window.lua:1083
+msgid "Bars"
+msgstr "Çubuklar"
+
+#: modules/module_clock.lua:238 modules/module_clock.lua:1188
+#: infra/sui_config.lua:195
+msgid "Battery"
+msgstr "Pil"
+
+#: modules/module_clock.lua:1056 modules/module_clock.lua:1058
+#, fuzzy
+msgid "Battery Size"
+msgstr "Çubuk Boyutu"
+
+#: screens/sui_menu.lua:2783 screens/sui_settings_window.lua:418
+#: screens/sui_settings_window.lua:1096
+msgid "Behaviour"
+msgstr "Davranış"
+
+#: screens/sui_stats_windows.lua:2180 screens/sui_stats_windows.lua:2200
+msgid "Best streak"
+msgstr "En iyi seri"
+
+#: infra/sui_config.lua:193
+msgid "Bluetooth"
+msgstr ""
+
+#: screens/sui_menu.lua:2620
+msgid "Book Cover Transition"
+msgstr "Kitap Kapağı Geçişi"
+
+#: features/sui_quickactions.lua:2281
+msgid "Book Info"
+msgstr "Kitap Bilgisi"
+
+#: infra/sui_config.lua:1527
+msgid "Book Menu"
+msgstr "Kitap Menüsü"
+
+#: screens/sui_stats_windows.lua:3932
+msgid "Book Statistics"
+msgstr "Kitap İstatistikleri"
+
+#: main.lua:1151
+msgid "Book statistics"
+msgstr "Kitap istatistikleri"
+
+#: screens/sui_settings_window.lua:338
+msgid "Book-browser settings"
+msgstr "Kitap tarayıcı ayarları"
+
+#: features/sui_quickactions.lua:504
+msgid "Bookmark browser"
+msgstr "Yer işareti tarayıcısı"
+
+#: features/sui_quickactions.lua:438
+msgid "Bookmark browser requires a newer KOReader. Please update."
+msgstr ""
+
+#: features/sui_quickactions.lua:862 infra/sui_config.lua:125
+msgid "Bookmarks"
+msgstr "Yer İşaretleri"
+
+#: modules/module_library.lua:293 modules/module_feat_coll.lua:254
+msgid "Books"
+msgstr "Kitaplar"
+
+#: modules/module_reading_goals.lua:763
+msgid "Books to read in %s:"
+msgstr "%s içinde okunacak kitaplar:"
+
+#: modules/module_collections.lua:1399 screens/sui_menu.lua:2971
+#: screens/sui_menu.lua:2978 screens/sui_menu.lua:2993
+#: screens/sui_menu.lua:3384 screens/sui_menu.lua:3403
+msgid "Bottom"
+msgstr "Alt"
+
+#: screens/sui_menu.lua:1381 screens/sui_menu.lua:1382
+msgid "Bottom Margin"
+msgstr "Alt Kenar Boşluğu"
+
+#: screens/sui_menu.lua:2621
+msgid ""
+"Briefly show the book cover full-screen when opening or closing a book, "
+"masking the page-layout flash. Normally requires the book to already be "
+"indexed by the cover browser (its cover must have been seen at least once in "
+"a grid/list view) — see \"High-Quality Cover\" below to also cover un-"
+"indexed books."
+msgstr ""
+"Kitap açılırken veya kapanırken sayfa düzeni yanıp sönmesini gizlemek için "
+"kitap kapağını kısaca tam ekran gösterir. Normalde kitabın kapak tarayıcısı "
+"tarafından zaten dizine eklenmiş olmasını gerektirir (kapağının en az bir "
+"kez ızgara/liste görünümünde görülmüş olması gerekir) — dizine eklenmemiş "
+"kitapları da kapsamak için aşağıdaki \"Yüksek Kaliteli Kapak\" seçeneğine "
+"bakın."
+
+#: features/sui_quickactions.lua:928 infra/sui_config.lua:128
+#: infra/sui_config.lua:194
+msgid "Brightness"
+msgstr "Parlaklık"
+
+#: screens/sui_titlebar.lua:105
+msgid "Browse"
+msgstr "Göz At"
+
+#: features/sui_style.lua:108
+msgid "Browse Button (author)"
+msgstr "Göz At Düğmesi (yazar)"
+
+#: features/sui_style.lua:102
+msgid "Browse Button (default)"
+msgstr "Göz At Düğmesi (varsayılan)"
+
+#: features/sui_style.lua:114
+msgid "Browse Button (series)"
+msgstr "Göz At Düğmesi (seri)"
+
+#: features/sui_style.lua:120
+msgid "Browse Button (tags)"
+msgstr "Göz At Düğmesi (etiket)"
+
+#: features/sui_style.lua:1293
+msgid "Browse Icons"
+msgstr "Simgelere Göz At"
+
+#: features/library/sui_library_browse.lua:416
+msgid "Browse by"
+msgstr "Şuna göre göz at:"
+
+#: features/sui_quickactions.lua:1011 features/sui_quickactions.lua:1029
+#: features/sui_quickactions.lua:1047
+msgid "Browse by Authors/Series/Tags not available."
+msgstr "Yazar/Seri/Etikete Göre Göz Atma kullanılamıyor."
+
+#: screens/sui_titlebar.lua:1031
+msgid "Browse library"
+msgstr "Kütüphaneye göz at"
+
+#: features/sui_quickactions.lua:2222 screens/sui_menu.lua:2288
+#: screens/sui_menu.lua:3815
+#, fuzzy
+msgid "Browse…"
+msgstr "Göz At"
+
+#: screens/sui_quicksettings_bar.lua:1302
+msgid "Button Background"
+msgstr "Düğme Arka Planı"
+
+#: modules/module_quick_actions.lua:666
+#, fuzzy
+msgid "Button Opacity"
+msgstr "Düğme Boyutu"
+
+#: screens/sui_menu.lua:1834
+msgid "Button Size"
+msgstr "Düğme Boyutu"
+
+#: modules/module_quick_actions.lua:640
+#, fuzzy
+msgid "Button Style"
+msgstr "Düğme Boyutu"
+
+#: modules/module_quick_actions.lua:605 screens/sui_quicksettings_bar.lua:1266
+msgid "Button Type"
+msgstr "Düğme Türü"
+
+#: screens/sui_titlebar.lua:1035
+msgid "By author"
+msgstr "Yazara göre"
+
+#: screens/sui_menu.lua:2660
+msgid ""
+"By default the cover is stretched to fill the whole screen, which can "
+"distort it if its proportions don't match your screen's. When on, the cover "
+"keeps its original proportions instead, centered over a black background."
+msgstr ""
+"Varsayılan olarak kapak tüm ekranı kaplayacak şekilde gerilir, bu da "
+"oranları ekranınkiyle eşleşmiyorsa kapağı bozabilir. Açıkken kapak, orijinal "
+"oranlarını korur ve siyah bir arka plan üzerinde ortalanır."
+
+#: screens/sui_titlebar.lua:1036
+msgid "By series"
+msgstr "Seriye göre"
+
+#: screens/sui_titlebar.lua:1037
+msgid "By tags"
+msgstr "Etikete göre"
+
+#: screens/sui_heatmap_popup.lua:140 screens/sui_stats_windows.lua:3115
+msgid "CALENDAR"
+msgstr "TAKVİM"
+
+#: modules/module_heatmap.lua:348
+msgid "Calendar"
+msgstr "Takvim"
+
+#: modules/module_quote.lua:1307 modules/module_collections.lua:365
+#: modules/module_reading_goals.lua:750 modules/module_clock.lua:1272
+#: features/sui_quickactions.lua:529 features/sui_quickactions.lua:1645
+#: features/sui_quickactions.lua:1978 features/sui_quickactions.lua:2130
+#: features/sui_quickactions.lua:2151 features/sui_quickactions.lua:2261
+#: features/sui_quickactions.lua:2546 features/sui_quickactions.lua:2617
+#: features/sui_quickactions.lua:2643 features/sui_quickactions.lua:2668
+#: features/sui_quickactions.lua:2746 features/sui_quickactions.lua:2770
+#: features/sui_quickactions.lua:3082 features/sui_quickactions.lua:3477
+#: features/sui_backup.lua:996 features/sui_backup.lua:1095
+#: features/sui_style.lua:1311 features/sui_presets.lua:854
+#: features/sui_presets.lua:884 features/sui_presets.lua:914
+#: features/sui_presets.lua:931 features/sui_presets.lua:959
+#: features/sui_presets.lua:999 features/sui_presets.lua:1017
+#: features/sui_presets.lua:1046 infra/sui_config.lua:1132
+#: infra/sui_config.lua:1180 infra/sui_config.lua:1214
+#: infra/sui_config.lua:1329 infra/sui_config.lua:1402
+#: infra/sui_updater.lua:500 infra/sui_updater.lua:517
+#: screens/sui_titlebar.lua:1038 screens/sui_menu.lua:650
+#: screens/sui_menu.lua:911 screens/sui_menu.lua:1041 screens/sui_menu.lua:1318
+#: screens/sui_menu.lua:2424 screens/sui_menu.lua:2496
+#: screens/sui_menu.lua:2528 screens/sui_menu.lua:2956
+#: screens/sui_menu.lua:3317 screens/sui_menu.lua:4023
+#: screens/sui_menu.lua:4051 screens/sui_menu.lua:4080
+#: screens/sui_menu.lua:4097 screens/sui_menu.lua:4123
+#: screens/sui_menu.lua:4164 screens/sui_menu.lua:4182
+#: screens/sui_menu.lua:4209 screens/sui_menu.lua:4354
+#: screens/sui_menu.lua:4459 screens/sui_stats_windows.lua:649
+#: screens/sui_stats_windows.lua:772 screens/sui_settings_window.lua:487
+#: screens/sui_settings_window.lua:1174
+#: features/library/sui_library_browse.lua:801
+#: features/library/sui_series_grouping.lua:382
+#: features/library/sui_library_search.lua:70
+#: features/library/sui_library_search.lua:207
+#: features/library/sui_group_actions.lua:74
+#: features/library/sui_group_actions.lua:107
+msgid "Cancel"
+msgstr "İptal"
+
+#: modules/module_reading_stats.lua:899
+msgid "Card Opacity"
+msgstr ""
+
+#: modules/module_reading_stats.lua:867
+msgid "Cards"
+msgstr "Kartlar"
+
+#: modules/module_quote.lua:126 modules/module_quote.lua:1574
+#: modules/module_action_list.lua:68 modules/module_action_list.lua:483
+#: modules/module_reading_stats.lua:113 modules/module_reading_stats.lua:922
+#: modules/module_reading_goals.lua:136 modules/module_reading_goals.lua:1607
+#: modules/module_clock.lua:167 modules/module_clock.lua:1239
+#: screens/sui_menu.lua:710 screens/sui_menu.lua:941 screens/sui_menu.lua:3383
+#: screens/sui_menu.lua:3396
+msgid "Center"
+msgstr "Orta"
+
+#: screens/sui_menu.lua:4431
+msgid "Check for Updates"
+msgstr "Güncellemeleri Denetle"
+
+#: infra/sui_updater.lua:633
+msgid "Checking for updates…"
+msgstr "Güncellemeler denetleniyor…"
+
+#: features/sui_backup.lua:965
+msgid "Choose backup file"
+msgstr ""
+
+#: features/sui_backup.lua:1141
+msgid "Choose backup file…"
+msgstr ""
+
+#: engines/sui_asset_browser.lua:91
+msgid "Choose file"
+msgstr ""
+
+#: features/sui_quickactions.lua:2235
+msgid "Choose icon"
+msgstr ""
+
+#: screens/sui_menu.lua:3825
+msgid "Choose icon pack"
+msgstr ""
+
+#: screens/sui_menu.lua:2295
+#, fuzzy
+msgid "Choose wallpaper"
+msgstr "Duvar Kağıdını Aydınlat"
+
+#: screens/sui_onboarding.lua:55
+msgid "Choose your initial layout"
+msgstr "İlk düzeninizi seçin"
+
+#: modules/module_clock.lua:236 modules/module_clock.lua:745
+#: modules/module_clock.lua:1188 features/sui_presets.lua:154
+#: features/sui_presets.lua:219 infra/sui_config.lua:191
+msgid "Clock"
+msgstr "Saat"
+
+#: modules/module_clock.lua:1038 modules/module_clock.lua:1040
+#, fuzzy
+msgid "Clock Size"
+msgstr "Saat Stili"
+
+#: modules/module_clock.lua:1195
+msgid "Clock Style"
+msgstr "Saat Stili"
+
+#: screens/sui_titlebar.lua:108
+msgid "Close"
+msgstr "Kapat"
+
+#: screens/sui_menu.lua:2573
+msgid "Closing Book Notice"
+msgstr "Kitap Kapatma Bildirimi"
+
+#: main.lua:1908
+msgid "Closing book…"
+msgstr "Kitap kapatılıyor…"
+
+#: features/sui_quickactions.lua:2176
+msgid "Codepoint out of valid Unicode range (0–10FFFF)."
+msgstr "Kod noktası geçerli Unicode aralığının (0–10FFFF) dışında."
+
+#: features/sui_quickactions.lua:2619 features/sui_quickactions.lua:2762
+msgid "Collection"
+msgstr "Koleksiyon"
+
+#: modules/module_collections.lua:1486
+msgid "Collection Menu"
+msgstr "Koleksiyon Menüsü"
+
+#: features/library/sui_group_actions.lua:146
+msgid "Collection \"%1\" created with %2 books."
+msgstr "\"%1\" koleksiyonu %2 kitapla oluşturuldu."
+
+#: features/library/sui_group_actions.lua:119
+msgid "Collection already exists: %1"
+msgstr "Koleksiyon zaten var: %1"
+
+#: modules/module_collections.lua:326 modules/module_collections.lua:332
+msgid "Collection is empty."
+msgstr "Koleksiyon boş."
+
+#: features/sui_quickactions.lua:3171
+msgid "Collection not available: %s"
+msgstr "Koleksiyon bulunamadı: %s"
+
+#: modules/module_feat_coll.lua:125
+msgid "Collection: "
+msgstr "Koleksiyon: "
+
+#: modules/module_feat_coll.lua:125
+msgid "Collection: (none)"
+msgstr "Koleksiyon: (yok)"
+
+#: modules/module_collections.lua:1188 modules/module_collections.lua:1207
+#: modules/module_collections.lua:1216 modules/module_collections.lua:1269
+#: modules/module_collections.lua:1477 modules/module_collections.lua:1478
+#: modules/module_coverdeck.lua:1404 features/sui_quickactions.lua:515
+#: features/sui_quickactions.lua:751 features/sui_quickactions.lua:2283
+#: infra/sui_config.lua:119
+msgid "Collections"
+msgstr "Koleksiyonlar"
+
+#: infra/sui_patches.lua:1426
+msgid "Collections (%1)"
+msgstr "Koleksiyonlar (%1)"
+
+#: features/sui_quickactions.lua:758
+msgid "Collections not available."
+msgstr "Koleksiyonlar kullanılamıyor."
+
+#: features/sui_style.lua:170
+msgid "Collections: Back Button"
+msgstr "Koleksiyonlar: Geri Düğmesi"
+
+#: screens/sui_menu.lua:3016 screens/sui_menu.lua:3070
+#: screens/sui_menu.lua:3124 screens/sui_menu.lua:3191
+#: screens/sui_menu.lua:3258 screens/sui_menu.lua:3412
+msgid "Color"
+msgstr "Renk"
+
+#: infra/sui_config.lua:1386 infra/sui_config.lua:1394
+msgid "Column Width (Bento Grid)"
+msgstr ""
+
+#: engines/sui_book_grid.lua:1852
+msgid "Columns"
+msgstr "Sütunlar"
+
+#: modules/module_reading_goals.lua:1553 modules/module_currently.lua:2028
+#: screens/sui_menu.lua:1837
+msgid "Compact"
+msgstr "Kompakt"
+
+#: features/sui_quickactions.lua:2129
+msgid "Confirm"
+msgstr "Onayla"
+
+#: features/sui_quickactions.lua:784 infra/sui_config.lua:122
+#: screens/sui_onboarding.lua:254 screens/sui_onboarding.lua:260
+#: screens/sui_onboarding.lua:266
+msgid "Continue"
+msgstr "Devam Et"
+
+#: features/sui_backup.lua:1113
+msgid "Copy this file somewhere safe (e.g. over USB)."
+msgstr ""
+
+#: engines/sui_book_grid.lua:1944
+msgid "Corner Badge"
+msgstr "Köşe Rozeti"
+
+#: features/sui_backup.lua:882 features/sui_backup.lua:957
+#: features/sui_backup.lua:1084
+#, fuzzy
+msgid "Could not determine backup folder."
+msgstr "Paketler klasörü belirlenemedi"
+
+#: features/sui_style.lua:2075
+msgid "Could not determine packs folder"
+msgstr "Paketler klasörü belirlenemedi"
+
+#: features/sui_backup.lua:529
+#, fuzzy
+msgid "Could not open backup file for writing"
+msgstr "Zip açılamadı (geçersiz biçim veya bozuk)"
+
+#: screens/sui_stats_windows.lua:172
+msgid "Could not open statistics database."
+msgstr "İstatistik veritabanı açılamadı."
+
+#: features/sui_style.lua:2077
+msgid "Could not open zip (invalid format or corrupted)"
+msgstr "Zip açılamadı (geçersiz biçim veya bozuk)"
+
+#: features/sui_backup.lua:541
+#, fuzzy
+msgid "Could not write backup file"
+msgstr "Paketler klasörü belirlenemedi"
+
+#: modules/module_coverdeck.lua:575 features/sui_presets.lua:174
+#: features/sui_presets.lua:192
+msgid "Cover Deck"
+msgstr "Kapak Galerisi"
+
+#: screens/sui_menu.lua:2888
+msgid "Cover Settings"
+msgstr "Kapak Ayarları"
+
+#: modules/module_coverdeck.lua:1300 modules/module_coverdeck.lua:1301
+#: modules/module_currently.lua:1464 modules/module_currently.lua:1465
+#: engines/sui_book_grid.lua:1805 engines/sui_book_grid.lua:1807
+msgid "Cover Size"
+msgstr "Kapak Boyutu"
+
+#: modules/module_currently.lua:1491 modules/module_currently.lua:1492
+msgid "Cover Spacing"
+msgstr "Kapak Boşluğu"
+
+#: modules/module_collections.lua:1333
+msgid "Cover Style"
+msgstr "Kapak Stili"
+
+#: modules/module_collections.lua:369
+msgid "Cover for \"%s\""
+msgstr "\"%s\" için kapak"
+
+#: infra/sui_compat_check.lua:212
+msgid ""
+"CoverBrowser plugin is not enabled, some features will not work correctly."
+msgstr ""
+
+#: modules/module_coverdeck.lua:154
+msgid "Covers"
+msgstr "Kapaklar"
+
+#: screens/sui_settings_window.lua:1179
+#: features/library/sui_group_actions.lua:112
+msgid "Create"
+msgstr "Oluştur"
+
+#: features/sui_quickactions.lua:1681 features/sui_quickactions.lua:2989
+msgid "Create Quick Action"
+msgstr "Hızlı Eylem Oluştur"
+
+#: screens/sui_settings_window.lua:1162
+msgid "Create Screen"
+msgstr "Ekran Oluştur"
+
+#: features/library/sui_foldercovers.lua:730
+#: features/library/sui_foldercovers.lua:745
+#: features/library/sui_library_browse.lua:794
+#: features/library/sui_series_grouping.lua:374
+msgid "Create collection"
+msgstr "Koleksiyon oluştur"
+
+#: screens/sui_settings_window.lua:1169
+msgid "Create screen"
+msgstr "Ekran oluştur"
+
+#: features/sui_backup.lua:879 features/sui_backup.lua:1109
+#, fuzzy
+msgid "Creating backup…"
+msgstr "Yer işaretleri alınıyor…"
+
+#: screens/sui_stats_windows.lua:2178 screens/sui_stats_windows.lua:2198
+msgid "Current streak"
+msgstr "Güncel seri"
+
+#: modules/module_currently.lua:375 modules/module_currently.lua:376
+#: modules/module_currently.lua:533 modules/module_currently.lua:1983
+#: features/sui_presets.lua:142 features/sui_presets.lua:154
+#: features/sui_presets.lua:219
+msgid "Currently Reading"
+msgstr "Şu Anda Okunanlar"
+
+#: infra/sui_config.lua:2356
+msgid "Custom"
+msgstr "Özel"
+
+#: features/sui_quickactions.lua:1947 features/sui_quickactions.lua:1950
+msgid "Custom Actions"
+msgstr "Özel Eylemler"
+
+#: modules/module_quote.lua:1461
+msgid "Custom File"
+msgstr "Özel Dosya"
+
+#: modules/module_quote.lua:1510
+msgid "Custom File + My Highlights"
+msgstr "Özel Dosya + Vurgularım"
+
+#: features/sui_quickactions.lua:1574 features/sui_quickactions.lua:1678
+msgid "Custom Quick Actions"
+msgstr "Özel Hızlı Eylemler"
+
+#: infra/sui_custom_screens.lua:158
+msgid "Custom Screen"
+msgstr "Özel Ekran"
+
+#: features/sui_quickactions.lua:1957 features/sui_quickactions.lua:1960
+msgid "Custom Screens"
+msgstr "Özel Ekranlar"
+
+#: screens/sui_settings_window.lua:438
+msgid "Custom Screens unavailable."
+msgstr "Özel Ekranlar kullanılamıyor."
+
+#: infra/sui_config.lua:198 screens/sui_menu.lua:642 screens/sui_menu.lua:904
+msgid "Custom Text"
+msgstr "Özel Metin"
+
+#: features/sui_backup.lua:125
+msgid "Custom actions, rows and dispatcher bindings"
+msgstr ""
+
+#: features/sui_backup.lua:146
+#, fuzzy
+msgid "Custom icons"
+msgstr "Özel Eylemler"
+
+#: features/sui_backup.lua:140
+#, fuzzy
+msgid "Custom quotes"
+msgstr "Özel Eylemler"
+
+#: screens/sui_onboarding.lua:173
+msgid "Custom wallpapers and icons"
+msgstr "Özel duvar kağıtları ve simgeler"
+
+#: screens/sui_onboarding.lua:165
+msgid "Customize even more"
+msgstr "Daha fazla özelleştir"
+
+#: screens/sui_stats_windows.lua:2725 screens/sui_stats_windows.lua:3357
+msgid "DAY STREAK"
+msgstr "GÜNLÜK SERİ"
+
+#: modules/module_reading_goals.lua:1365 modules/module_reading_goals.lua:1393
+#: modules/module_reading_goals.lua:1430 modules/module_reading_goals.lua:1475
+msgid "Daily Goal"
+msgstr "Günlük Hedef"
+
+#: modules/module_reading_goals.lua:796
+msgid "Daily Reading Goal"
+msgstr "Günlük Okuma Hedefi"
+
+#: modules/module_reading_stats.lua:134
+msgid "Daily avg — Pages"
+msgstr "Günlük ort. — Sayfa"
+
+#: modules/module_reading_stats.lua:133
+msgid "Daily avg — Time"
+msgstr "Günlük ort. — Süre"
+
+#: modules/module_collections.lua:1408 modules/module_coverdeck.lua:1697
+#: modules/module_currently.lua:2002 engines/sui_book_grid.lua:1915
+#: screens/sui_menu.lua:3018 screens/sui_menu.lua:3023
+#: screens/sui_menu.lua:3072 screens/sui_menu.lua:3077
+#: screens/sui_menu.lua:3126 screens/sui_menu.lua:3131
+#: screens/sui_menu.lua:3193 screens/sui_menu.lua:3198
+#: screens/sui_menu.lua:3260 screens/sui_menu.lua:3265
+#: screens/sui_menu.lua:3414 screens/sui_menu.lua:3426
+msgid "Dark"
+msgstr "Koyu"
+
+#: features/sui_presets.lua:218
+msgid "Dashboard"
+msgstr ""
+
+#: modules/module_clock.lua:237 modules/module_clock.lua:1188
+#, fuzzy
+msgid "Date"
+msgstr "Tarihi Göster"
+
+#: modules/module_clock.lua:1047 modules/module_clock.lua:1049
+#, fuzzy
+msgid "Date Size"
+msgstr "Rozet Boyutu"
+
+#: modules/module_library.lua:214
+msgid "Date added (newest)"
+msgstr "Eklenme tarihi (en yeni)"
+
+#: modules/module_library.lua:215
+msgid "Date added (oldest)"
+msgstr "Eklenme tarihi (en eski)"
+
+#: screens/sui_stats_windows.lua:724
+msgid "Date finished"
+msgstr "Bitirme tarihi"
+
+#: screens/sui_stats_windows.lua:717
+msgid "Date started"
+msgstr "Başlama tarihi"
+
+#: screens/sui_stats_windows.lua:945 screens/sui_stats_windows.lua:3648
+msgid "Days"
+msgstr "Gün"
+
+#: modules/module_coverdeck.lua:144 modules/module_currently.lua:305
+msgid "Days of reading"
+msgstr "Okuma günleri"
+
+#: engines/sui_heatmap_widgets.lua:88
+msgid "Dec"
+msgstr "Ara"
+
+#: modules/module_clock.lua:63 screens/sui_stats_windows.lua:2817
+msgid "December"
+msgstr "Aralık"
+
+#: modules/module_reading_goals.lua:1545 modules/module_currently.lua:1515
+#: modules/module_currently.lua:2026 features/sui_quickactions.lua:2200
+#: features/sui_quickactions.lua:2486 features/sui_style.lua:1919
+#: infra/sui_config.lua:953 screens/sui_titlebar.lua:1034
+#: screens/sui_menu.lua:459 screens/sui_menu.lua:588 screens/sui_menu.lua:1264
+#: screens/sui_menu.lua:1838
+msgid "Default"
+msgstr "Varsayılan"
+
+#: features/sui_quickactions.lua:2487
+msgid "Default (Folder)"
+msgstr "Varsayılan (Klasör)"
+
+#: features/sui_quickactions.lua:2488
+msgid "Default (Plugin)"
+msgstr "Varsayılan (Eklenti)"
+
+#: features/sui_quickactions.lua:2489
+msgid "Default (System)"
+msgstr "Varsayılan (Sistem)"
+
+#: modules/module_quote.lua:1397
+msgid "Default Quotes"
+msgstr "Varsayılan Alıntılar"
+
+#: infra/sui_config.lua:1173
+#, fuzzy
+msgid "Default: %1"
+msgstr "Varsayılan"
+
+#: features/sui_style.lua:177
+msgid "Default: Folder"
+msgstr "Varsayılan: Klasör"
+
+#: features/sui_style.lua:195
+msgid "Default: Group"
+msgstr "Varsayılan: Grup"
+
+#: features/sui_style.lua:183
+msgid "Default: Plugin"
+msgstr "Varsayılan: Eklenti"
+
+#: features/sui_style.lua:189
+msgid "Default: System"
+msgstr "Varsayılan: Sistem"
+
+#: engines/sui_window.lua:1960 engines/sui_window.lua:2889
+#: features/sui_quickactions.lua:1644 features/sui_quickactions.lua:3076
+#: features/sui_quickactions.lua:3081 features/sui_presets.lua:955
+#: features/sui_presets.lua:958 features/sui_presets.lua:998
+#: screens/sui_menu.lua:4119 screens/sui_menu.lua:4122
+#: screens/sui_menu.lua:4163 screens/sui_settings_window.lua:514
+#: screens/sui_settings_window.lua:559 screens/sui_settings_window.lua:689
+#: features/library/sui_book_hold_dialog.lua:151
+msgid "Delete"
+msgstr "Sil"
+
+#: screens/sui_menu.lua:4458
+msgid "Delete Settings"
+msgstr "Ayarları Sil"
+
+#: screens/sui_settings_window.lua:512
+msgid "Delete \"%s\"? This removes its layout, modules and Quick Action."
+msgstr ""
+"\"%s\" silinsin mi? Bu, düzenini, modüllerini ve Hızlı Eylemini kaldırır."
+
+#: features/sui_presets.lua:957 features/sui_presets.lua:997
+#: screens/sui_menu.lua:4121 screens/sui_menu.lua:4162
+msgid "Delete preset \"%s\"?"
+msgstr "\"%s\" ön ayarı silinsin mi?"
+
+#: features/sui_quickactions.lua:1643 features/sui_quickactions.lua:3080
+msgid "Delete quick action \"%s\"?"
+msgstr "\"%s\" hızlı eylemi silinsin mi?"
+
+#: modules/module_currently.lua:302 modules/module_currently.lua:1971
+msgid "Description"
+msgstr "Açıklama"
+
+#: modules/module_reading_goals.lua:1314
+msgid "Detail"
+msgstr ""
+
+#: modules/module_reading_goals.lua:1575 modules/module_reading_goals.lua:1587
+msgid "Detail Below Ring"
+msgstr ""
+
+#: modules/module_reading_goals.lua:1575 modules/module_reading_goals.lua:1579
+msgid "Detail Inside Ring"
+msgstr ""
+
+#: features/sui_quickactions.lua:2286
+msgid "Dictionary Lookup"
+msgstr "Sözlükte Ara"
+
+#: modules/module_clock.lua:1200 modules/module_clock.lua:1204
+msgid "Digital"
+msgstr "Dijital"
+
+#: screens/sui_menu.lua:2514
+msgid "Disable \"Lock Scale\" first to set a custom label scale."
+msgstr ""
+"Özel bir etiket ölçeği ayarlamak için önce \"Ölçeği Kilitle\" seçeneğini "
+"devre dışı bırakın."
+
+#: infra/sui_config.lua:1117
+msgid "Disable \"Lock Scale\" first to set a per-module scale."
+msgstr ""
+"Modül başına ölçek ayarlamak için önce \"Ölçeği Kilitle\" seçeneğini devre "
+"dışı bırakın."
+
+#: infra/sui_config.lua:196
+msgid "Disk Usage"
+msgstr "Disk Kullanımı"
+
+#: features/sui_quickactions.lua:3130
+msgid "Dispatcher not available."
+msgstr "Dağıtıcı kullanılamıyor."
+
+#: screens/sui_menu.lua:3584
+msgid "Display"
+msgstr "Ekran"
+
+#: features/sui_quickactions.lua:2737
+msgid "Done"
+msgstr "Tamam"
+
+#: screens/sui_menu.lua:496
+msgid "Dot Pager"
+msgstr "Noktalı Sayfalayıcı"
+
+#: infra/sui_updater.lua:516
+msgid "Download and install"
+msgstr "İndir ve kur"
+
+#: infra/sui_updater.lua:515
+msgid "Download and install now?"
+msgstr "Şimdi indirilip kurulsun mu?"
+
+#: infra/sui_updater.lua:438
+msgid "Download error: "
+msgstr "İndirme hatası: "
+
+#: infra/sui_updater.lua:414
+msgid "Downloading Simple UI %s…"
+msgstr "Simple UI %s indiriliyor…"
+
+#: modules/module_currently.lua:1518
+msgid "Dynamic"
+msgstr "Dinamik"
+
+#: features/sui_quickactions.lua:3063
+msgid "Edit"
+msgstr "Düzenle"
+
+#: screens/sui_menu.lua:634 screens/sui_menu.lua:636 screens/sui_menu.lua:898
+msgid "Edit Custom Text"
+msgstr "Özel Metni Düzenle"
+
+#: screens/sui_menu.lua:2200 screens/sui_settings_window.lua:379
+msgid "Edit Home Screen Layout"
+msgstr "Ana Ekran Düzenini Düzenle"
+
+#: features/sui_quickactions.lua:2404
+msgid "Edit Quick Action"
+msgstr "Hızlı Eylemi Düzenle"
+
+#: modules/module_clock.lua:316
+msgid "Eight"
+msgstr "sekiz"
+
+#: modules/module_clock.lua:319
+msgid "Eighteen"
+msgstr "on sekiz"
+
+#: modules/module_clock.lua:317
+msgid "Eleven"
+msgstr "on bir"
+
+#: screens/sui_menu.lua:891
+msgid "Empty"
+msgstr "Boş"
+
+#: infra/sui_compat_check.lua:186
+#, fuzzy
+msgid "Enable"
+msgstr "etkin"
+
+#: features/sui_quickactions.lua:1012 features/sui_quickactions.lua:1030
+#: features/sui_quickactions.lua:1048
+msgid "Enable 'Browse by Author / Series / Tags' in the library menu first."
+msgstr ""
+"Önce kütüphane menüsünden 'Yazar / Seri / Etikete Göre Göz At' seçeneğini "
+"etkinleştirin."
+
+#: screens/sui_menu.lua:2839
+msgid "Enable Browse by Author / Series / Tags"
+msgstr "Yazar / Seri / Etikete Göre Göz Atmayı Etkinleştir"
+
+#: screens/sui_menu.lua:2823
+msgid "Enable Library Custom Covers"
+msgstr "Kütüphane Özel Kapaklarını Etkinleştir"
+
+#: screens/sui_menu.lua:1110
+msgid "Enable Navigation Bar"
+msgstr "Gezinme Çubuğunu Etkinleştir"
+
+#: screens/sui_quicksettings_bar.lua:1119
+msgid "Enable Quick Settings Bar"
+msgstr "Hızlı Ayarlar Çubuğunu Etkinleştir"
+
+#: screens/sui_menu.lua:838
+msgid "Enable Status Bar"
+msgstr "Durum Çubuğunu Etkinleştir"
+
+#: screens/sui_menu.lua:1788
+msgid "Enable Title Bar"
+msgstr "Başlık Çubuğunu Etkinleştir"
+
+#: screens/sui_menu.lua:2273
+msgid "Enable Wallpaper"
+msgstr "Duvar Kağıdını Etkinleştir"
+
+#: features/sui_style.lua:1811
+msgid "Enable custom UI font"
+msgstr "Özel arayüz yazı tipini etkinleştir"
+
+#: features/sui_quickactions.lua:2148
+msgid ""
+"Enter the Unicode codepoint (hex) of a Nerd Fonts symbol.\n"
+"You can look up codes with wakamaifondue.com using the file:\n"
+"  /koreader/fonts/nerdfonts/symbols.ttf\n"
+"Leave blank and press OK to remove a Nerd Font icon."
+msgstr ""
+"Nerd Fonts sembolünün Unicode kod noktasını (hex) girin.\n"
+"Kodları wakamaifondue.com adresinde şu dosya ile bulabilirsiniz:\n"
+"  /koreader/fonts/nerdfonts/symbols.ttf\n"
+"Nerd Font simgesini kaldırmak için boş bırakıp Tamam'a basın."
+
+#: screens/sui_menu.lua:3886
+msgid "Error applying pack:"
+msgstr "Paket uygulanırken hata:"
+
+#: infra/sui_updater.lua:638
+msgid "Error checking for updates."
+msgstr "Güncellemeler denetlenirken hata oluştu."
+
+#: infra/sui_updater.lua:643
+msgid "Error checking for updates: "
+msgstr "Güncellemeler denetlenirken hata oluştu: "
+
+#: features/sui_presets.lua:1126 screens/sui_menu.lua:4291
+msgid "Error exporting preset: "
+msgstr "Ön ayar dışa aktarılırken hata oluştu: "
+
+#: features/sui_style.lua:2124
+msgid "Error extracting zip: "
+msgstr "Zip çıkarma hatası: "
+
+#: features/sui_presets.lua:1100 screens/sui_menu.lua:4264
+msgid "Error importing preset: "
+msgstr "Ön ayar içe aktarılırken hata: "
+
+#: modules/module_reading_goals.lua:1168
+msgid "Error in Reading Goals: check crash.log"
+msgstr "Okuma Hedeflerinde hata: crash.log dosyasını kontrol edin"
+
+#: screens/sui_menu.lua:3804
+msgid "Error installing pack:"
+msgstr "Paket kurulurken hata:"
+
+#: screens/sui_stats_windows.lua:1216
+msgid "Exclude from goals"
+msgstr "Hedeflerden hariç tut"
+
+#: screens/sui_stats_windows.lua:839 screens/sui_stats_windows.lua:845
+msgid "Excluded"
+msgstr "Hariç tutuldu"
+
+#: features/sui_backup.lua:1100
+#, fuzzy
+msgid "Export"
+msgstr "Ön ayarı dışa aktar"
+
+#: features/sui_backup.lua:1126
+msgid "Export Full Backup…"
+msgstr ""
+
+#: features/sui_backup.lua:1079
+msgid "Export now…"
+msgstr ""
+
+#: features/sui_presets.lua:1114 screens/sui_menu.lua:4278
+msgid "Export preset"
+msgstr "Ön ayarı dışa aktar"
+
+#: screens/sui_settings_window.lua:390 screens/sui_settings_window.lua:1082
+msgid "Extra Custom Screens"
+msgstr "Ek Özel Ekranlar"
+
+#: screens/sui_menu.lua:564
+msgid "Extra Small"
+msgstr "Çok Küçük"
+
+#: infra/sui_updater.lua:439
+msgid "Extraction error: "
+msgstr "Çıkarma hatası: "
+
+#: screens/sui_stats_windows.lua:3469
+msgid "FREEZES"
+msgstr "DONDURMALAR"
+
+#: screens/sui_menu.lua:4451
+msgid "Factory Reset"
+msgstr "Fabrika Ayarlarına Sıfırla"
+
+#: screens/sui_menu.lua:3293
+msgid "Fade Finished Books"
+msgstr "Bitirilen Kitapları Soldur"
+
+#: screens/sui_menu.lua:3309
+msgid "Fade Intensity"
+msgstr "Solma Yoğunluğu"
+
+#: screens/sui_menu.lua:3310
+msgid ""
+"Fades finished book covers towards white.\n"
+"50% is the default."
+msgstr ""
+"Bitirilen kitap kapaklarını beyaza doğru soldurur.\n"
+"Varsayılan %50'dir."
+
+#: screens/sui_menu.lua:2417
+msgid ""
+"Fades the wallpaper towards white to improve text readability.\n"
+"0% is the default (no lightening)."
+msgstr ""
+"Metin okunabilirliğini artırmak için duvar kağıdını beyaza doğru soldurur.\n"
+"Varsayılan %0'dır (aydınlatma yok)."
+
+#: modules/module_coverdeck.lua:1386 features/sui_quickactions.lua:849
+#: features/sui_quickactions.lua:2282 infra/sui_config.lua:124
+msgid "Favorites"
+msgstr "Favoriler"
+
+#: features/sui_quickactions.lua:856
+msgid "Favorites not available."
+msgstr "Favoriler kullanılamıyor."
+
+#: modules/module_feat_coll.lua:370 modules/module_feat_coll.lua:426
+msgid "Featured Collection"
+msgstr "Öne Çıkan Koleksiyon"
+
+#: modules/module_feat_coll.lua:87
+msgid "Featured Collection — tap to configure"
+msgstr "Öne Çıkan Koleksiyon — yapılandırmak için dokunun"
+
+#: engines/sui_heatmap_widgets.lua:87
+msgid "Feb"
+msgstr "Şub"
+
+#: modules/module_clock.lua:61 screens/sui_stats_windows.lua:2815
+msgid "February"
+msgstr "Şubat"
+
+#: features/sui_quickactions.lua:460
+msgid "Fetching bookmarks…"
+msgstr "Yer işaretleri alınıyor…"
+
+#: modules/module_clock.lua:318
+msgid "Fifteen"
+msgstr "on beş"
+
+#: modules/module_clock.lua:324
+msgid "Fifty"
+msgstr "elli"
+
+#: features/sui_quickactions.lua:837
+msgid "File Manager not available."
+msgstr "Dosya Yöneticisi kullanılamıyor."
+
+#: features/sui_quickactions.lua:2284
+msgid "File Search"
+msgstr "Dosya Arama"
+
+#: features/sui_backup.lua:567
+#, fuzzy
+msgid "File not found."
+msgstr "Dosya bulunamadı: "
+
+#: features/sui_style.lua:2071
+msgid "File not found: "
+msgstr "Dosya bulunamadı: "
+
+#: modules/module_library.lua:216
+msgid "File size (largest)"
+msgstr "Dosya boyutu (en büyük)"
+
+#: modules/module_library.lua:217
+msgid "File size (smallest)"
+msgstr "Dosya boyutu (en küçük)"
+
+#: engines/sui_asset_browser.lua:274
+msgid "Filter by name…"
+msgstr ""
+
+#: screens/sui_menu.lua:3286
+msgid "Finished Books"
+msgstr "Bitirilen Kitaplar"
+
+#: modules/module_clock.lua:315
+msgid "Five"
+msgstr "beş"
+
+#: modules/module_quote.lua:1598
+msgid "Fixed Height"
+msgstr "Sabit Yükseklik"
+
+#: modules/module_reading_stats.lua:877 modules/module_quick_actions.lua:654
+#: screens/sui_menu.lua:4375 screens/sui_quicksettings_bar.lua:1326
+msgid "Flat"
+msgstr "Düz"
+
+#: modules/module_library.lua:292
+msgid "Flat Library"
+msgstr "Düz Kütüphane"
+
+#: features/sui_quickactions.lua:2760
+msgid "Folder"
+msgstr "Klasör"
+
+#: screens/sui_menu.lua:2893
+msgid "Folder Cover Type"
+msgstr "Klasör Kapak Türü"
+
+#: features/sui_style.lua:1296
+msgid "Folder Covers"
+msgstr "Klasör Kapakları"
+
+#: features/sui_style.lua:202
+msgid "Folder Covers: Empty Folder"
+msgstr "Klasör Kapakları: Boş Klasör"
+
+#: screens/sui_menu.lua:3330
+msgid "Folder Name"
+msgstr "Klasör Adı"
+
+#: screens/sui_menu.lua:3439
+msgid "Folder Name Text Size"
+msgstr "Klasör Adı Metin Boyutu"
+
+#: features/sui_quickactions.lua:2285
+msgid "Folder Shortcuts"
+msgstr "Klasör Kısayolları"
+
+#: features/library/sui_foldercovers.lua:647
+#: features/library/sui_library_browse.lua:366
+#: features/library/sui_series_grouping.lua:91
+#: features/library/sui_group_actions.lua:79
+msgid "Folder cover"
+msgstr "Klasör kapağı"
+
+#: features/sui_backup.lua:120
+msgid "Folder covers, browse modes, series grouping"
+msgstr ""
+
+#: modules/module_coverdeck.lua:1696 modules/module_currently.lua:2001
+#: engines/sui_book_grid.lua:1914
+msgid "Follow Library"
+msgstr "Kütüphaneyi Takip Et"
+
+#: modules/module_action_list.lua:454 modules/module_quick_actions.lua:589
+#: infra/sui_config.lua:978 screens/sui_quicksettings_bar.lua:1249
+#, fuzzy
+msgid "Font"
+msgstr "Arayüz Yazı Tipi"
+
+#: infra/sui_config.lua:1015
+#, fuzzy
+msgid "Fonts"
+msgstr "Arayüz Yazı Tipi"
+
+#: features/sui_backup.lua:105
+msgid "Fonts, icon assignments, icon presets"
+msgstr ""
+
+#: modules/module_clock.lua:324
+msgid "Forty"
+msgstr "kırk"
+
+#: modules/module_clock.lua:315
+msgid "Four"
+msgstr "dört"
+
+#: modules/module_clock.lua:318
+msgid "Fourteen"
+msgstr "on dört"
+
+#: features/sui_module_chrome.lua:191 features/sui_module_chrome.lua:244
+#: features/sui_module_chrome.lua:256
+msgid "Frame"
+msgstr "Çerçeve"
+
+#: screens/sui_menu.lua:1276 screens/sui_menu.lua:4386
+msgid "Framed"
+msgstr "Çerçeveli"
+
+#: modules/module_reading_stats.lua:965 modules/module_reading_stats.lua:970
+msgid "Freezes"
+msgstr "Dondurmalar"
+
+#: screens/sui_stats_windows.lua:3075
+msgid ""
+"Freezes can only cover a single missed day, and only right after an active "
+"one. Tap yesterday's cell to use one, when eligible."
+msgstr ""
+"Dondurmalar yalnızca tek bir kaçırılan günü ve yalnızca aktif bir günden "
+"hemen sonra kapsayabilir. Uygunsa kullanmak için dünün hücresine dokunun."
+
+#: engines/sui_heatmap_widgets.lua:95 screens/sui_stats_windows.lua:2805
+msgid "Fri"
+msgstr "Cuma"
+
+#: modules/module_clock.lua:58
+msgid "Friday"
+msgstr "Cuma"
+
+#: screens/sui_quicksettings_bar.lua:333 screens/sui_quicksettings_bar.lua:355
+msgid "Frontlight"
+msgstr "Ön ışık"
+
+#: screens/sui_quicksettings_bar.lua:1215
+msgid "Frontlight Slider"
+msgstr "Ön Işık Kaydırıcısı"
+
+#: features/sui_quickactions.lua:411
+msgid "Frontlight not available on this device."
+msgstr "Ön ışık bu cihazda kullanılamıyor."
+
+#: features/sui_backup.lua:650
+#, fuzzy
+msgid "General — %d settings"
+msgstr "Modül ayarlarını aç"
+
+#: screens/sui_menu.lua:2592
+msgid "Gesture Only"
+msgstr "Yalnızca Hareket"
+
+#: screens/sui_menu.lua:4339 screens/sui_menu.lua:4346
+msgid "Global Text Size"
+msgstr "Genel Metin Boyutu"
+
+#: screens/sui_settings_window.lua:352
+msgid "Global custom actions & icons"
+msgstr "Genel özel eylemler ve simgeler"
+
+#: screens/sui_menu.lua:4347
+msgid ""
+"Global scale applied to all of KOReader's interface text — menus, dialogs, "
+"titles, and Simple UI. It does not change the book's reading font size, "
+"which has its own setting.\n"
+"100% is the default size. Useful when a chosen UI font (see UI Font above) "
+"renders smaller or larger than usual."
+msgstr ""
+"KOReader'ın tüm arayüz metinlerine — menüler, iletişim kutuları, başlıklar "
+"ve Simple UI — uygulanan genel ölçek. Kitabın kendi ayarı olan okuma yazı "
+"tipi boyutunu değiştirmez.\n"
+"Varsayılan boyut %100'dür. Seçilen bir arayüz yazı tipi (yukarıdaki Arayüz "
+"Yazı Tipine bakın) normalden küçük veya büyük göründüğünde kullanışlıdır."
+
+#: screens/sui_menu.lua:2489
+msgid ""
+"Global scale for all modules.\n"
+"Individual overrides in Module Settings take precedence.\n"
+"100% is the default size."
+msgstr ""
+"Tüm modüller için genel ölçek.\n"
+"Modül Ayarlarındaki bireysel geçersiz kılmalar önceliklidir.\n"
+"Varsayılan boyut %100'dür."
+
+#: screens/sui_onboarding.lua:166
+msgid "Go to Settings > Home Screen to edit your layout whenever you want."
+msgstr ""
+"İstediğiniz zaman düzeninizi düzenlemek için Ayarlar > Ana Ekran'a gidin."
+
+#: modules/module_reading_goals.lua:1322 modules/module_reading_goals.lua:1387
+#: modules/module_reading_goals.lua:1401
+msgid "Goals"
+msgstr "Hedefler"
+
+#: features/sui_backup.lua:129
+msgid "Goals & Streaks"
+msgstr ""
+
+#: engines/sui_book_grid.lua:1839 engines/sui_book_grid.lua:1850
+msgid "Grid size"
+msgstr "Izgara boyutu"
+
+#: features/sui_quickactions.lua:2415 features/sui_quickactions.lua:2743
+msgid "Group"
+msgstr "Grup"
+
+#: screens/sui_menu.lua:2875
+msgid "Group by Book Series"
+msgstr "Kitapları Seriye Göre Grupla"
+
+#: features/sui_quickactions.lua:2768
+msgid "Group of Quick Actions"
+msgstr "Hızlı Eylemler Grubu"
+
+#: features/sui_quickactions.lua:2750
+msgid "Group: select actions"
+msgstr "Grup: eylemleri seçin"
+
+#: modules/module_currently.lua:1526
+msgid ""
+"Grows or shrinks the cover so its height always matches the text column, "
+"keeping the cover's proportions.\n"
+"The spacing between cover and text stays as set above.\n"
+"The Cover size setting still applies on top of this, and the cover never "
+"shrinks below its 100% size."
+msgstr ""
+"Kapağın oranlarını koruyarak yüksekliğinin her zaman metin sütunuyla "
+"eşleşmesi için kapağı büyütür veya küçültür.\n"
+"Kapak ile metin arasındaki boşluk yukarıda ayarlandığı gibi kalır.\n"
+"Kapak boyutu ayarı bunun üzerine hâlâ uygulanır ve kapak asla %100 boyutunun "
+"altına küçülmez."
+
+#: screens/sui_menu.lua:1311
+msgid ""
+"Height of the bottom navigation bar.\n"
+"100% is the default size."
+msgstr ""
+"Alt gezinme çubuğunun yüksekliği.\n"
+"Varsayılan boyut %100'dür."
+
+#: modules/module_spacer.lua:91
+#, fuzzy
+msgid ""
+"Height of the spacer.\n"
+"100% is the default size.\n"
+"Tap the arrows for fine steps, hold for larger ones."
+msgstr ""
+"Boşluğun yüksekliği.\n"
+"Varsayılan boyut %100'dür."
+
+#: screens/sui_menu.lua:1034
+msgid ""
+"Height of the top status bar.\n"
+"100% is the default size."
+msgstr ""
+"Üst durum çubuğunun yüksekliği.\n"
+"Varsayılan boyut %100'dür."
+
+#: modules/module_collections.lua:1381 screens/sui_menu.lua:480
+#: screens/sui_menu.lua:539 screens/sui_menu.lua:2970 screens/sui_menu.lua:2977
+#: screens/sui_menu.lua:3004 screens/sui_menu.lua:3044
+#: screens/sui_menu.lua:3050 screens/sui_menu.lua:3061
+#: screens/sui_menu.lua:3098 screens/sui_menu.lua:3104
+#: screens/sui_menu.lua:3115 screens/sui_menu.lua:3336
+#: screens/sui_menu.lua:3367
+msgid "Hidden"
+msgstr "Gizli"
+
+#: modules/module_collections.lua:1370
+msgid "Hide Book Spine"
+msgstr "Kitap Sırtını Gizle"
+
+#: modules/module_recent.lua:70
+#, fuzzy
+msgid "Hide Currently Reading book"
+msgstr "Şu Anda Okunanlar"
+
+#: screens/sui_menu.lua:3541
+msgid "Hide Folder Book Spine"
+msgstr "Klasördeki Kitap Sırtını Gizle"
+
+#: modules/module_quick_actions.lua:408 modules/module_quick_actions.lua:561
+#: screens/sui_menu.lua:1990 screens/sui_quicksettings_bar.lua:1254
+msgid "Hide Label"
+msgstr "Etiketi Gizle"
+
+#: screens/sui_menu.lua:3535
+msgid "Hide Selection Underline"
+msgstr "Seçim alt çizgisini gizle"
+
+#: screens/sui_menu.lua:1079
+msgid "Hide Wi-Fi Icon When Off"
+msgstr "Kapalıyken Wi-Fi simgesini gizle"
+
+#: screens/sui_menu.lua:547
+msgid ""
+"Hides the pagination bar on the homescreen.\n"
+"Not available when Navpager is active."
+msgstr ""
+"Ana ekranda sayfalandırma çubuğunu gizler.\n"
+"Navpager aktifken kullanılamaz."
+
+#: screens/sui_menu.lua:2647
+msgid "High-Quality Cover"
+msgstr "Yüksek Kaliteli Kapak"
+
+#: screens/sui_stats_windows.lua:1210 screens/sui_stats_windows.lua:3884
+msgid "Highlights"
+msgstr "Vurgular"
+
+#: features/sui_quickactions.lua:508 features/sui_quickactions.lua:763
+#: features/sui_quickactions.lua:2280 infra/sui_config.lua:120
+msgid "History"
+msgstr "Geçmiş"
+
+#: features/sui_quickactions.lua:770
+msgid "History not available."
+msgstr "Geçmiş kullanılamıyor."
+
+#: features/sui_quickactions.lua:704 infra/sui_config.lua:118
+msgid "Home"
+msgstr "Ana Sayfa"
+
+#: engines/sui_screen_engine.lua:1371 features/sui_backup.lua:109
+#: infra/sui_patches.lua:1151 infra/sui_patches.lua:1178
+#: screens/sui_menu.lua:4579 screens/sui_settings_window.lua:323
+#: screens/sui_settings_window.lua:1081
+msgid "Home Screen"
+msgstr "Ana Ekran"
+
+#: screens/sui_settings_window.lua:1097
+msgid "Home Screen Presets"
+msgstr "Ana Ekran Ön Ayarları"
+
+#: screens/sui_menu.lua:493
+msgid "Home Screen Style"
+msgstr "Ana Ekran Stili"
+
+#: features/sui_quickactions.lua:525
+msgid "Home folder"
+msgstr "Ana klasör"
+
+#: features/sui_quickactions.lua:527
+msgid "Home folder + subfolders"
+msgstr "Ana klasör + alt klasörler"
+
+#: screens/sui_menu.lua:2734
+#, fuzzy
+msgid "Home key opens Home Screen"
+msgstr "PocketBook Ana Ekran Düğmesi Ana Ekranı Açar"
+
+#: features/sui_quickactions.lua:745
+msgid "Homescreen not available."
+msgstr "Ana Ekran kullanılamıyor."
+
+#: modules/module_currently.lua:1493
+msgid ""
+"Horizontal space between the cover and the text.\n"
+"100% is the default spacing."
+msgstr ""
+"Kapak ile metin arasındaki yatay boşluk.\n"
+"Varsayılan boşluk %100'dür."
+
+#: modules/module_reading_goals.lua:785
+msgid "Hours per month:"
+msgstr "Aylık saat:"
+
+#: modules/module_heatmap.lua:302
+msgid ""
+"How many weeks of history to include, and (in Calendar view) how many weeks "
+"the grid shows — this count is unaffected by Scale, which only resizes the "
+"cells. In Time of day view, this only changes how much history feeds the "
+"shading — the grid itself always has one column per hour."
+msgstr ""
+"Kaç haftalık geçmişin dahil edileceği ve (Takvim görünümünde) ızgaranın kaç "
+"hafta göstereceği — bu sayı yalnızca hücrelerin boyutunu değiştiren Ölçekten "
+"etkilenmez. Günün saati görünümünde bu yalnızca gölgelendirmeyi besleyen "
+"geçmiş miktarını değiştirir — ızgaranın kendisi her zaman saat başına bir "
+"sütuna sahiptir."
+
+#: features/sui_quickactions.lua:2440 features/sui_quickactions.lua:2444
+msgid "Icon"
+msgstr "Simge"
+
+#: screens/sui_menu.lua:3724
+msgid "Icon Packs"
+msgstr "Simge Paketleri"
+
+#: screens/sui_menu.lua:3901
+msgid "Icon Presets"
+msgstr "Simge Ön Ayarları"
+
+#: screens/sui_menu.lua:1346 screens/sui_menu.lua:1347
+msgid "Icon Size"
+msgstr "Simge Boyutu"
+
+#: features/sui_backup.lua:147
+msgid "Icon files and installed packs from sui_icons/"
+msgstr ""
+
+#: features/sui_quickactions.lua:2436
+msgid "Icon: Default"
+msgstr "Simge: Varsayılan"
+
+#: screens/sui_menu.lua:208 screens/sui_menu.lua:3670
+msgid "Icons"
+msgstr "Simgeler"
+
+#: screens/sui_menu.lua:209
+msgid "Icons only"
+msgstr "Yalnızca Simgeler"
+
+#: screens/sui_settings_window.lua:345
+msgid "Icons, fonts and appearance"
+msgstr "Simgeler, yazı tipleri ve görünüm"
+
+#: screens/sui_onboarding.lua:170
+msgid ""
+"If you selected the Momentum Preset, long press the Reading Goal module to "
+"choose and set your reading goals."
+msgstr ""
+"Momentum Ön Ayarını seçtiyseniz, okuma hedeflerinizi seçmek ve ayarlamak "
+"için Okuma Hedefi modülüne uzun basın."
+
+#: features/sui_backup.lua:1136
+msgid "Import Backup…"
+msgstr ""
+
+#: features/sui_presets.lua:1077 screens/sui_menu.lua:4240
+msgid "Import preset"
+msgstr "Ön ayarı içe aktar"
+
+#: infra/sui_compat_check.lua:306
+msgid "Incompatible items have been disabled:"
+msgstr ""
+
+#: screens/sui_menu.lua:3809
+msgid "Install pack from ZIP"
+msgstr "ZIP'ten paket kur"
+
+#: screens/sui_menu.lua:3302
+msgid "Intensity"
+msgstr "Yoğunluk"
+
+#: screens/sui_menu.lua:1517
+msgid ""
+"Invalid arrangement.\n"
+"Keep items between the Left and Right separators."
+msgstr ""
+"Geçersiz düzenleme.\n"
+"Öğeleri Sol ve Sağ ayırıcılar arasında tutun."
+
+#: screens/sui_menu.lua:733
+msgid ""
+"Invalid arrangement.\n"
+"Keep the Left, Center and Right separators in order."
+msgstr ""
+"Geçersiz düzenleme.\n"
+"Sol, Orta ve Sağ ayırıcıları sırayla tutun."
+
+#: features/sui_presets.lua:434 features/sui_presets.lua:614
+msgid "Invalid data"
+msgstr "Geçersiz veri"
+
+#: features/sui_quickactions.lua:2179
+msgid "Invalid input. Please enter 1–6 hexadecimal digits (0–9, A–F)."
+msgstr ""
+"Geçersiz giriş. Lütfen 1-6 arası onaltılık (hex) basamak girin (0-9, A-F)."
+
+#: features/sui_presets.lua:430 features/sui_presets.lua:610
+msgid "Invalid preset file"
+msgstr "Geçersiz ön ayar dosyası"
+
+#: screens/sui_menu.lua:2394
+msgid "Invert in Night Mode"
+msgstr "Gece Modunda Ters Çevir"
+
+#: modules/module_reading_stats.lua:748 modules/module_reading_stats.lua:769
+#: modules/module_reading_stats.lua:791 modules/module_clock.lua:1070
+#: modules/module_clock.lua:1093 modules/module_clock.lua:1102
+#: modules/module_clock.lua:1140 modules/module_coverdeck.lua:1554
+#: modules/module_coverdeck.lua:1594 modules/module_coverdeck.lua:1608
+#: modules/module_currently.lua:1658 modules/module_currently.lua:1663
+#: modules/module_currently.lua:1686 screens/sui_menu.lua:857
+#: screens/sui_menu.lua:862 screens/sui_menu.lua:951 screens/sui_menu.lua:2000
+#: screens/sui_menu.lua:2005 screens/sui_menu.lua:2031
+msgid "Items"
+msgstr "Öğeler"
+
+#: engines/sui_heatmap_widgets.lua:87
+msgid "Jan"
+msgstr "Oca"
+
+#: modules/module_clock.lua:61 screens/sui_stats_windows.lua:2815
+msgid "January"
+msgstr "Ocak"
+
+#: engines/sui_heatmap_widgets.lua:88
+msgid "Jul"
+msgstr "Tem"
+
+#: modules/module_clock.lua:62 screens/sui_stats_windows.lua:2816
+msgid "July"
+msgstr "Temmuz"
+
+#: engines/sui_heatmap_widgets.lua:87
+msgid "Jun"
+msgstr "Haz"
+
+#: modules/module_clock.lua:62 screens/sui_stats_windows.lua:2816
+msgid "June"
+msgstr "Haziran"
+
+#: modules/module_quick_actions.lua:678
+msgid "Justified"
+msgstr "İki Yana Yaslı"
+
+#: screens/sui_menu.lua:517
+msgid "KOReader"
+msgstr "KOReader"
+
+#: screens/sui_stats_windows.lua:2727
+msgid "LAST 7 DAYS"
+msgstr "SON 7 GÜN"
+
+#: modules/module_reading_stats.lua:857 modules/module_reading_goals.lua:1314
+#: modules/module_quick_actions.lua:578 screens/sui_quicksettings_bar.lua:1237
+msgid "Label"
+msgstr "Etiket"
+
+#: screens/sui_menu.lua:1373
+#, fuzzy
+msgid "Label Font"
+msgstr "Etiket"
+
+#: screens/sui_menu.lua:2520
+msgid "Label Scale"
+msgstr "Etiket Ölçeği"
+
+#: screens/sui_menu.lua:1359 screens/sui_menu.lua:1360
+msgid "Label Size"
+msgstr "Etiket Boyutu"
+
+#: screens/sui_menu.lua:2509
+msgid "Labels"
+msgstr "Etiketler"
+
+#: screens/sui_menu.lua:1839
+msgid "Large"
+msgstr "Büyük"
+
+#: features/sui_backup.lua:1032
+msgid "Last backup: %s%s"
+msgstr ""
+
+#: features/sui_backup.lua:1029
+msgid "Last backup: never"
+msgstr ""
+
+#: features/sui_backup.lua:1010 infra/sui_updater.lua:449
+#: screens/sui_menu.lua:444 screens/sui_menu.lua:847 screens/sui_menu.lua:1058
+#: screens/sui_menu.lua:1119 screens/sui_menu.lua:1335
+#: screens/sui_menu.lua:1803 screens/sui_menu.lua:3467
+#: screens/sui_menu.lua:3490 screens/sui_menu.lua:3512
+#: screens/sui_menu.lua:4361 screens/sui_menu.lua:4563
+#: screens/sui_quicksettings_bar.lua:1133
+msgid "Later"
+msgstr "Daha Sonra"
+
+#: modules/module_reading_goals.lua:1543 modules/module_currently.lua:1512
+msgid "Layout"
+msgstr "Düzen"
+
+#: screens/sui_settings_window.lua:1088 screens/sui_settings_window.lua:1089
+msgid "Layout Editor"
+msgstr "Düzen Düzenleyici"
+
+#: features/sui_backup.lua:110
+#, fuzzy
+msgid "Layout, modules, custom screens, presets"
+msgstr "Henüz özel ekran yok."
+
+#: screens/sui_settings_window.lua:324
+msgid "Layout, wallpaper, presets and behaviour"
+msgstr "Düzen, duvar kağıdı, ön ayarlar ve davranış"
+
+#: modules/module_quote.lua:124 modules/module_quote.lua:1568
+#: modules/module_action_list.lua:66 modules/module_action_list.lua:477
+#: modules/module_reading_stats.lua:111 modules/module_reading_stats.lua:912
+#: modules/module_reading_goals.lua:134 modules/module_reading_goals.lua:1602
+#: modules/module_clock.lua:165 modules/module_clock.lua:1232
+#: modules/module_quick_actions.lua:688 screens/sui_menu.lua:704
+#: screens/sui_menu.lua:937 screens/sui_menu.lua:1484 screens/sui_menu.lua:1691
+msgid "Left"
+msgstr "Sol"
+
+#: modules/module_heatmap.lua:179 engines/sui_heatmap_widgets.lua:375
+msgid "Less"
+msgstr "Daha az"
+
+#: features/sui_quickactions.lua:675 features/sui_backup.lua:119
+#: infra/sui_config.lua:117 infra/sui_config.lua:401
+#: screens/sui_titlebar.lua:1120 screens/sui_menu.lua:4583
+#: screens/sui_settings_window.lua:337 screens/sui_settings_window.lua:1084
+msgid "Library"
+msgstr "Kütüphane"
+
+#: screens/sui_menu.lua:1811 screens/sui_menu.lua:1814
+msgid "Library Buttons"
+msgstr "Kütüphane Düğmeleri"
+
+#: features/sui_presets.lua:191
+msgid "Library View"
+msgstr "Kütüphane Görünümü"
+
+#: modules/module_collections.lua:1415 modules/module_coverdeck.lua:1698
+#: modules/module_currently.lua:2003 engines/sui_book_grid.lua:1916
+#: screens/sui_menu.lua:3018 screens/sui_menu.lua:3030
+#: screens/sui_menu.lua:3072 screens/sui_menu.lua:3084
+#: screens/sui_menu.lua:3126 screens/sui_menu.lua:3138
+#: screens/sui_menu.lua:3193 screens/sui_menu.lua:3205
+#: screens/sui_menu.lua:3260 screens/sui_menu.lua:3272
+#: screens/sui_menu.lua:3414 screens/sui_menu.lua:3419
+msgid "Light"
+msgstr "Açık"
+
+#: screens/sui_menu.lua:2405
+msgid "Lighten"
+msgstr "Aydınlat"
+
+#: screens/sui_menu.lua:2416
+msgid "Lighten Wallpaper"
+msgstr "Duvar Kağıdını Aydınlat"
+
+#: modules/module_reading_stats.lua:887
+msgid "List"
+msgstr "Liste"
+
+#: screens/sui_stats_windows.lua:2491
+msgid "Loading statistics…"
+msgstr "İstatistikler yükleniyor…"
+
+#: screens/sui_menu.lua:2468
+msgid "Lock Scale"
+msgstr "Ölçeği Kilitle"
+
+#: infra/sui_config.lua:1529
+msgid "Long Press"
+msgstr "Uzun Basma"
+
+#: screens/sui_onboarding.lua:161
+msgid "Long press to customize"
+msgstr "Özelleştirmek için uzun basın"
+
+#: features/sui_backup.lua:522 features/sui_backup.lua:571
+#: features/sui_presets.lua:413 features/sui_presets.lua:425
+#: features/sui_presets.lua:593 features/sui_presets.lua:605
+msgid "LuaSettings module unavailable"
+msgstr "LuaSettings modülü kullanılamıyor"
+
+#: screens/sui_onboarding.lua:127
+msgid "Make it yours"
+msgstr "Kendinize özgü hale getirin"
+
+#: screens/sui_menu.lua:2735
+#, fuzzy
+msgid ""
+"Makes the device's physical Home key open the SimpleUI Home Screen — while "
+"reading and while browsing files — instead of KOReader's native Home "
+"behaviour. The file browser title-bar home icon still goes to the home "
+"folder."
+msgstr ""
+"Cihazın fiziksel Ana Ekran düğmesinin — hem okurken hem de dosyalara göz "
+"atarken — KOReader'ın yerel Ana Ekran davranışı yerine her zaman SimpleUI "
+"Ana Ekranını açmasını sağlar."
+
+#: features/sui_presets.lua:902 features/sui_presets.lua:978
+#: features/sui_presets.lua:983 screens/sui_menu.lua:4068
+#: screens/sui_menu.lua:4142 screens/sui_menu.lua:4147
+msgid "Manage presets"
+msgstr "Ön ayarları yönet"
+
+#: modules/module_collections.lua:525
+msgid "Manual order"
+msgstr "Manuel sıra"
+
+#: modules/module_reading_goals.lua:1533
+msgid "Manually Tracked Books"
+msgstr "Manuel Takip Edilen Kitaplar"
+
+#: modules/module_reading_goals.lua:1521
+msgid "Manually Tracked Books  (%s)"
+msgstr "Manuel Takip Edilen Kitaplar  (%s)"
+
+#: engines/sui_heatmap_widgets.lua:87
+msgid "Mar"
+msgstr "Mar"
+
+#: modules/module_clock.lua:61 screens/sui_stats_windows.lua:2815
+msgid "March"
+msgstr "Mart"
+
+#: screens/sui_quicksettings_bar.lua:380 screens/sui_quicksettings_bar.lua:486
+msgid "Max"
+msgstr "Maks"
+
+#: modules/module_clock.lua:62 engines/sui_heatmap_widgets.lua:87
+#: screens/sui_stats_windows.lua:2816
+msgid "May"
+msgstr "Mayıs"
+
+#: screens/sui_titlebar.lua:102 screens/sui_titlebar.lua:107
+msgid "Menu"
+msgstr "Menü"
+
+#: features/sui_style.lua:81
+msgid "Menu Button"
+msgstr "Menü Düğmesi"
+
+#: modules/module_clock.lua:385
+msgid "Midnight"
+msgstr "Gece yarısı"
+
+#: features/sui_presets.lua:153
+msgid "Mindful Reading"
+msgstr "Bilinçli Okuma"
+
+#: screens/sui_menu.lua:372
+msgid "Minimum 1 tab required in navpager mode."
+msgstr "Navpager modunda en az 1 sekme gereklidir."
+
+#: screens/sui_menu.lua:373
+msgid "Minimum 2 tabs required. Select another tab first."
+msgstr "En az 2 sekme gereklidir. Önce başka bir sekme seçin."
+
+#: modules/module_reading_goals.lua:797
+msgid "Minutes per day:"
+msgstr "Günlük dakika:"
+
+#: screens/sui_menu.lua:456
+msgid "Mode"
+msgstr "Mod"
+
+#: screens/sui_menu.lua:2486
+msgid "Module Scale"
+msgstr "Modül Ölçeği"
+
+#: infra/sui_config.lua:1526 screens/sui_menu.lua:2207
+msgid "Module Settings"
+msgstr "Modül Ayarları"
+
+#: screens/sui_menu.lua:3728
+msgid "Module unavailable"
+msgstr "Modül kullanılamıyor"
+
+#: screens/sui_menu.lua:2479 screens/sui_menu.lua:2754
+msgid "Modules"
+msgstr "Modüller"
+
+#: screens/sui_menu.lua:2195
+msgid "Modules  (%d)"
+msgstr "Modüller  (%d)"
+
+#: engines/sui_screen_engine.lua:2808
+msgid ""
+"Modules exceed the visible area.\n"
+"Move some to another page or adjust the scale."
+msgstr ""
+"Modüller görünür alanı aşıyor.\n"
+"Bazılarını başka bir sayfaya taşıyın veya ölçeği ayarlayın."
+
+#: features/sui_presets.lua:173
+msgid "Momentum"
+msgstr "Momentum"
+
+#: engines/sui_heatmap_widgets.lua:95 screens/sui_stats_windows.lua:2805
+msgid "Mon"
+msgstr "Pazartesi"
+
+#: modules/module_clock.lua:57
+msgid "Monday"
+msgstr "Pazartesi"
+
+#: modules/module_reading_goals.lua:1345 modules/module_reading_goals.lua:1392
+#: modules/module_reading_goals.lua:1429 modules/module_reading_goals.lua:1460
+msgid "Monthly Goal"
+msgstr "Aylık Hedef"
+
+#: modules/module_reading_goals.lua:784
+msgid "Monthly Reading Goal"
+msgstr "Aylık Okuma Hedefi"
+
+#: engines/sui_heatmap_widgets.lua:382
+msgid "More"
+msgstr "Daha fazla"
+
+#: main.lua:1100
+msgid "More by %s (%d)"
+msgstr "%s yazarının diğerleri (%d)"
+
+#: engines/sui_window.lua:2872
+msgid "Move down"
+msgstr "Aşağı taşı"
+
+#: engines/sui_window.lua:2866 screens/sui_settings_window.lua:708
+#: screens/sui_settings_window.lua:743
+msgid "Move to page"
+msgstr "Sayfaya taşı"
+
+#: engines/sui_window.lua:2869
+msgid "Move up"
+msgstr "Yukarı taşı"
+
+#: modules/module_quote.lua:1417
+msgid "My Highlights"
+msgstr "Vurgularım"
+
+#: features/sui_presets.lua:800 features/sui_presets.lua:805
+msgid "My Presets"
+msgstr "Ön Ayarlarım"
+
+#: features/sui_quickactions.lua:2531
+msgid "Name"
+msgstr "Ad"
+
+#: modules/module_collections.lua:526
+msgid "Name (A–Z)"
+msgstr "Ad (A-Z)"
+
+#: modules/module_collections.lua:527
+msgid "Name (Z–A)"
+msgstr "Ad (Z-A)"
+
+#: screens/sui_menu.lua:3154 screens/sui_menu.lua:3163
+#: screens/sui_menu.lua:3175 features/library/sui_foldercovers.lua:314
+msgid "Native"
+msgstr "Yerel"
+
+#: screens/sui_menu.lua:2792 screens/sui_bottombar.lua:931
+msgid "Navigation Bar"
+msgstr "Gezinme Çubuğu"
+
+#: screens/sui_menu.lua:2340
+#, fuzzy
+msgid "Navigation Bar Opacity"
+msgstr "Gezinme Çubuğu Boyutu"
+
+#: screens/sui_menu.lua:1310
+msgid "Navigation Bar Size"
+msgstr "Gezinme Çubuğu Boyutu"
+
+#: screens/sui_menu.lua:1118
+msgid ""
+"Navigation Bar will be %s after restart.\n"
+"\n"
+"Restart now?"
+msgstr ""
+"Gezinme Çubuğu yeniden başlatıldıktan sonra %s olacak.\n"
+"\n"
+"Şimdi yeniden başlatılsın mı?"
+
+#: features/sui_backup.lua:115
+msgid "Navigation, status, title and quick settings bars"
+msgstr ""
+
+#: features/sui_style.lua:1295 screens/sui_menu.lua:469
+msgid "Navpager"
+msgstr "Navpager"
+
+#: screens/sui_menu.lua:476
+msgid ""
+"Navpager enabled.\n"
+"\n"
+"Restart now?"
+msgstr ""
+"Navpager etkinleştirildi.\n"
+"\n"
+"Şimdi yeniden başlatılsın mı?"
+
+#: features/sui_style.lua:161
+msgid "Navpager: Next"
+msgstr "Navpager: Sonraki"
+
+#: features/sui_style.lua:155
+msgid "Navpager: Previous"
+msgstr "Navpager: Önceki"
+
+#: features/sui_quickactions.lua:2145
+msgid "Nerd Font Icon"
+msgstr "Nerd Font Simgesi"
+
+#: features/sui_quickactions.lua:2210
+msgid "Nerd Font symbol…"
+msgstr "Nerd Font sembolü…"
+
+#: features/sui_quickactions.lua:275
+msgid "Network manager unavailable."
+msgstr "Ağ yöneticisi kullanılamıyor."
+
+#: screens/sui_menu.lua:2603
+msgid "Never"
+msgstr "Asla"
+
+#: modules/module_new_books.lua:137 engines/sui_book_grid.lua:552
+#: features/library/sui_foldercovers.lua:1290
+#: features/library/sui_foldercovers.lua:1938
+#: features/library/sui_cover_widgets.lua:467
+msgid "New"
+msgstr "Yeni"
+
+#: engines/sui_book_grid.lua:2071
+msgid "New Badge Color"
+msgstr "Yeni Rozet Rengi"
+
+#: screens/sui_menu.lua:3217
+msgid "New Book"
+msgstr "Yeni Kitap"
+
+#: engines/sui_book_grid.lua:2063 engines/sui_book_grid.lua:2076
+msgid "New Book Badge"
+msgstr "Yeni Kitap Rozeti"
+
+#: modules/module_new_books.lua:82 modules/module_new_books.lua:83
+msgid "New Books"
+msgstr "Yeni Kitaplar"
+
+#: features/sui_quickactions.lua:2404
+msgid "New Quick Action"
+msgstr "Yeni Hızlı Eylem"
+
+#: features/library/sui_group_actions.lua:103
+msgid "New collection name"
+msgstr "Yeni koleksiyon adı"
+
+#: screens/sui_bottombar.lua:582
+msgid "Next"
+msgstr "İleri"
+
+#: features/sui_quickactions.lua:937 infra/sui_config.lua:129
+msgid "Night Mode"
+msgstr "Gece Modu"
+
+#: modules/module_clock.lua:316
+msgid "Nine"
+msgstr "dokuz"
+
+#: modules/module_clock.lua:320
+msgid "Nineteen"
+msgstr "on dokuz"
+
+#: screens/sui_stats_windows.lua:1217
+msgid "No"
+msgstr "Hayır"
+
+#: modules/module_quote.lua:1474 modules/module_quote.lua:1523
+msgid "No .lua files found in sui_quotes/"
+msgstr "sui_quotes/ klasöründe .lua dosyası bulunamadı"
+
+#: screens/sui_menu.lua:3847
+msgid ""
+"No .zip files found.\n"
+"Place .zip files in:\n"
+"%1"
+msgstr ""
+".zip dosyası bulunamadı.\n"
+".zip dosyalarını şuraya yerleştirin:\n"
+"%1"
+
+#: screens/sui_quicksettings_bar.lua:1151
+#: screens/sui_quicksettings_bar.lua:1171
+msgid "No actions active yet."
+msgstr "Henüz etkin eylem yok."
+
+#: modules/module_action_list.lua:95 modules/module_action_list.lua:114
+#: modules/module_quick_actions.lua:150 features/sui_quickactions.lua:1680
+#: screens/sui_settings_window.lua:661
+msgid "No actions configured"
+msgstr "Yapılandırılmış eylem yok"
+
+#: modules/module_action_list.lua:94 modules/module_action_list.lua:113
+#: modules/module_quick_actions.lua:149
+msgid "No actions configured  —  long press to configure"
+msgstr "Yapılandırılmış eylem yok — yapılandırmak için uzun basın"
+
+#: screens/sui_quicksettings_bar.lua:292
+msgid ""
+"No actions configured.\n"
+"Go to Bars → Quick Settings Bar."
+msgstr ""
+"Yapılandırılmış eylem yok.\n"
+"Çubuklar → Hızlı Ayarlar Çubuğu'na gidin."
+
+#: features/sui_backup.lua:1171
+#, fuzzy
+msgid "No backup loaded yet."
+msgstr "Henüz hiçbir kitap açılmadı"
+
+#: features/sui_quickactions.lua:796
+msgid "No book in history."
+msgstr "Geçmişte kitap yok."
+
+#: screens/sui_stats_windows.lua:785
+msgid "No books finished in %s"
+msgstr "%s içinde bitirilen kitap yok"
+
+#: features/library/sui_foldercovers.lua:651
+#: features/library/sui_foldercovers.lua:754
+msgid "No books found in this folder."
+msgstr "Bu klasörde kitap bulunamadı."
+
+#: features/library/sui_series_grouping.lua:95
+#: features/library/sui_series_grouping.lua:108
+msgid "No books found in this series."
+msgstr "Bu seride kitap bulunamadı."
+
+#: features/library/sui_library_browse.lua:370
+#: features/library/sui_library_browse.lua:392
+#: features/library/sui_group_actions.lua:39
+#: features/library/sui_group_actions.lua:96
+msgid "No books found."
+msgstr "Kitap bulunamadı."
+
+#: modules/module_tbr.lua:402 modules/module_tbr.lua:427
+#: modules/module_tbr.lua:502
+msgid "No books in To Be Read list."
+msgstr "Okunacaklar listesinde kitap yok."
+
+#: modules/module_feat_coll.lua:257 modules/module_feat_coll.lua:281
+#: modules/module_feat_coll.lua:350
+msgid "No books in this collection."
+msgstr "Bu koleksiyonda kitap yok."
+
+#: engines/sui_screen_engine.lua:441
+msgid "No books opened yet"
+msgstr "Henüz hiçbir kitap açılmadı"
+
+#: modules/module_coverdeck.lua:634 modules/module_currently.lua:501
+msgid "No books to show yet — open a book to see it here."
+msgstr ""
+
+#: modules/module_feat_coll.lua:407 screens/sui_settings_window.lua:673
+msgid "No collection selected"
+msgstr "Koleksiyon seçilmedi"
+
+#: modules/module_feat_coll.lua:406
+msgid "No collection selected  —  long press to configure"
+msgstr "Koleksiyon seçilmedi — yapılandırmak için uzun basın"
+
+#: modules/module_coverdeck.lua:1356
+msgid "No collections found"
+msgstr "Koleksiyon bulunamadı"
+
+#: modules/module_collections.lua:1271 modules/module_collections.lua:1439
+#: modules/module_feat_coll.lua:134
+msgid "No collections found."
+msgstr "Koleksiyon bulunamadı."
+
+#: modules/module_collections.lua:1524
+msgid "No collections selected"
+msgstr "Koleksiyon seçilmedi"
+
+#: modules/module_collections.lua:1523
+msgid "No collections selected  —  long press to configure"
+msgstr "Koleksiyon seçilmedi — yapılandırmak için uzun basın"
+
+#: modules/module_quote.lua:927
+msgid ""
+"No custom quotes found. Add a .lua file to the plugin's sui_quotes/ folder "
+"and select it in Settings."
+msgstr ""
+"Özel alıntı bulunamadı. Eklentinin sui_quotes/ klasörüne bir .lua dosyası "
+"ekleyin ve Ayarlar'dan seçin."
+
+#: screens/sui_settings_window.lua:445
+msgid "No custom screens yet."
+msgstr "Henüz özel ekran yok."
+
+#: infra/sui_updater.lua:498
+msgid ""
+"No download file found.\n"
+"\n"
+"Open the releases page?"
+msgstr ""
+"İndirme dosyası bulunamadı.\n"
+"\n"
+"GitHub sürümler sayfası açılsın mı?"
+
+#: features/sui_presets.lua:405 features/sui_presets.lua:585
+msgid "No export directory"
+msgstr "Dışa aktarma dizini yok"
+
+#: screens/sui_stats_windows.lua:159
+msgid "No filepath."
+msgstr "Dosya yolu yok."
+
+#: features/sui_quickactions.lua:3208
+msgid ""
+"No folder, collection or plugin configured.\n"
+"Go to Simple UI → Settings → Quick Actions to set one."
+msgstr ""
+"Hiçbir klasör, koleksiyon veya eklenti yapılandırılmadı.\n"
+"Bir tane ayarlamak için Simple UI → Ayarlar → Hızlı Eylemler yolunu izleyin."
+
+#: features/sui_style.lua:1826
+msgid "No fonts found."
+msgstr "Yazı tipi bulunamadı."
+
+#: modules/module_quote.lua:999
+msgid "No highlights found. Open a book and highlight some passages."
+msgstr "Vurgu bulunamadı. Bir kitap açıp bazı bölümleri vurgulayın."
+
+#: features/library/sui_library_search.lua:187
+#, fuzzy
+msgid "No home folder set."
+msgstr "Ana klasör"
+
+#: features/sui_quickactions.lua:2245
+msgid "No icons found in:"
+msgstr "Şurada simge bulunamadı:"
+
+#: engines/sui_window.lua:2540 engines/sui_window.lua:3189
+msgid "No items available."
+msgstr "Kullanılabilir öğe yok."
+
+#: modules/module_collections.lua:1219 modules/module_action_list.lua:355
+#: modules/module_action_list.lua:380 modules/module_reading_stats.lua:772
+#: modules/module_reading_stats.lua:793 modules/module_reading_goals.lua:1395
+#: modules/module_reading_goals.lua:1402 modules/module_clock.lua:1105
+#: modules/module_coverdeck.lua:1602 modules/module_coverdeck.lua:1610
+#: modules/module_currently.lua:1680 modules/module_currently.lua:1764
+#: modules/module_currently.lua:1896 modules/module_currently.lua:1939
+#: modules/module_quick_actions.lua:426 modules/module_quick_actions.lua:451
+#: engines/sui_window.lua:3099 screens/sui_menu.lua:875
+#: screens/sui_menu.lua:953 screens/sui_menu.lua:1145 screens/sui_menu.lua:1196
+#: screens/sui_menu.lua:1600 screens/sui_menu.lua:1707
+#: screens/sui_menu.lua:2008 screens/sui_menu.lua:2033
+msgid "No items selected."
+msgstr "Öğe seçilmedi."
+
+#: modules/module_clock.lua:1142
+#, fuzzy
+msgid "No items."
+msgstr "Öğe seçilmedi."
+
+#: screens/sui_settings_window.lua:579 screens/sui_settings_window.lua:754
+msgid "No modules"
+msgstr "Modül yok"
+
+#: screens/sui_settings_window.lua:740
+msgid "No other pages available."
+msgstr "Başka sayfa yok."
+
+#: screens/sui_menu.lua:3868
+msgid "No packs found."
+msgstr "Paket bulunamadı."
+
+#: features/sui_quickactions.lua:2626
+msgid "No plugins found."
+msgstr "Eklenti bulunamadı."
+
+#: features/sui_presets.lua:1084 screens/sui_menu.lua:4248
+msgid ""
+"No preset files found.\n"
+"Place .lua files in:\n"
+"%1"
+msgstr ""
+"Ön ayar dosyası bulunamadı.\n"
+".lua dosyalarını şuraya yerleştirin:\n"
+"%1"
+
+#: features/sui_presets.lua:1061 screens/sui_menu.lua:4224
+msgid "No presets found."
+msgstr "Ön ayar bulunamadı."
+
+#: modules/module_quote.lua:961
+msgid "No quotes found."
+msgstr "Alıntı bulunamadı."
+
+#: features/sui_quickactions.lua:3521
+msgid "No recent books."
+msgstr "Son kitap yok."
+
+#: features/library/sui_library_search.lua:198
+#, fuzzy
+msgid "No results for: %1"
+msgstr "Ön ayar bulunamadı."
+
+#: screens/sui_stats_windows.lua:168 screens/sui_stats_windows.lua:202
+#: screens/sui_stats_windows.lua:3565
+msgid "No statistics found for this book."
+msgstr "Bu kitap için istatistik bulunamadı."
+
+#: modules/module_coverdeck.lua:1477
+msgid "No statistics selected."
+msgstr "İstatistik seçilmedi."
+
+#: modules/module_reading_stats.lua:519
+msgid "No stats selected"
+msgstr "İstatistik seçilmedi"
+
+#: modules/module_reading_stats.lua:518
+msgid "No stats selected  —  long press to configure"
+msgstr "İstatistik seçilmedi — yapılandırmak için uzun basın"
+
+#: features/sui_quickactions.lua:2652
+msgid "No system actions found."
+msgstr "Sistem eylemi bulunamadı."
+
+#: screens/sui_menu.lua:2319
+msgid "No wallpapers found."
+msgstr "Duvar kağıdı bulunamadı."
+
+#: engines/sui_book_grid.lua:1939 engines/sui_book_grid.lua:2057
+#: features/sui_quickactions.lua:2524 screens/sui_menu.lua:3155
+#: screens/sui_menu.lua:3164 screens/sui_menu.lua:3182
+#: screens/sui_menu.lua:3222 screens/sui_menu.lua:3231
+#: screens/sui_menu.lua:3249 features/library/sui_foldercovers.lua:319
+msgid "None"
+msgstr "Hiçbiri"
+
+#: modules/module_clock.lua:388
+msgid "Noon"
+msgstr "Öğlen"
+
+#: features/sui_backup.lua:576 features/sui_backup.lua:580
+#: features/sui_backup.lua:590 features/sui_backup.lua:775
+#: features/sui_backup.lua:932
+msgid "Not a valid backup file."
+msgstr ""
+
+#: modules/module_reading_goals.lua:1443 modules/module_reading_goals.lua:1458
+#: modules/module_reading_goals.lua:1473
+msgid "Not set"
+msgstr "Ayarlanmadı"
+
+#: screens/sui_stats_windows.lua:1211 screens/sui_stats_windows.lua:3885
+msgid "Notes"
+msgstr "Notlar"
+
+#: features/sui_backup.lua:987
+msgid "Nothing selected to import."
+msgstr ""
+
+#: engines/sui_heatmap_widgets.lua:88
+msgid "Nov"
+msgstr "Kas"
+
+#: modules/module_clock.lua:63 screens/sui_stats_windows.lua:2817
+msgid "November"
+msgstr "Kasım"
+
+#: engines/sui_book_grid.lua:1823 engines/sui_book_grid.lua:1824
+msgid "Number of Books"
+msgstr "Kitap Sayısı"
+
+#: screens/sui_menu.lua:2968
+msgid "Number of Books in Folder"
+msgstr "Klasördeki Kitap Sayısı"
+
+#: screens/sui_menu.lua:3042
+msgid "Number of Pages"
+msgstr "Sayfa Sayısı"
+
+#: modules/module_clock.lua:406
+msgid "O'Clock"
+msgstr "tam"
+
+#: features/sui_quickactions.lua:2158 infra/sui_compat_check.lua:207
+msgid "OK"
+msgstr "Tamam"
+
+#: engines/sui_heatmap_widgets.lua:88
+msgid "Oct"
+msgstr "Eki"
+
+#: modules/module_clock.lua:63 screens/sui_stats_windows.lua:2817
+msgid "October"
+msgstr "Ekim"
+
+#: modules/module_coverdeck.lua:1708 modules/module_currently.lua:2035
+#: engines/sui_book_grid.lua:2024 engines/sui_book_grid.lua:2050
+#: screens/sui_menu.lua:1448 screens/sui_menu.lua:1658
+#: screens/sui_menu.lua:3288 screens/sui_menu.lua:3453
+#: screens/sui_menu.lua:4545
+msgid "Off"
+msgstr "Kapalı"
+
+#: modules/module_clock.lua:351
+msgid "Oh"
+msgstr "sıfır"
+
+#: modules/module_coverdeck.lua:1708 modules/module_currently.lua:2035
+#: engines/sui_book_grid.lua:2024 engines/sui_book_grid.lua:2050
+#: screens/sui_menu.lua:1448 screens/sui_menu.lua:1658
+#: screens/sui_menu.lua:4545
+msgid "On"
+msgstr "Açık"
+
+#: modules/module_coverdeck.lua:1682
+msgid "On side covers too"
+msgstr ""
+
+#: modules/module_clock.lua:314
+msgid "One"
+msgstr "bir"
+
+#: modules/module_quote.lua:1306 engines/sui_screen_engine.lua:791
+#: features/sui_quickactions.lua:3476 screens/sui_stats_windows.lua:771
+#: features/library/sui_library_search.lua:69
+#: features/library/sui_library_search.lua:142
+msgid "Open"
+msgstr "Aç"
+
+#: modules/module_collections.lua:1105
+msgid "Open Module Settings"
+msgstr "Modül Ayarlarını Aç"
+
+#: engines/sui_screen_engine.lua:450
+msgid "Open a book to get started"
+msgstr "Başlamak için bir kitap açın"
+
+#: infra/sui_updater.lua:499
+msgid "Open in browser"
+msgstr "Tarayıcıda aç"
+
+#: features/library/sui_book_hold_dialog.lua:517
+msgid "Open module settings"
+msgstr "Modül ayarlarını aç"
+
+#: modules/module_quote.lua:1305 engines/sui_screen_engine.lua:790
+#: features/sui_quickactions.lua:3475 screens/sui_stats_windows.lua:769
+#: features/library/sui_library_search.lua:68
+msgid "Open this file?"
+msgstr "Bu dosya açılsın mı?"
+
+#: features/library/sui_book_hold_dialog.lua:387
+msgid "Open with…"
+msgstr "Şununla aç…"
+
+#: screens/sui_menu.lua:2685
+msgid "Overflow Warning"
+msgstr "Taşma Uyarısı"
+
+#: screens/sui_menu.lua:2932
+msgid "Overlays"
+msgstr "Katmanlar"
+
+#: features/sui_presets.lua:883 features/sui_presets.lua:913
+#: features/sui_presets.lua:1045 screens/sui_menu.lua:4050
+#: screens/sui_menu.lua:4079 screens/sui_menu.lua:4208
+msgid "Overwrite"
+msgstr "Üzerine yaz"
+
+#: features/sui_presets.lua:912 features/sui_presets.lua:1044
+msgid "Overwrite preset \"%s\" with the current homescreen settings?"
+msgstr "\"%s\" ön ayarı geçerli ana ekran ayarlarıyla üzerine yazılsın mı?"
+
+#: screens/sui_menu.lua:4078 screens/sui_menu.lua:4207
+msgid "Overwrite preset \"%s\" with the current icon settings?"
+msgstr "\"%s\" ön ayarı geçerli simge ayarlarıyla üzerine yazılsın mı?"
+
+#: screens/sui_menu.lua:3883
+msgid ""
+"Pack \"%s\" applied.\n"
+"%d icons replaced."
+msgstr ""
+"\"%s\" paketi uygulandı.\n"
+"%d simge değiştirildi."
+
+#: screens/sui_menu.lua:3801
+msgid ""
+"Pack \"%s\" installed.\n"
+"You can now apply it from the list."
+msgstr ""
+"\"%s\" paketi kuruldu.\n"
+"Artık listeden uygulayabilirsiniz."
+
+#: features/sui_style.lua:2129
+msgid "Pack folder not accessible: "
+msgstr "Paket klasörüne erişilemiyor: "
+
+#: engines/sui_screen_engine.lua:2044 engines/sui_window.lua:1435
+#: infra/sui_patches.lua:2290 infra/sui_patches.lua:2887
+msgid "Page %1 of %2"
+msgstr "Sayfa %1 / %2"
+
+#: screens/sui_settings_window.lua:553 screens/sui_settings_window.lua:717
+#: screens/sui_settings_window.lua:1103
+msgid "Page %d"
+msgstr "Sayfa %d"
+
+#: screens/sui_settings_window.lua:552 screens/sui_settings_window.lua:716
+#: screens/sui_settings_window.lua:1102
+msgid "Page 1 (Home)"
+msgstr "Sayfa 1 (Ana Ekran)"
+
+#: screens/sui_stats_windows.lua:947 screens/sui_stats_windows.lua:3650
+msgid "Pages"
+msgstr "Sayfalar"
+
+#: engines/sui_book_grid.lua:2006 engines/sui_book_grid.lua:2022
+msgid "Pages Badge"
+msgstr "Sayfa Rozeti"
+
+#: engines/sui_book_grid.lua:2017
+msgid "Pages Badge Color"
+msgstr "Sayfa Rozeti Rengi"
+
+#: screens/sui_stats_windows.lua:2412
+msgid "Pages per day"
+msgstr "Günlük sayfa"
+
+#: screens/sui_stats_windows.lua:2429 screens/sui_stats_windows.lua:2445
+msgid "Pages read"
+msgstr "Okunan sayfa"
+
+#: features/sui_style.lua:1294 screens/sui_menu.lua:2794
+msgid "Pagination Bar"
+msgstr "Sayfalandırma Çubuğu"
+
+#: screens/sui_menu.lua:2351
+#, fuzzy
+msgid "Pagination Bar Opacity"
+msgstr "Sayfalandırma Çubuğu"
+
+#: screens/sui_menu.lua:486
+msgid ""
+"Pagination bar hidden.\n"
+"\n"
+"Restart now?"
+msgstr ""
+"Sayfalandırma çubuğu gizlendi.\n"
+"\n"
+"Şimdi yeniden başlatılsın mı?"
+
+#: screens/sui_menu.lua:465
+msgid ""
+"Pagination bar set to Default.\n"
+"\n"
+"Restart now?"
+msgstr ""
+"Sayfalandırma çubuğu Varsayılana ayarlandı.\n"
+"\n"
+"Şimdi yeniden başlatılsın mı?"
+
+#: screens/sui_menu.lua:572 screens/sui_menu.lua:584 screens/sui_menu.lua:596
+msgid ""
+"Pagination bar size will change after restart.\n"
+"\n"
+"Restart now?"
+msgstr ""
+"Sayfalandırma çubuğu boyutu yeniden başlatmadan sonra değişecek.\n"
+"\n"
+"Şimdi yeniden başlatılsın mı?"
+
+#: features/sui_style.lua:142
+msgid "Pagination: First Page"
+msgstr "Sayfalandırma: İlk Sayfa"
+
+#: features/sui_style.lua:148
+msgid "Pagination: Last Page"
+msgstr "Sayfalandırma: Son Sayfa"
+
+#: features/sui_style.lua:136
+msgid "Pagination: Next Page"
+msgstr "Sayfalandırma: Sonraki Sayfa"
+
+#: features/sui_style.lua:130
+msgid "Pagination: Previous Page"
+msgstr "Sayfalandırma: Önceki Sayfa"
+
+#: features/sui_quickactions.lua:2580
+msgid "Path chooser not available."
+msgstr "Yol seçici kullanılamıyor."
+
+#: features/sui_style.lua:2118
+msgid "Path does not exist: "
+msgstr "Yol mevcut değil: "
+
+#: modules/module_reading_goals.lua:1314
+#, fuzzy
+msgid "Percentage"
+msgstr "Okunma yüzdesi"
+
+#: modules/module_coverdeck.lua:143 modules/module_currently.lua:304
+#: modules/module_currently.lua:1639
+msgid "Percentage read"
+msgstr "Okunma yüzdesi"
+
+#: modules/module_reading_goals.lua:773
+msgid "Physical Books — %s"
+msgstr "Fiziksel Kitaplar — %s"
+
+#: modules/module_reading_goals.lua:774
+msgid "Physical books read this year:"
+msgstr "Bu yıl okunan fiziksel kitaplar:"
+
+#: modules/module_quote.lua:1499 modules/module_quote.lua:1548
+msgid "Place .lua files in the plugin's sui_quotes/ folder"
+msgstr ".lua dosyalarını eklentinin sui_quotes/ klasörüne yerleştirin"
+
+#: screens/sui_menu.lua:3869
+msgid "Place a folder or .zip in:"
+msgstr "Bir klasör veya .zip dosyasını şuraya koyun:"
+
+#: screens/sui_menu.lua:2321
+msgid "Place images in:"
+msgstr "Görselleri şuraya koyun:"
+
+#: screens/sui_onboarding.lua:174
+msgid ""
+"Place your files in koreader/settings/simpleui/sui_wallpapers or sui_icons."
+msgstr ""
+"Dosyalarınızı koreader/settings/simpleui/sui_wallpapers veya sui_icons içine "
+"koyun."
+
+#: screens/sui_menu.lua:3551
+msgid "Placeholder Cover for Bookless Folders"
+msgstr "Boş klasörler için yer tutucu kapak"
+
+#: infra/sui_compat_check.lua:235
+msgid ""
+"Please delete the Project: Title plugin from your plugins folder and restart "
+"KOReader."
+msgstr ""
+
+#: screens/sui_stats_windows.lua:667
+msgid "Please enter a date in YYYY-MM-DD format."
+msgstr "Lütfen YYYY-AA-GG biçiminde bir tarih girin."
+
+#: features/sui_presets.lua:865 screens/sui_menu.lua:4034
+msgid "Please enter a name for the preset."
+msgstr "Lütfen ön ayar için bir ad girin."
+
+#: infra/sui_compat_check.lua:196
+msgid "Please restart KOReader for the change to take effect."
+msgstr ""
+
+#: features/sui_quickactions.lua:2551
+msgid "Please select an action."
+msgstr "Lütfen bir eylem seçin."
+
+#: features/sui_quickactions.lua:2645 features/sui_quickactions.lua:2764
+msgid "Plugin"
+msgstr "Eklenti"
+
+#: features/sui_quickactions.lua:3154
+msgid "Plugin error: %s"
+msgstr "Eklenti hatası: %s"
+
+#: features/sui_quickactions.lua:3156
+msgid "Plugin not available: %s"
+msgstr "Eklenti bulunamadı: %s"
+
+#: screens/sui_menu.lua:2975 screens/sui_menu.lua:3379
+msgid "Position"
+msgstr "Konum"
+
+#: features/sui_quickactions.lua:970 infra/sui_config.lua:131
+msgid "Power"
+msgstr "Güç"
+
+#: screens/sui_menu.lua:2659
+msgid "Preserve Cover Proportions"
+msgstr "Kapak Oranlarını Koru"
+
+#: screens/sui_menu.lua:2710
+msgid "Preserve Deleted Books in Statistics"
+msgstr "Silinen Kitapları İstatistiklerde Koru"
+
+#: features/sui_presets.lua:1097 screens/sui_menu.lua:4259
+msgid "Preset \"%s\" imported."
+msgstr "\"%s\" ön ayarı içe aktarıldı."
+
+#: features/sui_presets.lua:748 features/sui_presets.lua:826
+#: screens/sui_menu.lua:3997
+msgid "Preset \"%s\" not found."
+msgstr "\"%s\" ön ayarı bulunamadı."
+
+#: features/sui_presets.lua:876 screens/sui_menu.lua:4041
+msgid "Preset \"%s\" saved."
+msgstr "\"%s\" ön ayarı kaydedildi."
+
+#: features/sui_presets.lua:919 features/sui_presets.lua:1051
+#: screens/sui_menu.lua:4085 screens/sui_menu.lua:4214
+msgid "Preset \"%s\" updated."
+msgstr "\"%s\" ön ayarı güncellendi."
+
+#: features/sui_presets.lua:1124 screens/sui_menu.lua:4289
+msgid ""
+"Preset exported to:\n"
+"%s"
+msgstr ""
+"Ön ayar şuraya dışa aktarıldı:\n"
+"%s"
+
+#: features/sui_presets.lua:851 screens/sui_menu.lua:4020
+msgid "Preset name"
+msgstr "Ön ayar adı"
+
+#: features/sui_presets.lua:407 features/sui_presets.lua:587
+msgid "Preset not found"
+msgstr "Ön ayar bulunamadı"
+
+#: screens/sui_menu.lua:2766 screens/sui_settings_window.lua:412
+msgid "Presets"
+msgstr "Ön Ayarlar"
+
+#: screens/sui_settings_window.lua:913
+msgid "Presets module unavailable."
+msgstr "Ön ayarlar modülü kullanılamıyor."
+
+#: screens/sui_onboarding.lua:162
+msgid ""
+"Press and hold any element on the screen (like modules or bars) to quickly "
+"customize its settings."
+msgstr ""
+"Ayarlarını hızlıca özelleştirmek için ekrandaki herhangi bir öğeye (modüller "
+"veya çubuklar gibi) basılı tutun."
+
+#: screens/sui_bottombar.lua:582
+msgid "Prev"
+msgstr "Önceki"
+
+#: screens/sui_menu.lua:3150
+msgid "Progress"
+msgstr "İlerleme"
+
+#: modules/module_coverdeck.lua:1673 modules/module_coverdeck.lua:1706
+#: modules/module_currently.lua:1989 modules/module_currently.lua:2033
+msgid "Progress Badge"
+msgstr "İlerleme Rozeti"
+
+#: modules/module_coverdeck.lua:1693 modules/module_currently.lua:1998
+#: engines/sui_book_grid.lua:1965
+msgid "Progress Badge Color"
+msgstr "İlerleme Rozeti Rengi"
+
+#: screens/sui_menu.lua:4372
+msgid "Progress Bar Type"
+msgstr "İlerleme Çubuğu Türü"
+
+#: engines/sui_book_grid.lua:1970
+msgid "Progress Indicator"
+msgstr "İlerleme Göstergesi"
+
+#: engines/sui_book_grid.lua:1957
+msgid "Progress Style"
+msgstr "İlerleme Stili"
+
+#: engines/sui_book_grid.lua:2090
+msgid "Progress and Badges"
+msgstr "İlerleme ve Rozetler"
+
+#: modules/module_currently.lua:2012
+msgid "Progress and Stats"
+msgstr "İlerleme ve İstatistikler"
+
+#: modules/module_coverdeck.lua:157 modules/module_currently.lua:303
+msgid "Progress bar"
+msgstr "İlerleme çubuğu"
+
+#: modules/module_currently.lua:2015
+msgid "Progress bar style"
+msgstr "İlerleme çubuğu stili"
+
+#: infra/sui_compat_check.lua:234
+msgid "Project: Title is not compatible with Simple UI."
+msgstr ""
+
+#: modules/module_action_list.lua:347 modules/module_action_list.lua:352
+#: modules/module_action_list.lua:378 modules/module_quick_actions.lua:418
+#: modules/module_quick_actions.lua:423 modules/module_quick_actions.lua:449
+#: modules/module_quick_actions.lua:560 features/sui_quickactions.lua:1585
+#: features/sui_quickactions.lua:3419 features/sui_backup.lua:124
+#: screens/sui_menu.lua:2184 screens/sui_menu.lua:4600
+#: screens/sui_quicksettings_bar.lua:1143
+#: screens/sui_quicksettings_bar.lua:1148
+#: screens/sui_quicksettings_bar.lua:1169 screens/sui_settings_window.lua:351
+msgid "Quick Actions"
+msgstr "Hızlı Eylemler"
+
+#: screens/sui_menu.lua:4604
+msgid "Quick Actions  (%d/%d — %d left)"
+msgstr "Hızlı Eylemler  (%d/%d — %d kaldı)"
+
+#: screens/sui_menu.lua:4602
+msgid "Quick Actions  (%d/%d — at limit)"
+msgstr "Hızlı Eylemler  (%d/%d — sınırda)"
+
+#: features/sui_quickactions.lua:1567 features/sui_quickactions.lua:1969
+#: screens/sui_menu.lua:3707
+msgid "Quick Actions Icons"
+msgstr "Hızlı Eylem Simgeleri"
+
+#: modules/module_quick_actions.lua:273 modules/module_quick_actions.lua:330
+#: modules/module_quick_actions.lua:722 screens/sui_menu.lua:1934
+msgid "Quick Actions Row"
+msgstr "Hızlı Eylemler Satırı"
+
+#: screens/sui_menu.lua:2796 screens/sui_quicksettings_bar.lua:992
+msgid "Quick Settings Bar"
+msgstr "Hızlı Ayarlar Çubuğu"
+
+#: screens/sui_onboarding.lua:236 screens/sui_onboarding.lua:237
+msgid "Quick Tips"
+msgstr "Hızlı İpuçları"
+
+#: features/sui_quickactions.lua:620
+msgid "Quit"
+msgstr "Çıkış"
+
+#: features/sui_quickactions.lua:623
+msgid "Quitting…"
+msgstr ""
+
+#: modules/module_quote.lua:1591
+msgid "Quote"
+msgstr ""
+
+#: modules/module_quote.lua:1116 features/sui_presets.lua:154
+#: features/sui_presets.lua:219
+msgid "Quote of the Day"
+msgstr "Günün Alıntısı"
+
+#: features/sui_backup.lua:141
+#, fuzzy
+msgid "Quote pool files from sui_quotes/"
+msgstr "sui_quotes/ klasöründe .lua dosyası bulunamadı"
+
+#: modules/module_quote.lua:1439
+msgid "Quotes + My Highlights"
+msgstr "Alıntılar + Vurgularım"
+
+#: infra/sui_config.lua:197
+msgid "RAM Usage"
+msgstr "RAM Kullanımı"
+
+#: modules/module_library.lua:218 features/sui_quickactions.lua:802
+#: infra/sui_config.lua:123
+msgid "Random"
+msgstr "Rastgele"
+
+#: modules/module_reading_goals.lua:891 modules/module_reading_goals.lua:892
+#: modules/module_reading_goals.lua:919 modules/module_reading_goals.lua:1619
+#: features/sui_presets.lua:174 features/sui_presets.lua:220
+msgid "Reading Goals"
+msgstr "Okuma Hedefleri"
+
+#: modules/module_heatmap.lua:209 modules/module_heatmap.lua:210
+#: modules/module_heatmap.lua:229 modules/module_heatmap.lua:360
+#: screens/sui_heatmap_popup.lua:193
+msgid "Reading Heatmap"
+msgstr "Okuma Isı Haritası"
+
+#: screens/sui_stats_windows.lua:2741
+msgid "Reading Insights"
+msgstr "Okuma Bilgileri"
+
+#: modules/module_reading_stats.lua:406 features/sui_presets.lua:174
+#: features/sui_presets.lua:220
+msgid "Reading Stats"
+msgstr "Okuma İstatistikleri"
+
+#: features/sui_backup.lua:130
+msgid "Reading goals, streak mode and freeze bank"
+msgstr ""
+
+#: modules/module_reading_stats.lua:966 modules/module_reading_stats.lua:980
+msgid "Real streak only"
+msgstr "Yalnızca gerçek seri"
+
+#: features/sui_quickactions.lua:606
+msgid "Reboot"
+msgstr "Yeniden Başlat"
+
+#: features/sui_quickactions.lua:775 features/sui_quickactions.lua:3582
+#: infra/sui_config.lua:121
+msgid "Recent"
+msgstr "Son"
+
+#: modules/module_recent.lua:15 modules/module_recent.lua:16
+#: modules/module_coverdeck.lua:1382 features/sui_presets.lua:142
+#: features/sui_presets.lua:192
+msgid "Recent Books"
+msgstr "Son Kitaplar"
+
+#: modules/module_tbr.lua:589
+msgid "Remove from To Be Read"
+msgstr "Okunacaklar Listesinden Kaldır"
+
+#: modules/module_tbr.lua:526
+msgid "Remove from list when finished"
+msgstr "Bitirince listeden kaldır"
+
+#: engines/sui_window.lua:1957 engines/sui_window.lua:2878
+#: features/sui_presets.lua:925 features/sui_presets.lua:932
+#: features/sui_presets.lua:1018 screens/sui_menu.lua:4091
+#: screens/sui_menu.lua:4098 screens/sui_menu.lua:4183
+msgid "Rename"
+msgstr "Yeniden Adlandır"
+
+#: features/sui_presets.lua:928 features/sui_presets.lua:1014
+#: screens/sui_menu.lua:4094 screens/sui_menu.lua:4179
+msgid "Rename \"%s\""
+msgstr "\"%s\" Yeniden Adlandır"
+
+#: screens/sui_settings_window.lua:482
+msgid "Rename screen"
+msgstr "Ekranı yeniden adlandır"
+
+#: screens/sui_menu.lua:2636
+msgid ""
+"Replaces the \"Closing book…\" notice above with the cover for that close, "
+"when a cover is available."
+msgstr ""
+"Bir kapak varsa, yukarıdaki \"Kitap kapatılıyor…\" bildirimini o kapatma "
+"için kapakla değiştirir."
+
+#: screens/sui_menu.lua:472
+msgid ""
+"Replaces the pagination bar with Prev/Next arrows at the edges of the "
+"navigation bar.\n"
+"The arrows dim when there is no previous or next page.\n"
+"With navpager active, as few as 1 tab and at most 4 tabs can be configured."
+msgstr ""
+"Sayfalandırma çubuğunu alt çubuğun kenarlarındaki Önceki/İleri oklarıyla "
+"değiştirir.\n"
+"Önceki veya sonraki sayfa olmadığında oklar kararır.\n"
+"Navpager etkinken, en az 1 ve en fazla 4 sekme yapılandırılabilir."
+
+#: features/sui_quickactions.lua:1977 features/sui_style.lua:1310
+#: screens/sui_menu.lua:2547 screens/sui_stats_windows.lua:653
+msgid "Reset"
+msgstr "Sıfırla"
+
+#: features/sui_quickactions.lua:1971 features/sui_style.lua:1304
+msgid "Reset All"
+msgstr "Tümünü Sıfırla"
+
+#: features/sui_quickactions.lua:2829
+msgid "Reset All Quick Action Icons"
+msgstr "Tüm Hızlı Eylem Simgelerini Sıfırla"
+
+#: features/sui_style.lua:1076
+msgid "Reset All System Icons"
+msgstr "Tüm Sistem Simgelerini Sıfırla"
+
+#: features/sui_quickactions.lua:1976
+msgid "Reset all Quick Actions icons to default?"
+msgstr "Tüm Hızlı Eylemler simgeleri varsayılana sıfırlansın mı?"
+
+#: screens/sui_menu.lua:2546
+msgid "Reset all scales to default (100%)? This cannot be undone."
+msgstr ""
+"Tüm ölçekler varsayılana (%100) sıfırlansın mı? Bu işlem geri alınamaz."
+
+#: features/sui_style.lua:1309
+msgid "Reset all system icons to default?"
+msgstr "Tüm sistem simgeleri varsayılana sıfırlansın mı?"
+
+#: screens/sui_menu.lua:2541
+msgid "Reset to Default Scale"
+msgstr "Varsayılan Ölçeğe Sıfırla"
+
+#: features/sui_quickactions.lua:600 infra/sui_updater.lua:448
+#: screens/sui_menu.lua:444 screens/sui_menu.lua:847 screens/sui_menu.lua:1057
+#: screens/sui_menu.lua:1119 screens/sui_menu.lua:1334
+#: screens/sui_menu.lua:1802 screens/sui_menu.lua:3467
+#: screens/sui_menu.lua:3490 screens/sui_menu.lua:3512
+#: screens/sui_menu.lua:4360 screens/sui_menu.lua:4563
+#: screens/sui_quicksettings_bar.lua:1133
+msgid "Restart"
+msgstr "Yeniden Başlat"
+
+#: features/sui_backup.lua:1009 infra/sui_compat_check.lua:197
+#: infra/sui_compat_check.lua:310
+#, fuzzy
+msgid "Restart now"
+msgstr "Yeniden Başlat"
+
+#: features/sui_style.lua:1818 features/sui_style.lua:1858
+msgid "Restart to fully apply the UI font change."
+msgstr ""
+"Arayüz yazı tipi değişikliğini tam olarak uygulamak için yeniden başlatın."
+
+#: features/sui_quickactions.lua:602
+#, fuzzy
+msgid "Restarting…"
+msgstr "Yeniden Başlat"
+
+#: features/sui_backup.lua:995
+#, fuzzy
+msgid "Restore"
+msgstr "Yeniden Başlat"
+
+#: features/sui_backup.lua:1163
+msgid "Restore Selected…"
+msgstr ""
+
+#: features/sui_backup.lua:1000
+msgid "Restore failed."
+msgstr ""
+
+#: features/sui_backup.lua:858
+msgid "Restore failed. Your previous configuration was kept unchanged."
+msgstr ""
+
+#: features/sui_backup.lua:994
+msgid ""
+"Restore this backup? Existing settings for these categories will be "
+"replaced. Saved presets are merged — yours are kept."
+msgstr ""
+
+#: screens/sui_menu.lua:2561
+msgid "Return to Book Folder"
+msgstr "Kitap Klasörüne Dön"
+
+#: screens/sui_menu.lua:2452
+msgid "Return to Home Screen on Wakeup"
+msgstr "Uyanınca Ana Ekrana Dön"
+
+#: engines/sui_book_grid.lua:2059 screens/sui_menu.lua:3221
+#: screens/sui_menu.lua:3230 screens/sui_menu.lua:3242
+msgid "Ribbon"
+msgstr "Kurdele"
+
+#: modules/module_quote.lua:125 modules/module_quote.lua:1580
+#: modules/module_action_list.lua:67 modules/module_action_list.lua:489
+#: modules/module_reading_stats.lua:112 modules/module_reading_stats.lua:932
+#: modules/module_reading_goals.lua:135 modules/module_reading_goals.lua:1612
+#: modules/module_clock.lua:166 modules/module_clock.lua:1246
+#: modules/module_quick_actions.lua:698 screens/sui_menu.lua:716
+#: screens/sui_menu.lua:945 screens/sui_menu.lua:1499 screens/sui_menu.lua:1697
+msgid "Right"
+msgstr "Sağ"
+
+#: modules/module_reading_goals.lua:1598
+#, fuzzy
+msgid "Ring Alignment"
+msgstr "Hizalama"
+
+#: modules/module_reading_goals.lua:1572
+#, fuzzy
+msgid "Ring Style"
+msgstr "Stil"
+
+#: modules/module_reading_goals.lua:1561
+#, fuzzy
+msgid "Rings"
+msgstr "Ayarlar"
+
+#: modules/module_quick_actions.lua:608 screens/sui_quicksettings_bar.lua:1269
+msgid "Round"
+msgstr "Yuvarlak"
+
+#: engines/sui_book_grid.lua:1943
+msgid "Round Overlay"
+msgstr "Yuvarlak Kaplama"
+
+#: modules/module_quick_actions.lua:618 screens/sui_quicksettings_bar.lua:1279
+msgid "Rounded Square"
+msgstr "Yuvarlatılmış Kare"
+
+#: engines/sui_book_grid.lua:1860
+msgid "Rows"
+msgstr "Satırlar"
+
+#: screens/sui_stats_windows.lua:2805
+msgid "Sat"
+msgstr "Cumartesi"
+
+#: modules/module_clock.lua:58
+msgid "Saturday"
+msgstr "Cumartesi"
+
+#: modules/module_reading_goals.lua:750 features/sui_quickactions.lua:2548
+#: features/sui_presets.lua:859 screens/sui_menu.lua:4028
+#: screens/sui_stats_windows.lua:662 screens/sui_settings_window.lua:492
+msgid "Save"
+msgstr "Kaydet"
+
+#: features/sui_presets.lua:844 screens/sui_menu.lua:4013
+msgid "Save as new preset"
+msgstr "Yeni ön ayar olarak kaydet"
+
+#: features/sui_backup.lua:1090
+msgid "Save backup as"
+msgstr ""
+
+#: screens/sui_menu.lua:4018
+msgid "Save icon preset"
+msgstr "Simge ön ayarını kaydet"
+
+#: features/sui_presets.lua:849
+msgid "Save preset"
+msgstr "Ön ayarı kaydet"
+
+#: modules/module_heatmap.lua:315 modules/module_heatmap.lua:317
+#: modules/module_quote.lua:1359 modules/module_quote.lua:1363
+#: modules/module_action_list.lua:434 modules/module_action_list.lua:436
+#: modules/module_reading_stats.lua:709 modules/module_reading_stats.lua:711
+#: modules/module_reading_goals.lua:1274 modules/module_reading_goals.lua:1276
+#: modules/module_clock.lua:1029 modules/module_clock.lua:1031
+#: modules/module_coverdeck.lua:1291 modules/module_coverdeck.lua:1293
+#: modules/module_currently.lua:1450 modules/module_currently.lua:1452
+#: modules/module_quick_actions.lua:566 modules/module_quick_actions.lua:568
+#: engines/sui_book_grid.lua:1788 engines/sui_book_grid.lua:1790
+#: screens/sui_menu.lua:2464
+msgid "Scale"
+msgstr "Ölçek"
+
+#: modules/module_currently.lua:1479
+msgid ""
+"Scale for all text elements (title, author, progress, time).\n"
+"100% is the default size."
+msgstr ""
+"Tüm metin öğeleri (başlık, yazar, ilerleme, süre) için ölçek.\n"
+"Varsayılan boyut %100'dür."
+
+#: modules/module_clock.lua:1059
+#, fuzzy
+msgid ""
+"Scale for the battery text only.\n"
+"100% is the default size."
+msgstr ""
+"Etiket metni için ölçek.\n"
+"Varsayılan boyut %100'dür."
+
+#: modules/module_quick_actions.lua:583
+msgid ""
+"Scale for the button label text.\n"
+"100% is the default size."
+msgstr ""
+"Düğme etiketi metni için ölçek.\n"
+"Varsayılan boyut %100'dür."
+
+#: modules/module_clock.lua:1041
+#, fuzzy
+msgid ""
+"Scale for the clock face only.\n"
+"100% is the default size."
+msgstr ""
+"Yalnızca kapak küçük resmi için ölçek.\n"
+"Varsayılan boyut %100'dür."
+
+#: modules/module_collections.lua:1426
+msgid "Scale for the collection count badge."
+msgstr ""
+"Koleksiyon kitap sayısı rozeti için ölçek.\n"
+"Varsayılan boyut %100'dür."
+
+#: modules/module_currently.lua:1466
+msgid ""
+"Scale for the cover thumbnail only.\n"
+"100% is the default size.\n"
+"When Dynamic Cover Size is on, this scales the cover relative to its current "
+"dynamic size instead, and the cover never shrinks below its 100% size."
+msgstr ""
+"Yalnızca kapak küçük resmi için ölçek.\n"
+"Varsayılan boyut %100'dür.\n"
+"Dinamik Kapak Boyutu açıkken, bu ölçek kapağın geçerli dinamik boyutuna göre "
+"uygulanır ve kapak asla %100 boyutunun altına küçülmez."
+
+#: modules/module_coverdeck.lua:1302
+msgid ""
+"Scale for the cover thumbnails only.\n"
+"100% is the default size."
+msgstr ""
+"Yalnızca kapak küçük resimleri için ölçek.\n"
+"Varsayılan boyut %100'dür."
+
+#: engines/sui_book_grid.lua:1808
+msgid ""
+"Scale for the cover thumbnails only.\n"
+"Text and progress bar follow the module scale.\n"
+"100% is the default size."
+msgstr ""
+"Yalnızca kapak küçük resimleri için ölçek.\n"
+"Metin ve ilerleme çubuğu modül ölçeğini takip eder.\n"
+"Varsayılan boyut %100'dür."
+
+#: modules/module_clock.lua:1050
+#, fuzzy
+msgid ""
+"Scale for the date text only.\n"
+"100% is the default size."
+msgstr ""
+"Etiket metni için ölçek.\n"
+"Varsayılan boyut %100'dür."
+
+#: screens/sui_menu.lua:3440
+msgid ""
+"Scale for the folder name overlay text.\n"
+"100% is the default size."
+msgstr ""
+"Klasör adı katman metni için ölçek.\n"
+"Varsayılan boyut %100'dür."
+
+#: modules/module_action_list.lua:445 screens/sui_quicksettings_bar.lua:1242
+msgid ""
+"Scale for the label text.\n"
+"100% is the default size."
+msgstr ""
+"Etiket metni için ölçek.\n"
+"Varsayılan boyut %100'dür."
+
+#: screens/sui_menu.lua:2949
+msgid ""
+"Scale for the library badges (progress, pages, etc.).\n"
+"100% is the default size."
+msgstr ""
+"Kütüphane rozetleri için ölçek (ilerleme, sayfa vb.).\n"
+"Varsayılan boyut %100'dür."
+
+#: engines/sui_book_grid.lua:1799
+msgid ""
+"Scale for the percentage read text.\n"
+"100% is the default size."
+msgstr ""
+"Okunan yüzde metni için ölçek.\n"
+"Varsayılan boyut %100'dür."
+
+#: modules/module_reading_goals.lua:1292
+#, fuzzy
+msgid ""
+"Scale for the text inside the rings.\n"
+"100% is the default size."
+msgstr ""
+"Düğme etiketi metni için ölçek.\n"
+"Varsayılan boyut %100'dür."
+
+#: engines/sui_book_grid.lua:1994
+msgid ""
+"Scale for this module's corner badges (progress, pages, series, new book)."
+msgstr ""
+"Bu modülün köşe rozetleri için ölçek (ilerleme, sayfa, seri, yeni kitap)."
+
+#: modules/module_coverdeck.lua:1294
+msgid "Scale for this module."
+msgstr "Bu modül için ölçek."
+
+#: modules/module_quote.lua:1365 modules/module_action_list.lua:437
+#: modules/module_reading_stats.lua:712 modules/module_reading_goals.lua:1277
+#: modules/module_clock.lua:1032 modules/module_currently.lua:1453
+#: modules/module_quick_actions.lua:569 engines/sui_book_grid.lua:1791
+msgid ""
+"Scale for this module.\n"
+"100% is the default size."
+msgstr ""
+"Bu modül için ölçek.\n"
+"Varsayılan boyut %100'dür."
+
+#: modules/module_heatmap.lua:318
+msgid ""
+"Scale for this module.\n"
+"100% is the default size. Capped at 100% here: the grid always has as many "
+"columns as \"Weeks shown\" (or, in Time of day view, 24), so there's no room "
+"to grow the cells past their autofit size without the grid overflowing the "
+"card."
+msgstr ""
+"Bu modül için ölçek.\n"
+"Varsayılan boyut %100'dür. Burada %100 ile sınırlıdır: ızgara her zaman "
+"\"Gösterilen hafta\" kadar sütuna sahiptir (veya Günün saati görünümünde "
+"24), bu nedenle hücrelerin ızgara kartı taşırmadan otomatik sığdırma "
+"boyutunun ötesine büyümesi için yer yoktur."
+
+#: modules/module_coverdeck.lua:1310
+msgid ""
+"Scale for title and statistics text.\n"
+"100% is the default size."
+msgstr ""
+"Başlık ve istatistik metni için ölçek.\n"
+"Varsayılan boyut %100'dür."
+
+#: screens/sui_menu.lua:2488
+msgid ""
+"Scales all modules and labels together.\n"
+"100% is the default size."
+msgstr ""
+"Tüm modülleri ve etiketleri birlikte ölçeklendirir.\n"
+"Varsayılan boyut %100'dür."
+
+#: screens/sui_menu.lua:2521
+msgid ""
+"Scales the section label text above each module.\n"
+"100% is the default size."
+msgstr ""
+"Her modülün üzerindeki bölüm etiketi metnini ölçeklendirir.\n"
+"Varsayılan boyut %100'dür."
+
+#: screens/sui_menu.lua:3564
+msgid "Scan Subfolders for Covers"
+msgstr "Kapak için alt klasörleri tara"
+
+#: screens/sui_settings_window.lua:484 screens/sui_settings_window.lua:1171
+msgid "Screen name"
+msgstr "Ekran adı"
+
+#: features/sui_quickactions.lua:887 infra/sui_config.lua:126
+#: screens/sui_titlebar.lua:104 features/library/sui_library_search.lua:208
+msgid "Search"
+msgstr "Ara"
+
+#: features/sui_style.lua:87
+msgid "Search Button"
+msgstr "Arama Düğmesi"
+
+#: features/sui_quickactions.lua:904
+#, fuzzy
+msgid "Search Library not available."
+msgstr "Geçmiş kullanılamıyor."
+
+#: features/library/sui_library_search.lua:204
+#, fuzzy
+msgid "Search library"
+msgstr "Kütüphaneye göz at"
+
+#: features/library/sui_library_search.lua:174
+msgid "Search results: %1"
+msgstr ""
+
+#: engines/sui_window.lua:1946 engines/sui_window.lua:2863
+msgid "Select"
+msgstr "Seç"
+
+#: features/sui_presets.lua:755 features/sui_presets.lua:763
+#: features/sui_presets.lua:768 screens/sui_menu.lua:4004
+msgid "Select Preset"
+msgstr "Ön Ayar Seç"
+
+#: screens/sui_menu.lua:2283
+msgid "Select Wallpaper"
+msgstr "Duvar Kağıdı Seç"
+
+#: modules/module_collections.lua:1192
+msgid "Select at least 2 collections to arrange."
+msgstr "Düzenlemek için en az 2 koleksiyon seçin."
+
+#: engines/sui_heatmap_widgets.lua:88
+msgid "Sep"
+msgstr "Eyl"
+
+#: modules/module_clock.lua:63 screens/sui_stats_windows.lua:2817
+msgid "September"
+msgstr "Eylül"
+
+#: modules/module_currently.lua:301 modules/module_currently.lua:1970
+#: features/sui_quickactions.lua:1022 infra/sui_config.lua:135
+#: features/library/sui_library_browse.lua:59
+msgid "Series"
+msgstr "Seri"
+
+#: engines/sui_book_grid.lua:2032 engines/sui_book_grid.lua:2048
+msgid "Series Badge"
+msgstr "Seri Rozeti"
+
+#: engines/sui_book_grid.lua:2043
+msgid "Series Badge Color"
+msgstr "Seri Rozeti Rengi"
+
+#: screens/sui_menu.lua:3096
+msgid "Series Index"
+msgstr "Seri Dizini"
+
+#: screens/sui_menu.lua:655 screens/sui_menu.lua:912
+msgid "Set"
+msgstr "Ayarla"
+
+#: modules/module_reading_goals.lua:1449 modules/module_reading_goals.lua:1464
+#: modules/module_reading_goals.lua:1479
+msgid "Set Goal"
+msgstr "Hedef Belirle"
+
+#: modules/module_collections.lua:1097
+msgid "Set collection cover"
+msgstr "Koleksiyon kapağını ayarla"
+
+#: features/library/sui_foldercovers.lua:684
+#: features/library/sui_library_browse.lua:786
+#: features/library/sui_series_grouping.lua:362
+msgid "Set folder cover"
+msgstr "Klasör kapağını ayarla"
+
+#: screens/sui_onboarding.lua:169
+msgid "Set your reading goal"
+msgstr "Okuma hedefini belirle"
+
+#: features/sui_quickactions.lua:980 infra/sui_config.lua:132
+msgid "Settings"
+msgstr "Ayarlar"
+
+#: screens/sui_settings_window.lua:299 screens/sui_settings_window.lua:304
+msgid "Settings not found."
+msgstr "Ayarlar bulunamadı."
+
+#: screens/sui_menu.lua:1088 screens/sui_menu.lua:1399
+#: screens/sui_menu.lua:2697 screens/sui_quicksettings_bar.lua:1339
+msgid "Settings on Long Tap"
+msgstr "Uzun Basmada Ayarlar"
+
+#: modules/module_clock.lua:316
+msgid "Seven"
+msgstr "yedi"
+
+#: modules/module_clock.lua:319
+msgid "Seventeen"
+msgstr "on yedi"
+
+#: infra/sui_config.lua:1395
+msgid ""
+"Share of the row this module occupies.\n"
+"100% = full width. Modules under 100% share a row when their widths fit "
+"(bento grid)."
+msgstr ""
+
+#: modules/module_clock.lua:1174
+msgid "Show Battery"
+msgstr "Pili Göster"
+
+#: modules/module_clock.lua:1162
+msgid "Show Clock"
+msgstr "Saati Göster"
+
+#: modules/module_clock.lua:1168
+msgid "Show Date"
+msgstr "Tarihi Göster"
+
+#: modules/module_action_list.lua:464
+msgid "Show Icon"
+msgstr "Simgeyi Göster"
+
+#: screens/sui_menu.lua:603
+msgid "Show Page Count in Title Bar"
+msgstr "Sayfa Sayısını Başlık Çubuğunda Göster"
+
+#: screens/sui_menu.lua:2574
+msgid ""
+"Show a brief \"Closing book…\" notice when closing a book, preventing "
+"accidental double-taps while e-ink refreshes."
+msgstr ""
+"Bir kitap kapatılırken kısa bir \"Kitap kapatılıyor…\" bildirimi gösterir, e-"
+"ink yenilenirken yanlışlıkla çift dokunmayı önler."
+
+#: screens/sui_menu.lua:2674
+msgid ""
+"Show a brief \"Loading statistics…\" notice when opening a statistics "
+"window, preventing accidental double-taps while e-ink refreshes."
+msgstr ""
+"Bir istatistik penceresi açılırken kısa bir \"İstatistikler yükleniyor…\" "
+"bildirimi gösterir, e-ink yenilenirken yanlışlıkla çift dokunmayı önler."
+
+#: modules/module_library.lua:345 modules/module_recent.lua:54
+#: modules/module_coverdeck.lua:1714
+msgid "Show finished books"
+msgstr "Bitirilen kitapları göster"
+
+#: modules/module_heatmap.lua:362
+msgid "Show legend"
+msgstr "Açıklamayı Göster"
+
+#: screens/sui_menu.lua:2635
+msgid "Show on Close"
+msgstr "Kapatırken Göster"
+
+#: screens/sui_menu.lua:2624
+msgid "Show on Open"
+msgstr "Açarken Göster"
+
+#: infra/sui_config.lua:1618
+msgid "Show section label"
+msgstr "Bölüm etiketini göster"
+
+#: screens/sui_menu.lua:2361
+msgid "Show wallpaper on all screens"
+msgstr "Duvar kağıdını tüm ekranlarda göster"
+
+#: screens/sui_menu.lua:608
+msgid ""
+"Shows \"Page X of Y\" in the title bar subtitle when browsing the library, "
+"history or collections.\n"
+"Navpager enables this automatically.\n"
+"Not available when Navpager is active."
+msgstr ""
+"Kütüphane, geçmiş veya koleksiyonlara göz atarken başlık çubuğu alt "
+"başlığında \"Sayfa X / Y\" gösterir.\n"
+"Navpager bunu otomatik olarak etkinleştirir.\n"
+"Navpager aktifken kullanılamaz."
+
+#: screens/sui_menu.lua:504
+msgid ""
+"Shows a row of dots at the bottom of the homescreen.\n"
+"The active page dot is filled; the others are dimmed.\n"
+"Always active when Navpager is selected."
+msgstr ""
+"Ana ekranın altında bir sıra nokta gösterir.\n"
+"Etkin sayfa noktası doldurulur, diğerleri soluklaşır.\n"
+"Navpager seçildiğinde her zaman etkindir."
+
+#: modules/module_feat_coll.lua:171 modules/module_tbr.lua:309
+msgid "Shuffle"
+msgstr "Karıştır"
+
+#: modules/module_library.lua:273
+msgid "Shuffle now"
+msgstr "Şimdi karıştır"
+
+#: modules/module_currently.lua:2017
+msgid "Simple"
+msgstr "Basit"
+
+#: main.lua:2532 main.lua:2545 _meta.lua:5 screens/sui_menu.lua:4545
+#: screens/sui_menu.lua:4634
+msgid "Simple UI"
+msgstr "Simple UI"
+
+#: infra/sui_updater.lua:445
+msgid ""
+"Simple UI %s installed.\n"
+"\n"
+"Restart KOReader to apply the update?"
+msgstr ""
+"Simple UI %s başarıyla kuruldu.\n"
+"\n"
+"Güncellemeyi uygulamak için KOReader yeniden başlatılsın mı?"
+
+#: infra/sui_updater.lua:492
+msgid ""
+"Simple UI %s is available!\n"
+"You have %s."
+msgstr ""
+"Simple UI %s kullanılabilir!\n"
+"Sürümünüz %s."
+
+#: screens/sui_settings_window.lua:1080
+msgid "Simple UI Settings"
+msgstr "Simple UI Ayarları"
+
+#: screens/sui_onboarding.lua:134
+msgid ""
+"Simple UI is designed to be simple and flexible. Here are a few tips to get "
+"the most out of it."
+msgstr ""
+"Simple UI basit ve esnek olacak şekilde tasarlanmıştır. İşte ondan en iyi "
+"şekilde yararlanmak için birkaç ipucu."
+
+#: infra/sui_updater.lua:486
+msgid "Simple UI is up to date (%s)."
+msgstr "Simple UI güncel (%s)."
+
+#: main.lua:198
+msgid ""
+"Simple UI was updated (%s → %s).\n"
+"\n"
+"A restart is recommended to apply all changes cleanly."
+msgstr ""
+
+#: screens/sui_menu.lua:4562
+msgid ""
+"Simple UI will be %s after restart.\n"
+"\n"
+"Restart now?"
+msgstr ""
+"Simple UI yeniden başlatıldıktan sonra %s olacak.\n"
+"\n"
+"Şimdi yeniden başlatılsın mı?"
+
+#: main.lua:904
+msgid "Simple UI: Go to Homescreen"
+msgstr "Simple UI: Ana Ekrana Git"
+
+#: main.lua:910
+msgid "Simple UI: Go to Library"
+msgstr "Simple UI: Kütüphaneye Git"
+
+#: main.lua:934
+msgid "Simple UI: Navigation Bar"
+msgstr "Simple UI: Gezinme Çubuğu"
+
+#: main.lua:928
+msgid "Simple UI: Recent"
+msgstr "Simple UI: Son"
+
+#: main.lua:922
+msgid "Simple UI: Settings"
+msgstr "Simple UI: Ayarlar"
+
+#: main.lua:916
+msgid "Simple UI: Toggle Homescreen / Library"
+msgstr "Simple UI: Ana Ekran / Kütüphane Arasında Geçiş Yap"
+
+#: modules/module_collections.lua:1337 screens/sui_menu.lua:2896
+msgid "Single Cover"
+msgstr "Tek Kapak"
+
+#: modules/module_clock.lua:315
+msgid "Six"
+msgstr "altı"
+
+#: modules/module_clock.lua:319
+msgid "Sixteen"
+msgstr "on altı"
+
+#: modules/module_action_list.lua:431 modules/module_reading_goals.lua:1305
+#: modules/module_clock.lua:1182 modules/module_coverdeck.lua:1647
+#: modules/module_currently.lua:1955 modules/module_quick_actions.lua:581
+#: modules/module_quick_actions.lua:582 engines/sui_book_grid.lua:1872
+#: infra/sui_config.lua:983 screens/sui_menu.lua:1026 screens/sui_menu.lua:2940
+#: screens/sui_quicksettings_bar.lua:1240
+#: screens/sui_quicksettings_bar.lua:1241
+msgid "Size"
+msgstr "Boyut"
+
+#: screens/sui_menu.lua:1348
+msgid ""
+"Size of the tab icons.\n"
+"100% is the default size."
+msgstr ""
+"Sekme simgelerinin boyutu.\n"
+"Varsayılan boyut %100'dür."
+
+#: screens/sui_menu.lua:1361
+msgid ""
+"Size of the tab label text.\n"
+"100% is the default size."
+msgstr ""
+"Sekme etiketi metninin boyutu.\n"
+"Varsayılan boyut %100'dür."
+
+#: modules/module_reading_stats.lua:845
+msgid ""
+"Size of the text inside the stat cards.\n"
+"Does not affect card size or padding.\n"
+"100% is the default size."
+msgstr ""
+"İstatistik kartlarının içindeki metnin boyutu.\n"
+"Kart boyutunu veya dolguyu etkilemez.\n"
+"Varsayılan boyut %100'dür."
+
+#: modules/module_quote.lua:1592 modules/module_coverdeck.lua:1654
+#: modules/module_currently.lua:1973
+#, fuzzy
+msgid ""
+"Size of this text.\n"
+"100% is the default size."
+msgstr ""
+"Sekme etiketi metninin boyutu.\n"
+"Varsayılan boyut %100'dür."
+
+#: features/sui_quickactions.lua:613
+msgid "Sleep"
+msgstr "Uyut"
+
+#: screens/sui_menu.lua:576
+msgid "Small"
+msgstr "Küçük"
+
+#: modules/module_quick_actions.lua:644 screens/sui_menu.lua:3337
+#: screens/sui_menu.lua:3341 screens/sui_quicksettings_bar.lua:1316
+msgid "Solid"
+msgstr "Katı"
+
+#: features/sui_module_chrome.lua:258
+msgid "Solid Background"
+msgstr "Katı Arka Plan"
+
+#: modules/module_library.lua:239 modules/module_collections.lua:1311
+#: modules/module_feat_coll.lua:175 modules/module_tbr.lua:319
+msgid "Sort"
+msgstr "Sırala"
+
+#: modules/module_quote.lua:1391 modules/module_coverdeck.lua:1392
+msgid "Source"
+msgstr "Kaynak"
+
+#: screens/sui_menu.lua:1383
+msgid ""
+"Space below the bottom navigation bar.\n"
+"100% is the default spacing."
+msgstr ""
+"Alt gezinme çubuğunun altındaki boşluk.\n"
+"Varsayılan boşluk %100'dür."
+
+#: modules/module_spacer.lua:58 modules/module_spacer.lua:112
+msgid "Spacer"
+msgstr "Boşluk"
+
+#: modules/module_spacer.lua:89 modules/module_spacer.lua:90
+msgid "Spacer Size"
+msgstr "Boşluk Boyutu"
+
+#: modules/module_clock.lua:1257 modules/module_clock.lua:1264
+msgid "Spacing"
+msgstr "Boşluk"
+
+#: screens/sui_onboarding.lua:272
+msgid "Start using Simple UI"
+msgstr "Simple UI Kullanmaya Başla"
+
+#: infra/sui_patches.lua:1178 infra/sui_patches.lua:1180
+msgid "Start with"
+msgstr "Şununla başlat:"
+
+#: screens/sui_menu.lua:2441
+msgid "Start with Home Screen"
+msgstr "Ana Ekran ile Başlat"
+
+#: screens/sui_onboarding.lua:62
+msgid "Start with a ready-made layout. You can change everything later."
+msgstr "Hazır bir düzenle başlayın. Her şeyi daha sonra değiştirebilirsiniz."
+
+#: modules/module_coverdeck.lua:158 modules/module_coverdeck.lua:1475
+#: modules/module_coverdeck.lua:1508 modules/module_coverdeck.lua:1575
+#: modules/module_coverdeck.lua:1653
+msgid "Statistics"
+msgstr "İstatistikler"
+
+#: screens/sui_menu.lua:2673
+msgid "Statistics Loading Notice"
+msgstr "İstatistik Yükleme Bildirimi"
+
+#: screens/sui_stats_windows.lua:163
+msgid "Statistics database library not available."
+msgstr "İstatistik veritabanı kütüphanesi kullanılamıyor."
+
+#: features/sui_quickactions.lua:964
+msgid "Statistics plugin not available."
+msgstr "İstatistik eklentisi kullanılamıyor."
+
+#: modules/module_currently.lua:1674 modules/module_currently.lua:1756
+#: modules/module_currently.lua:1817 features/sui_quickactions.lua:949
+#: infra/sui_config.lua:130
+msgid "Stats"
+msgstr "İstatistikler"
+
+#: modules/module_currently.lua:2024
+msgid "Stats layout"
+msgstr "İstatistik düzeni"
+
+#: modules/module_reading_stats.lua:1011 modules/module_reading_goals.lua:1641
+#: modules/module_coverdeck.lua:1741 modules/module_currently.lua:2068
+msgid "Stats updated successfully."
+msgstr "İstatistikler başarıyla güncellendi."
+
+#: screens/sui_menu.lua:2791
+msgid "Status Bar"
+msgstr "Durum Çubuğu"
+
+#: screens/sui_menu.lua:2327
+#, fuzzy
+msgid "Status Bar Opacity"
+msgstr "Durum Çubuğu Boyutu"
+
+#: screens/sui_menu.lua:1033
+msgid "Status Bar Size"
+msgstr "Durum Çubuğu Boyutu"
+
+#: screens/sui_menu.lua:846
+msgid ""
+"Status Bar will be %s after restart.\n"
+"\n"
+"Restart now?"
+msgstr ""
+"Durum Çubuğu yeniden başlatıldıktan sonra %s olacak.\n"
+"\n"
+"Şimdi yeniden başlatılsın mı?"
+
+#: modules/module_reading_stats.lua:150
+msgid "Status — Abandoned"
+msgstr "Durum — Bırakıldı"
+
+#: modules/module_reading_stats.lua:149
+msgid "Status — Reading"
+msgstr "Durum — Okunuyor"
+
+#: modules/module_reading_stats.lua:148
+msgid "Status — Unread"
+msgstr "Durum — Okunmadı"
+
+#: screens/sui_settings_window.lua:331
+msgid "Status, title, navigation and pagination"
+msgstr "Durum, başlık, gezinme ve sayfalandırma"
+
+#: modules/module_reading_stats.lua:139 screens/sui_stats_windows.lua:3494
+msgid "Streak"
+msgstr "Seri"
+
+#: modules/module_reading_stats.lua:962
+msgid "Streak Mode"
+msgstr "Seri Modu"
+
+#: screens/sui_menu.lua:2374
+msgid "Stretch to fill screen"
+msgstr "Ekranı doldurmak için gerin"
+
+#: modules/module_reading_stats.lua:864 screens/sui_menu.lua:4591
+#: screens/sui_settings_window.lua:344 screens/sui_settings_window.lua:1085
+msgid "Style"
+msgstr "Stil"
+
+#: screens/sui_menu.lua:1817 screens/sui_menu.lua:1820
+msgid "Sub-page Buttons"
+msgstr "Alt Sayfa Düğmeleri"
+
+#: screens/sui_stats_windows.lua:2805
+msgid "Sun"
+msgstr "Pazar"
+
+#: modules/module_clock.lua:57
+msgid "Sunday"
+msgstr "Pazar"
+
+#: screens/sui_menu.lua:1069
+msgid "Swipe Indicator"
+msgstr "Kaydırma Göstergesi"
+
+#: features/sui_quickactions.lua:1937 features/sui_quickactions.lua:1940
+#: features/sui_quickactions.lua:2670 features/sui_quickactions.lua:2766
+msgid "System Actions"
+msgstr "Sistem Eylemleri"
+
+#: features/sui_style.lua:1302 screens/sui_menu.lua:3676
+#: screens/sui_menu.lua:3684
+msgid "System Icons"
+msgstr "Sistem Simgeleri"
+
+#: features/sui_quickactions.lua:3127
+msgid "System action error: %s"
+msgstr "Sistem eylemi hatası: %s"
+
+#: screens/sui_stats_windows.lua:2729
+msgid "THIS MONTH"
+msgstr "BU AY"
+
+#: screens/sui_stats_windows.lua:2728
+msgid "THIS WEEK"
+msgstr "BU HAFTA"
+
+#: screens/sui_heatmap_popup.lua:164
+msgid "TIME OF DAY"
+msgstr "GÜNÜN SAATİ"
+
+#: screens/sui_stats_windows.lua:2724
+msgid "TODAY'S SUMMARY"
+msgstr "BUGÜNÜN ÖZETİ"
+
+#: features/sui_style.lua:1297
+msgid "Tab Bar"
+msgstr "Sekme Çubuğu"
+
+#: screens/sui_menu.lua:1257
+msgid "Tab Style"
+msgstr "Sekme Stili"
+
+#: features/sui_style.lua:1253
+msgid "Tab bar icons must be PNG or SVG."
+msgstr "Sekme çubuğu simgeleri PNG veya SVG olmalıdır."
+
+#: features/sui_style.lua:263
+msgid "Tab: Back to File Browser"
+msgstr "Sekme: Dosya Tarayıcısına Dön"
+
+#: features/sui_style.lua:242
+msgid "Tab: File Browser Settings"
+msgstr "Sekme: Dosya Tarayıcısı Ayarları"
+
+#: features/sui_style.lua:214
+msgid "Tab: Menu"
+msgstr "Sekme: Menü"
+
+#: features/sui_style.lua:249
+msgid "Tab: Reader Navigation"
+msgstr "Sekme: Okuyucu Gezinmesi"
+
+#: features/sui_style.lua:256
+msgid "Tab: Reader Typeset"
+msgstr "Sekme: Okuyucu Dizgisi"
+
+#: features/sui_style.lua:235
+msgid "Tab: Search"
+msgstr "Sekme: Ara"
+
+#: features/sui_style.lua:221
+msgid "Tab: Settings"
+msgstr "Sekme: Ayarlar"
+
+#: features/sui_style.lua:270
+msgid "Tab: SimpleUI Quick Settings"
+msgstr "Sekme: SimpleUI Hızlı Ayarları"
+
+#: features/sui_style.lua:228
+msgid "Tab: Tools"
+msgstr "Sekme: Araçlar"
+
+#: screens/sui_menu.lua:1142 screens/sui_menu.lua:1194
+msgid "Tabs"
+msgstr "Sekmeler"
+
+#: screens/sui_menu.lua:1136
+msgid "Tabs  (%d/%d — %d left)"
+msgstr "Sekmeler  (%d/%d — %d kaldı)"
+
+#: screens/sui_menu.lua:1134
+msgid "Tabs  (%d/%d — at limit)"
+msgstr "Sekmeler  (%d/%d — sınırda)"
+
+#: features/sui_quickactions.lua:1040 infra/sui_config.lua:137
+#: features/library/sui_library_browse.lua:60
+msgid "Tags"
+msgstr "Etiketler"
+
+#: screens/sui_settings_window.lua:446
+msgid "Tap \"Create Screen\" below to add one."
+msgstr "Bir tane eklemek için aşağıdaki \"Ekran Oluştur\"a dokunun."
+
+#: modules/module_clock.lua:317
+msgid "Ten"
+msgstr "on"
+
+#: engines/sui_book_grid.lua:1941 screens/sui_menu.lua:208
+msgid "Text"
+msgstr "Metin"
+
+#: modules/module_action_list.lua:443 modules/module_action_list.lua:444
+#: modules/module_reading_stats.lua:843 modules/module_reading_stats.lua:844
+#: modules/module_reading_goals.lua:1289 modules/module_reading_goals.lua:1291
+#: modules/module_coverdeck.lua:1308 modules/module_coverdeck.lua:1309
+#: modules/module_currently.lua:1477 modules/module_currently.lua:1478
+#: engines/sui_book_grid.lua:1797 engines/sui_book_grid.lua:1798
+#: screens/sui_menu.lua:3437
+msgid "Text Size"
+msgstr "Metin Boyutu"
+
+#: screens/sui_menu.lua:210
+msgid "Text only"
+msgstr "Yalnızca Metin"
+
+#: screens/sui_quicksettings_bar.lua:1130
+msgid ""
+"The Quick Settings Bar will be %s after restart.\n"
+"\n"
+"Restart now?"
+msgstr ""
+"Hızlı Ayarlar Çubuğu yeniden başlatıldıktan sonra %s olacak.\n"
+"\n"
+"Şimdi yeniden başlatılsın mı?"
+
+#: screens/sui_menu.lua:2648
+msgid ""
+"The cover shown right as a book opens normally comes from the library's "
+"cached thumbnail, which can look soft on higher-resolution screens. When on, "
+"SimpleUI instead reads the cover straight from the book file for that moment "
+"(also covers books never opened before, which otherwise show no cover at "
+"all) — at the cost of a brief extra pause while opening, since the file has "
+"to be read twice. Cover on close is unaffected either way: it already reads "
+"the full-quality cover from the open book."
+msgstr ""
+"Bir kitap açılır açılmaz gösterilen kapak normalde kütüphanenin önbelleğe "
+"alınmış küçük resminden gelir; bu, daha yüksek çözünürlüklü ekranlarda "
+"bulanık görünebilir. Açıkken SimpleUI, kapağı o an için doğrudan kitap "
+"dosyasından okur (daha önce hiç açılmamış ve aksi takdirde hiç kapak "
+"göstermeyen kitapları da kapsar) — dosyanın iki kez okunması gerektiğinden "
+"açılırken kısa bir ek duraklamaya mal olur. Kapatma sırasındaki kapak her "
+"iki durumda da etkilenmez: zaten açık kitaptan tam kaliteli kapağı okur."
+
+#: main.lua:1352 screens/sui_bottombar.lua:1933
+msgid "The navigation bar is already available on this screen."
+msgstr "Gezinme çubuğu bu ekranda zaten mevcut."
+
+#: infra/sui_patches.lua:1324
+msgid "The «To Be Read» collection cannot be renamed."
+msgstr "«Okunacaklar» koleksiyonu yeniden adlandırılamaz."
+
+#: modules/module_clock.lua:318
+msgid "Thirteen"
+msgstr "on üç"
+
+#: modules/module_clock.lua:323
+msgid "Thirty"
+msgstr "otuz"
+
+#: features/sui_backup.lua:942
+msgid "This backup contains no settings or files."
+msgstr ""
+
+#: modules/module_tbr.lua:600
+msgid ""
+"This book is marked as Finished, so it can't be added to To Be Read.\n"
+"Change its status to Reading or On Hold first."
+msgstr ""
+"Bu kitap Bitirildi olarak işaretlendiğinden Okunacaklara eklenemez.\n"
+"Önce durumunu Okunuyor veya Beklemede olarak değiştirin."
+
+#: features/sui_quickactions.lua:3325 features/sui_quickactions.lua:3403
+msgid ""
+"This group is empty.\n"
+"Add actions to it from Settings → Quick Actions."
+msgstr ""
+"Bu grup boş.\n"
+"Ayarlar → Hızlı Eylemler'den eylem ekleyin."
+
+#: modules/module_reading_stats.lua:136
+msgid "This month — Pages"
+msgstr "Bu ay — Sayfa"
+
+#: modules/module_reading_stats.lua:135
+msgid "This month — Time"
+msgstr "Bu ay — Süre"
+
+#: features/sui_presets.lua:869 features/sui_presets.lua:937
+#: features/sui_presets.lua:1023
+msgid "This name is reserved by a built-in preset."
+msgstr "Bu ad yerleşik bir ön ayar tarafından ayrılmıştır."
+
+#: modules/module_reading_stats.lua:132
+msgid "This week — Pages"
+msgstr "Bu hafta — Sayfa"
+
+#: modules/module_reading_stats.lua:131
+msgid "This week — Time"
+msgstr "Bu hafta — Süre"
+
+#: screens/sui_menu.lua:4457
+msgid ""
+"This will delete all Simple UI settings and restart KOReader.\n"
+"Are you sure?"
+msgstr ""
+"Bu, tüm Simple UI ayarlarını silecek ve KOReader'ı yeniden başlatacak.\n"
+"Emin misiniz?"
+
+#: modules/module_clock.lua:314
+msgid "Three"
+msgstr "üç"
+
+#: screens/sui_stats_windows.lua:2805
+msgid "Thu"
+msgstr "Perşembe"
+
+#: modules/module_clock.lua:58
+msgid "Thursday"
+msgstr "Perşembe"
+
+#: modules/module_heatmap.lua:224 modules/module_heatmap.lua:349
+msgid "Time of day"
+msgstr "Günün saati"
+
+#: modules/module_coverdeck.lua:145 modules/module_currently.lua:306
+msgid "Time read"
+msgstr "Okuma süresi"
+
+#: modules/module_coverdeck.lua:146 modules/module_currently.lua:307
+msgid "Time remaining"
+msgstr "Kalan süre"
+
+#: modules/module_coverdeck.lua:155 modules/module_coverdeck.lua:1653
+#: modules/module_currently.lua:299 modules/module_currently.lua:1968
+#: screens/sui_titlebar.lua:106
+msgid "Title"
+msgstr "Başlık"
+
+#: modules/module_library.lua:211 modules/module_feat_coll.lua:166
+#: modules/module_tbr.lua:304
+msgid "Title (A–Z)"
+msgstr "Başlık (A-Z)"
+
+#: modules/module_library.lua:212 modules/module_feat_coll.lua:167
+#: modules/module_tbr.lua:305
+msgid "Title (Z–A)"
+msgstr "Başlık (Z-A)"
+
+#: features/sui_style.lua:1292 screens/sui_menu.lua:2793
+msgid "Title Bar"
+msgstr "Başlık Çubuğu"
+
+#: screens/sui_menu.lua:2333
+msgid "Title Bar Button Opacity"
+msgstr ""
+
+#: screens/sui_menu.lua:1799
+msgid ""
+"Title Bar will be %s after restart.\n"
+"\n"
+"Restart now?"
+msgstr ""
+"Başlık Çubuğu yeniden başlatıldıktan sonra %s olacak.\n"
+"\n"
+"Şimdi yeniden başlatılsın mı?"
+
+#: screens/sui_menu.lua:3499
+msgid "Title and Author"
+msgstr "Başlık ve Yazar"
+
+#: screens/sui_menu.lua:3450
+msgid "Title and Author Below Covers"
+msgstr "Kapakların Altında Başlık ve Yazar"
+
+#: screens/sui_menu.lua:3511
+msgid ""
+"Title and author strip enabled.\n"
+"\n"
+"Restart now?"
+msgstr ""
+"Başlık ve yazar şeridi etkinleştirildi.\n"
+"\n"
+"Şimdi yeniden başlatılsın mı?"
+
+#: screens/sui_menu.lua:3477
+msgid "Title only"
+msgstr "Yalnızca Başlık"
+
+#: screens/sui_menu.lua:3466
+msgid ""
+"Title strip disabled.\n"
+"\n"
+"Restart now?"
+msgstr ""
+"Başlık şeridi devre dışı bırakıldı.\n"
+"\n"
+"Şimdi yeniden başlatılsın mı?"
+
+#: screens/sui_menu.lua:3489
+msgid ""
+"Title strip enabled.\n"
+"\n"
+"Restart now?"
+msgstr ""
+"Başlık şeridi etkinleştirildi.\n"
+"\n"
+"Şimdi yeniden başlatılsın mı?"
+
+#: modules/module_tbr.lua:560 modules/module_tbr.lua:620
+#: modules/module_tbr.lua:621 modules/module_coverdeck.lua:1384
+msgid "To Be Read"
+msgstr "Okunacaklar"
+
+#: modules/module_tbr.lua:398
+msgid "To Be Read Books"
+msgstr "Okunacak kitaplar"
+
+#: modules/module_reading_goals.lua:988 modules/module_reading_goals.lua:1084
+#: modules/module_reading_goals.lua:1086 modules/module_reading_goals.lua:1140
+#: modules/module_reading_goals.lua:1143
+msgid "Today"
+msgstr "Bugün"
+
+#: modules/module_reading_stats.lua:130
+msgid "Today — Pages"
+msgstr "Bugün — Sayfa"
+
+#: modules/module_reading_stats.lua:129
+msgid "Today — Time"
+msgstr "Bugün — Süre"
+
+#: engines/sui_window.lua:2881
+msgid "Toggle"
+msgstr "Değiştir"
+
+#: modules/module_collections.lua:1391 screens/sui_menu.lua:2971
+#: screens/sui_menu.lua:2978 screens/sui_menu.lua:2982
+#: screens/sui_menu.lua:3382 screens/sui_menu.lua:3389
+msgid "Top"
+msgstr "Üst"
+
+#: screens/sui_topbar.lua:587
+msgid "Top Bar"
+msgstr "Üst Çubuk"
+
+#: infra/sui_config.lua:1447
+msgid "Top Margin"
+msgstr "Üst Kenar Boşluğu"
+
+#: screens/sui_stats_windows.lua:943 screens/sui_stats_windows.lua:3646
+msgid "Total"
+msgstr "Toplam"
+
+#: screens/sui_stats_windows.lua:2427 screens/sui_stats_windows.lua:2443
+msgid "Total time"
+msgstr "Toplam süre"
+
+#: features/sui_backup.lua:674
+msgid "Total: %d settings, %d files (%s)"
+msgstr ""
+
+#: screens/sui_menu.lua:3337 screens/sui_menu.lua:3354
+#: screens/sui_quicksettings_bar.lua:1306
+msgid "Transparent"
+msgstr "Şeffaf"
+
+#: screens/sui_stats_windows.lua:2805
+msgid "Tue"
+msgstr "Salı"
+
+#: modules/module_clock.lua:57
+msgid "Tuesday"
+msgstr "Salı"
+
+#: modules/module_clock.lua:317
+msgid "Twelve"
+msgstr "on iki"
+
+#: modules/module_clock.lua:323
+msgid "Twenty"
+msgstr "yirmi"
+
+#: modules/module_clock.lua:314
+msgid "Two"
+msgstr "iki"
+
+#: modules/module_heatmap.lua:346 screens/sui_menu.lua:3159
+#: screens/sui_menu.lua:3226
+msgid "Type"
+msgstr "Tür"
+
+#: screens/sui_menu.lua:4309 screens/sui_menu.lua:4312
+msgid "UI Font"
+msgstr "Arayüz Yazı Tipi"
+
+#: screens/sui_menu.lua:4316
+msgid "UI Font  (default)"
+msgstr "Arayüz Yazı Tipi  (varsayılan)"
+
+#: screens/sui_menu.lua:4318
+msgid "UI Font  [%s]"
+msgstr "Arayüz Yazı Tipi  [%s]"
+
+#: screens/sui_menu.lua:3526
+msgid "Uniformize Covers (2:3)"
+msgstr "Kapak Boyutlarını Eşitle (2:3)"
+
+#: screens/sui_stats_windows.lua:859
+msgid "Unknown error."
+msgstr "Bilinmeyen hata."
+
+#: features/sui_style.lua:2127
+msgid "Unsupported format (use a folder or a .zip file)"
+msgstr "Desteklenmeyen biçim (bir klasör veya .zip dosyası kullanın)"
+
+#: features/sui_quickactions.lua:107 features/sui_quickactions.lua:1881
+#: features/sui_style.lua:1059 features/sui_style.lua:1246
+msgid ""
+"Unsupported icon format.\n"
+"Please use a PNG or SVG file."
+msgstr ""
+"Desteklenmeyen simge biçimi.\n"
+"Lütfen bir PNG veya SVG dosyası kullanın."
+
+#: engines/sui_window.lua:1954 engines/sui_window.lua:2875
+msgid "Update"
+msgstr "Güncelle"
+
+#: modules/module_reading_stats.lua:993 modules/module_reading_goals.lua:1623
+#: modules/module_coverdeck.lua:1723 modules/module_currently.lua:2050
+msgid "Update Stats Now"
+msgstr "İstatistikleri Şimdi Güncelle"
+
+#: infra/sui_updater.lua:465
+msgid "Update cancelled."
+msgstr "Güncelleme iptal edildi."
+
+#: infra/sui_updater.lua:666
+msgid "Update check cancelled."
+msgstr "Güncelleme kontrolü iptal edildi."
+
+#: features/sui_presets.lua:910 screens/sui_menu.lua:4076
+msgid "Update with current settings"
+msgstr "Geçerli ayarlarla güncelle"
+
+#: screens/sui_menu.lua:4435
+msgid "Updater module not found."
+msgstr "Güncelleyici modülü bulunamadı."
+
+#: screens/sui_stats_windows.lua:3103
+msgid "Use freeze"
+msgstr "Dondurma kullan"
+
+#: features/sui_quickactions.lua:2128
+msgid "Use this Nerd Font icon?"
+msgstr "Bu Nerd Font simgesi kullanılsın mı?"
+
+#: screens/sui_menu.lua:526
+msgid ""
+"Uses the standard KOReader pagination bar on the homescreen.\n"
+"Not available when Navpager is active."
+msgstr ""
+"Ana ekranda standart KOReader sayfalandırma çubuğunu kullanır.\n"
+"Navpager aktifken kullanılamaz."
+
+#: modules/module_reading_stats.lua:857
+msgid "Value"
+msgstr ""
+
+#: screens/sui_settings_window.lua:366
+msgid "Version, author and updates"
+msgstr "Sürüm, yazar ve güncellemeler"
+
+#: screens/sui_menu.lua:4410
+msgid "Version: %s"
+msgstr "Sürüm: %s"
+
+#: infra/sui_config.lua:1449
+msgid ""
+"Vertical space above this module.\n"
+"100% is the default spacing."
+msgstr ""
+"Bu modülün üzerindeki dikey boşluk.\n"
+"Varsayılan boşluk %100'dür."
+
+#: modules/module_clock.lua:1265
+#, fuzzy
+msgid ""
+"Vertical space between items.\n"
+"100% is the default spacing."
+msgstr ""
+"Bu modülün üzerindeki dikey boşluk.\n"
+"Varsayılan boşluk %100'dür."
+
+#: screens/sui_menu.lua:3048 screens/sui_menu.lua:3102
+#: screens/sui_menu.lua:3334
+msgid "Visibility"
+msgstr "Görünürlük"
+
+#: screens/sui_menu.lua:3044 screens/sui_menu.lua:3050
+#: screens/sui_menu.lua:3054 screens/sui_menu.lua:3098
+#: screens/sui_menu.lua:3104 screens/sui_menu.lua:3108
+msgid "Visible"
+msgstr "Görünür"
+
+#: screens/sui_stats_windows.lua:2726 screens/sui_stats_windows.lua:3364
+msgid "WEEK STREAK"
+msgstr "HAFTALIK SERİ"
+
+#: modules/module_clock.lua:331
+msgid "WORD_CLOCK_TENS_SEP"
+msgstr ""
+
+#: features/sui_backup.lua:134 screens/sui_menu.lua:2760
+#: screens/sui_settings_window.lua:396 screens/sui_settings_window.lua:402
+msgid "Wallpaper"
+msgstr "Duvar Kağıdı"
+
+#: features/sui_backup.lua:135
+msgid "Wallpaper settings and image files"
+msgstr ""
+
+#: screens/sui_quicksettings_bar.lua:437 screens/sui_quicksettings_bar.lua:458
+#: screens/sui_quicksettings_bar.lua:469
+msgid "Warmth"
+msgstr "Sıcaklık"
+
+#: screens/sui_quicksettings_bar.lua:1226
+msgid "Warmth Slider"
+msgstr "Sıcaklık Kaydırıcısı"
+
+#: screens/sui_menu.lua:2686
+msgid "Warn when modules on a page exceed the available screen height."
+msgstr "Bir sayfadaki modüller mevcut ekran yüksekliğini aştığında uyar."
+
+#: engines/sui_heatmap_widgets.lua:95 screens/sui_stats_windows.lua:2805
+msgid "Wed"
+msgstr "Çarşamba"
+
+#: modules/module_clock.lua:57
+msgid "Wednesday"
+msgstr "Çarşamba"
+
+#: modules/module_heatmap.lua:297 modules/module_heatmap.lua:301
+msgid "Weeks shown"
+msgstr "Gösterilen hafta"
+
+#: screens/sui_onboarding.lua:234 screens/sui_onboarding.lua:235
+msgid "Welcome to Simple UI"
+msgstr "Simple UI'ye Hoş Geldiniz"
+
+#: infra/sui_updater.lua:493
+msgid "What's new:"
+msgstr "Yenilikler:"
+
+#: screens/sui_menu.lua:2711
+#, fuzzy
+msgid ""
+"When a finished book is deleted from the device (file or folder), keep it "
+"counted in the Books Read statistics on the Home Screen.\n"
+"\n"
+"Books changed back to Reading or Abandoned are automatically removed from "
+"this list."
+msgstr ""
+"Bitirilen bir kitap cihazdan silindiğinde, Ana Ekrandaki Okunan Kitaplar "
+"istatistiklerinde sayılmaya devam etsin.\n"
+"\n"
+"Okunuyor veya Bırakıldı durumuna geri değiştirilen kitaplar bu listeden "
+"otomatik olarak kaldırılır."
+
+#: screens/sui_menu.lua:2562
+msgid ""
+"When closing a book from the Home Screen, go back to the folder where the "
+"book is located instead of the Library home folder."
+msgstr ""
+"Ana Ekrandan bir kitap kapatılırken, Kütüphane ana klasörü yerine kitabın "
+"bulunduğu klasöre geri dönün."
+
+#: screens/sui_menu.lua:2698
+msgid ""
+"When enabled, long-pressing a module on the home screen opens its settings "
+"menu.\n"
+"Disable this to prevent settings from appearing on long tap."
+msgstr ""
+"Etkinleştirildiğinde, ana ekrandaki bir modüle uzun basmak ayarlar menüsünü "
+"açar.\n"
+"Uzun basıldığında ayarların görünmesini engellemek için bunu devre dışı "
+"bırakın."
+
+#: screens/sui_quicksettings_bar.lua:1340
+msgid ""
+"When enabled, long-pressing the Quick Settings Bar opens its settings menu.\n"
+"Disable this to prevent the settings menu from appearing on long tap."
+msgstr ""
+"Etkinleştirildiğinde, Hızlı Ayarlar Çubuğuna uzun basmak ayarlar menüsünü "
+"açar.\n"
+"Uzun basıldığında ayarlar menüsünün görünmesini engellemek için bunu devre "
+"dışı bırakın."
+
+#: screens/sui_menu.lua:1400
+msgid ""
+"When enabled, long-pressing the navigation bar opens its settings menu.\n"
+"Disable this to prevent the settings menu from appearing on long tap."
+msgstr ""
+"Etkinleştirildiğinde, gezinme çubuğuna uzun basmak ayarlar menüsünü açar.\n"
+"Uzun basıldığında ayarlar menüsünün görünmesini engellemek için bunu devre "
+"dışı bırakın."
+
+#: screens/sui_menu.lua:1089
+msgid ""
+"When enabled, long-pressing the top bar opens its settings menu.\n"
+"Disable this to prevent the settings menu from appearing on long tap."
+msgstr ""
+"Etkinleştirildiğinde, üst çubuğa uzun basmak ayarlar menüsünü açar.\n"
+"Uzun basıldığında ayarlar menüsünün görünmesini engellemek için bunu devre "
+"dışı bırakın."
+
+#: screens/sui_menu.lua:2453
+msgid ""
+"When waking the device from sleep/suspend, always return to the Home Screen "
+"— even if a book was open when it went to sleep."
+msgstr ""
+"Cihaz uyku/askıya alma modundan uyandırıldığında, uykuya geçtiğinde bir "
+"kitap açık olsa bile her zaman Ana Ekrana dönün."
+
+#: features/sui_quickactions.lua:912 infra/sui_config.lua:127
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: features/sui_quickactions.lua:283
+msgid "Wi-Fi off"
+msgstr "Wi-Fi kapalı"
+
+#: infra/sui_config.lua:192
+msgid "WiFi"
+msgstr "WiFi"
+
+#: features/sui_quickactions.lua:270
+msgid "WiFi not available on this device."
+msgstr "WiFi bu cihazda kullanılamıyor."
+
+#: features/sui_quickactions.lua:2287
+msgid "Wikipedia Lookup"
+msgstr "Vikipedi'de Ara"
+
+#: modules/module_currently.lua:2019
+msgid "With percentage"
+msgstr "Yüzdeli"
+
+#: modules/module_clock.lua:1198 modules/module_clock.lua:1211
+msgid "Word"
+msgstr "Kelime"
+
+#: screens/sui_stats_windows.lua:1217
+msgid "Yes"
+msgstr "Evet"
+
+#: screens/sui_stats_windows.lua:3092
+msgid "Yesterday is already covered by a freeze."
+msgstr "Dün zaten bir dondurma ile kapatıldı."
+
+#: screens/sui_stats_windows.lua:3090
+msgid "You already read yesterday — there's nothing to freeze."
+msgstr "Dün zaten okudunuz — dondurulacak bir şey yok."
+
+#: screens/sui_stats_windows.lua:3084
+msgid "You don't have any freezes available yet."
+msgstr "Henüz kullanılabilir dondurmanız yok."
+
+#: screens/sui_stats_windows.lua:3101
+msgid ""
+"You have %d freeze(s) available.\n"
+"Use one to cover %s?"
+msgstr ""
+"%d dondurma hakkınız var.\n"
+"%s için birini kullanmak ister misiniz?"
+
+#: modules/module_quote.lua:1001
+msgid "Your highlights"
+msgstr "Vurgularınız"
+
+#: modules/module_reading_stats.lua:150
+msgid "abandoned"
+msgstr "bırakıldı"
+
+#: screens/sui_stats_windows.lua:416 screens/sui_stats_windows.lua:1424
+msgid "apr"
+msgstr "Nis"
+
+#: screens/sui_stats_windows.lua:1428
+msgid "april"
+msgstr "nisan"
+
+#: screens/sui_stats_windows.lua:417 screens/sui_stats_windows.lua:1425
+msgid "aug"
+msgstr "Ağu"
+
+#: screens/sui_stats_windows.lua:1429
+msgid "august"
+msgstr "ağustos"
+
+#: modules/module_reading_stats.lua:138 screens/sui_stats_windows.lua:2301
+msgid "books finished"
+msgstr "bitirilen kitap"
+
+#: modules/module_reading_stats.lua:133
+msgid "daily avg (7 days)"
+msgstr "günlük ort. (7 gün)"
+
+#: screens/sui_stats_windows.lua:417 screens/sui_stats_windows.lua:1425
+msgid "dec"
+msgstr "Ara"
+
+#: screens/sui_stats_windows.lua:1429
+msgid "december"
+msgstr "aralık"
+
+#: features/sui_quickactions.lua:1873 features/sui_quickactions.lua:2940
+msgid "default"
+msgstr "varsayılan"
+
+#: screens/sui_menu.lua:846 screens/sui_menu.lua:1118 screens/sui_menu.lua:1800
+#: screens/sui_menu.lua:4562 screens/sui_quicksettings_bar.lua:1131
+msgid "disabled"
+msgstr "devre dışı"
+
+#: features/sui_backup.lua:668
+#, fuzzy
+msgid "empty"
+msgstr "Boş"
+
+#: screens/sui_menu.lua:846 screens/sui_menu.lua:1118 screens/sui_menu.lua:1800
+#: screens/sui_menu.lua:4562 screens/sui_quicksettings_bar.lua:1131
+msgid "enabled"
+msgstr "etkin"
+
+#: screens/sui_stats_windows.lua:416 screens/sui_stats_windows.lua:1424
+msgid "feb"
+msgstr "Şub"
+
+#: screens/sui_stats_windows.lua:1428
+msgid "february"
+msgstr "şubat"
+
+#: features/sui_style.lua:2073
+msgid "ffi/archiver not available in this KOReader version"
+msgstr "ffi/archiver bu KOReader sürümünde kullanılamıyor"
+
+#: features/sui_quickactions.lua:2147
+msgid "hex code, e.g. E001"
+msgstr "hex kodu, örn. E001"
+
+#: screens/sui_stats_windows.lua:1960 screens/sui_stats_windows.lua:2299
+msgid "hours read"
+msgstr "okunan saat"
+
+#: modules/module_reading_stats.lua:149
+msgid "in progress"
+msgstr "devam ediyor"
+
+#: screens/sui_stats_windows.lua:416 screens/sui_stats_windows.lua:1424
+msgid "jan"
+msgstr "Oca"
+
+#: screens/sui_stats_windows.lua:1428
+msgid "january"
+msgstr "ocak"
+
+#: screens/sui_stats_windows.lua:417 screens/sui_stats_windows.lua:1425
+msgid "jul"
+msgstr "Tem"
+
+#: screens/sui_stats_windows.lua:1429
+msgid "july"
+msgstr "temmuz"
+
+#: screens/sui_stats_windows.lua:416 screens/sui_stats_windows.lua:1424
+msgid "jun"
+msgstr "Haz"
+
+#: screens/sui_stats_windows.lua:1428
+msgid "june"
+msgstr "haziran"
+
+#: infra/sui_updater.lua:680
+msgid "latest"
+msgstr "en son"
+
+#: screens/sui_stats_windows.lua:416 screens/sui_stats_windows.lua:1424
+msgid "mar"
+msgstr "Mar"
+
+#: screens/sui_stats_windows.lua:1428
+msgid "march"
+msgstr "mart"
+
+#: screens/sui_stats_windows.lua:416 screens/sui_stats_windows.lua:1424
+#: screens/sui_stats_windows.lua:1428
+msgid "may"
+msgstr "mayıs"
+
+#: modules/module_reading_stats.lua:141
+msgid "no streak"
+msgstr "seri yok"
+
+#: features/sui_quickactions.lua:1623 features/sui_quickactions.lua:3036
+#: features/sui_quickactions.lua:3055
+msgid "not configured"
+msgstr "yapılandırılmadı"
+
+#: screens/sui_stats_windows.lua:417 screens/sui_stats_windows.lua:1425
+msgid "nov"
+msgstr "Kas"
+
+#: screens/sui_stats_windows.lua:1429
+msgid "november"
+msgstr "kasım"
+
+#: screens/sui_stats_windows.lua:417 screens/sui_stats_windows.lua:1425
+msgid "oct"
+msgstr "Eki"
+
+#: screens/sui_stats_windows.lua:1429
+msgid "october"
+msgstr "ekim"
+
+#: modules/module_reading_stats.lua:135
+msgid "of reading this month"
+msgstr "bu ay okuma"
+
+#: modules/module_reading_stats.lua:131
+msgid "of reading this week"
+msgstr "bu hafta okuma"
+
+#: modules/module_reading_stats.lua:129
+msgid "of reading today"
+msgstr "bugünkü okuma"
+
+#: modules/module_reading_stats.lua:137
+msgid "of reading, all time"
+msgstr "tüm zamanların okuması"
+
+#: features/sui_style.lua:2116
+msgid "pack_path not provided"
+msgstr "pack_path sağlanmadı"
+
+#: screens/sui_stats_windows.lua:2300 screens/sui_stats_windows.lua:2615
+msgid "pages read"
+msgstr "okunan sayfa"
+
+#: modules/module_reading_stats.lua:136
+msgid "pages read this month"
+msgstr "bu ay okunan sayfa"
+
+#: modules/module_reading_stats.lua:132
+msgid "pages read this week"
+msgstr "bu hafta okunan sayfa"
+
+#: modules/module_reading_stats.lua:130
+msgid "pages read today"
+msgstr "bugün okunan sayfa"
+
+#: modules/module_reading_stats.lua:134
+msgid "pages/day (7 days)"
+msgstr "sayfa/gün (7 gün)"
+
+#: screens/sui_stats_windows.lua:2613
+msgid "reading time"
+msgstr "okuma süresi"
+
+#: screens/sui_stats_windows.lua:417 screens/sui_stats_windows.lua:1425
+msgid "sep"
+msgstr "Eyl"
+
+#: screens/sui_stats_windows.lua:1429
+msgid "september"
+msgstr "eylül"
+
+#: modules/module_reading_stats.lua:148
+msgid "unread"
+msgstr "okunmadı"
+
+#: infra/sui_updater.lua:682
+msgid "⬆ Update available: %s"
+msgstr "⬆ Güncelleme mevcut: %s"
+
+#: modules/module_action_list.lua:336 modules/module_reading_stats.lua:951
+#: modules/module_quick_actions.lua:398 screens/sui_menu.lua:350
+#: screens/sui_menu.lua:1980
+msgid "  (%d left)"
+msgid_plural "  (%d left)"
+msgstr[0] "  (%d kaldı)"
+msgstr[1] "  (%d kaldı)"
+
+#: modules/module_reading_goals.lua:1337
+msgid "  Set Goal  (%d book in %s)"
+msgid_plural "  Set Goal  (%d books in %s)"
+msgstr[0] "  Hedef Belirle  (%d kitap, %s)"
+msgstr[1] "  Hedef Belirle  (%d kitap, %s)"
+
+#: modules/module_reading_goals.lua:838
+msgid "%d book"
+msgid_plural "%d books"
+msgstr[0] "%d kitap"
+msgstr[1] "%d kitap"
+
+#: modules/module_reading_goals.lua:1442
+msgid "%d book in %s"
+msgid_plural "%d books in %s"
+msgstr[0] "%s içinde %d kitap"
+msgstr[1] "%s içinde %d kitap"
+
+#: screens/sui_stats_windows.lua:1286
+msgid "%d book read in %s"
+msgid_plural "%d books read in %s"
+msgstr[0] "%s içinde %d kitap okundu"
+msgstr[1] "%s içinde %d kitap okundu"
+
+#: screens/sui_stats_windows.lua:2165 screens/sui_stats_windows.lua:2167
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] "%d gün"
+msgstr[1] "%d gün"
+
+#: modules/module_coverdeck.lua:1029 modules/module_currently.lua:899
+#: modules/module_currently.lua:900 modules/module_currently.lua:980
+msgid "%d day of reading"
+msgid_plural "%d days of reading"
+msgstr[0] "%d okuma günü"
+msgstr[1] "%d okuma günü"
+
+#: screens/sui_stats_windows.lua:3410
+msgid "%d freeze available"
+msgid_plural "%d freezes available"
+msgstr[0] "%d dondurma mevcut"
+msgstr[1] "%d dondurma mevcut"
+
+#: modules/module_reading_goals.lua:1529
+msgid "%d in %s"
+msgid_plural "%d in %s"
+msgstr[0] "%s içinde %d"
+msgstr[1] "%s içinde %d"
+
+#: features/sui_quickactions.lua:1615 features/sui_quickactions.lua:3028
+#: features/sui_quickactions.lua:3049
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d öğe"
+msgstr[1] "%d öğe"
+
+#: screens/sui_stats_windows.lua:2185 screens/sui_stats_windows.lua:2187
+msgid "%d week"
+msgid_plural "%d weeks"
+msgstr[0] "%d hafta"
+msgstr[1] "%d hafta"
+
+#: modules/module_reading_goals.lua:836
+msgid "%d/%d book"
+msgid_plural "%d/%d books"
+msgstr[0] "%d/%d kitap"
+msgstr[1] "%d/%d kitap"
+
+#: modules/module_collections.lua:1575
+msgid "(%d collection)"
+msgid_plural "(%d collections)"
+msgstr[0] "(%d koleksiyon)"
+msgstr[1] "(%d koleksiyon)"
+
+#: modules/module_reading_stats.lua:437 modules/module_quick_actions.lua:508
+msgid "(%d/%d — %d left)"
+msgid_plural "(%d/%d — %d left)"
+msgstr[0] "(%d/%d — %d kaldı)"
+msgstr[1] "(%d/%d — %d kaldı)"
+
+#: features/sui_quickactions.lua:2521
+msgid "Group (%d item)"
+msgid_plural "Group (%d items)"
+msgstr[0] "Grup (%d öğe)"
+msgstr[1] "Grup (%d öğe)"
+
+#: modules/module_reading_goals.lua:1520
+msgid "Manually Tracked Books  (%d in %s)"
+msgid_plural "Manually Tracked Books  (%d in %s)"
+msgstr[0] "Elle Takip Edilen Kitaplar  (%s içinde %d)"
+msgstr[1] "Elle Takip Edilen Kitaplar  (%s içinde %d)"
+
+#: screens/sui_quicksettings_bar.lua:1107
+#: screens/sui_quicksettings_bar.lua:1193
+msgid "Maximum of %d slot reached. Remove one first."
+msgid_plural "Maximum of %d slots reached. Remove one first."
+msgstr[0] "En fazla %d alan sınırına ulaşıldı. Önce birini kaldırın."
+msgstr[1] "En fazla %d alan sınırına ulaşıldı. Önce birini kaldırın."
+
+#: screens/sui_menu.lua:644 screens/sui_menu.lua:906
+msgid ""
+"Text shown in the top bar.\n"
+"Maximum %d character."
+msgid_plural ""
+"Text shown in the top bar.\n"
+"Maximum %d characters."
+msgstr[0] ""
+"Üst çubukta gösterilen metin.\n"
+"Maksimum %d karakter."
+msgstr[1] ""
+"Üst çubukta gösterilen metin.\n"
+"Maksimum %d karakter."
+
+#: modules/module_action_list.lua:279 modules/module_action_list.lua:406
+#: modules/module_quick_actions.lua:345 modules/module_quick_actions.lua:477
+#: screens/sui_menu.lua:1945 screens/sui_menu.lua:2059
+msgid "The maximum of %d action per module has been reached. Remove one first."
+msgid_plural ""
+"The maximum of %d actions per module has been reached. Remove one first."
+msgstr[0] ""
+"Modül başına maksimum %d eylem sınırına ulaşıldı. Önce birini kaldırın."
+msgstr[1] ""
+"Modül başına maksimum %d eylem sınırına ulaşıldı. Önce birini kaldırın."
+
+#: features/sui_quickactions.lua:1685 features/sui_quickactions.lua:2993
+msgid "The maximum of %d quick action has been reached. Delete one first."
+msgid_plural ""
+"The maximum of %d quick actions has been reached. Delete one first."
+msgstr[0] "Maksimum %d hızlı eylem sınırına ulaşıldı. Önce birini silin."
+msgstr[1] "Maksimum %d hızlı eylem sınırına ulaşıldı. Önce birini silin."
+
+#: modules/module_reading_stats.lua:737 modules/module_reading_stats.lua:817
+msgid "The maximum of %d stat per row has been reached. Remove one first."
+msgid_plural ""
+"The maximum of %d stats per row has been reached. Remove one first."
+msgstr[0] ""
+"Satır başına maksimum %d istatistik sınırına ulaşıldı. Önce birini kaldırın."
+msgstr[1] ""
+"Satır başına maksimum %d istatistik sınırına ulaşıldı. Önce birini kaldırın."
+
+#: screens/sui_menu.lua:379 screens/sui_menu.lua:1229
+msgid "The maximum of %d tab has been reached. Remove one first."
+msgid_plural "The maximum of %d tabs has been reached. Remove one first."
+msgstr[0] "Maksimum %d sekme sınırına ulaşıldı. Önce birini kaldırın."
+msgstr[1] "Maksimum %d sekme sınırına ulaşıldı. Önce birini kaldırın."
+
+#: screens/sui_stats_windows.lua:1963
+msgid "day read"
+msgid_plural "days read"
+msgstr[0] "okunan gün"
+msgstr[1] "okunan gün"
+
+#: modules/module_reading_stats.lua:142
+msgid "day streak"
+msgid_plural "days streak"
+msgstr[0] "günlük seri"
+msgstr[1] "günlük seri"
+
+#: screens/sui_stats_windows.lua:1978
+msgid "page read"
+msgid_plural "pages read"
+msgstr[0] "okunan sayfa"
+msgstr[1] "okunan sayfa"
+
+#~ msgid "Bookmark browser not available."
+#~ msgstr "Yer işareti tarayıcısı kullanılamıyor."
+
+#~ msgid "Cards - Transparent"
+#~ msgstr "Kartlar - Şeffaf"
+
+#~ msgid "Transparent navigation bar"
+#~ msgstr "Şeffaf gezinme çubuğu"
+
+#~ msgid "Transparent status bar"
+#~ msgstr "Şeffaf durum çubuğu"
+
+#~ msgid "Accent / Active Color"
+#~ msgstr "Vurgu / Etkin Renk"
+
+#~ msgid "Advanced"
+#~ msgstr "Gelişmiş"
+
+#~ msgid "Advanced option"
+#~ msgstr "Gelişmiş seçenek"
+
+#~ msgid "Battery Spacing"
+#~ msgstr "Pil Boşluğu"
+
+#~ msgid "Cool Mist"
+#~ msgstr "Serin Sis"
+
+#~ msgid "Cover size"
+#~ msgstr "Kapak boyutu"
+
+#~ msgid "Dark Slate"
+#~ msgstr "Koyu Arduvaz"
+
+#~ msgid "Date Spacing"
+#~ msgstr "Tarih Boşluğu"
+
+#~ msgid "Do something"
+#~ msgstr "Bir şey yap"
+
+#~ msgid ""
+#~ "Enter a hex color (#RRGGBB). On greyscale e-ink the perceived brightness "
+#~ "is used."
+#~ msgstr ""
+#~ "Bir onaltılık renk girin (#RRGGBB). Gri tonlamalı e-ink ekranlarda "
+#~ "algılanan parlaklık kullanılır."
+
+#~ msgid "Font weight"
+#~ msgstr "Yazı tipi kalınlığı"
+
+#~ msgid "Home Screen — Background"
+#~ msgstr "Ana Ekran — Arka Plan"
+
+#~ msgid "Home Screen — Text"
+#~ msgstr "Ana Ekran — Metin"
+
+#~ msgid "Maximum slots reached."
+#~ msgstr "Maksimum alan sayısına ulaşıldı."
+
+#~ msgid "My Action"
+#~ msgstr "Eylemim"
+
+#~ msgid "Navigation Bar — Background"
+#~ msgstr "Gezinme Çubuğu — Arka Plan"
+
+#~ msgid "Navigation Bar — Text and Icons"
+#~ msgstr "Gezinme Çubuğu — Metin ve Simgeler"
+
+#~ msgid "Quick toggles"
+#~ msgstr "Hızlı geçişler"
+
+#~ msgid "Reset All Theme Colors"
+#~ msgstr "Tüm Tema Renklerini Sıfırla"
+
+#~ msgid "Secondary / Dim Text"
+#~ msgstr "İkincil / Soluk Metin"
+
+#~ msgid "Separator Line"
+#~ msgstr "Ayırıcı Çizgi"
+
+#~ msgid "Sepia Classic"
+#~ msgstr "Sepia Klasik"
+
+#~ msgid "Status Bar — Background"
+#~ msgstr "Durum Çubuğu — Arka Plan"
+
+#~ msgid "Status Bar — Text"
+#~ msgstr "Durum Çubuğu — Metin"
+
+#~ msgid "Tab order"
+#~ msgstr "Sekme sırası"
+
+#~ msgid "Text Size — %d%%"
+#~ msgstr "Metin Boyutu — %%%d"
+
+#~ msgid "Text size"
+#~ msgstr "Metin boyutu"
+
+#~ msgid "Theme Colors"
+#~ msgstr "Tema Renkleri"
+
+#~ msgid "Unknown Author"
+#~ msgstr "Bilinmeyen Yazar"
+
+#~ msgid ""
+#~ "Vertical space between the clock and the date.\n"
+#~ "100% is the default spacing."
+#~ msgstr ""
+#~ "Saat ile tarih arasındaki dikey boşluk.\n"
+#~ "Varsayılan boşluk %100'dür."
+
+#~ msgid ""
+#~ "Vertical space between the date (or clock) and the battery.\n"
+#~ "100% is the default spacing."
+#~ msgstr ""
+#~ "Tarih (veya saat) ile pil arasındaki dikey boşluk.\n"
+#~ "Varsayılan boşluk %100'dür."
+
+#~ msgid "Warm Paper"
+#~ msgstr "Sıcak Kağıt"
+
+#~ msgid "e.g. #F5F0E8  or #1C1C1E  (empty = reset)"
+#~ msgstr "örn. #F5F0E8  veya #1C1C1E  (boş = sıfırla)"
+
+#~ msgid "Above"
+#~ msgstr "Yukarıda"
+
+#~ msgid "Arrange Modules"
+#~ msgstr "Modülleri Düzenle"
+
+#~ msgid "Badge position: Bottom"
+#~ msgstr "Rozet konumu: Alt"
+
+#~ msgid "Badge position: Top"
+#~ msgstr "Rozet konumu: Üst"
+
+#~ msgid "Below"
+#~ msgstr "Aşağıda"
+
+#~ msgid "Bottom Bar"
+#~ msgstr "Alt Çubuk"
+
+#~ msgid "Bottom Bar Size"
+#~ msgstr "Alt Çubuk Boyutu"
+
+#~ msgid "Bottom Margin — %d%%"
+#~ msgstr "Alt Kenar Boşluğu — %%%d"
+
+#~ msgid "Change Icons"
+#~ msgstr "Simgeleri Değiştir"
+
+#~ msgid "Custom Title Bar"
+#~ msgstr "Özel Başlık Çubuğu"
+
+#~ msgid ""
+#~ "Custom Title Bar will be %s after restart.\n"
+#~ "\n"
+#~ "Restart now?"
+#~ msgstr ""
+#~ "Özel Başlık Çubuğu yeniden başlatıldıktan sonra %s olacak.\n"
+#~ "\n"
+#~ "Şimdi yeniden başlatılsın mı?"
+
+#~ msgid "Digital Goal  (%s)"
+#~ msgstr "Dijital Hedef  (%s)"
+
+#~ msgid "General"
+#~ msgstr "Genel"
+
+#~ msgid "Icon Size — %d%%"
+#~ msgstr "Simge Boyutu — %%%d"
+
+#~ msgid "Label Size — %d%%"
+#~ msgstr "Etiket Boyutu — %%%d"
+
+#~ msgid "Maximum 5 collections. Remove one first."
+#~ msgstr "Maksimum 5 koleksiyon. Önce birini kaldırın."
+
+#~ msgid "Percentage overlay on cover"
+#~ msgstr "Kapakta yüzde katmanı"
+
+#~ msgid "Percentage text"
+#~ msgstr "Yüzde metni"
+
+#~ msgid ""
+#~ "Scale for the collection thumbnails only.\n"
+#~ "The label text follows the module scale.\n"
+#~ "100% is the default size."
+#~ msgstr ""
+#~ "Yalnızca koleksiyon küçük resimleri için ölçek.\n"
+#~ "Etiket metni modül ölçeğini takip eder.\n"
+#~ "Varsayılan boyut %100'dür."
+
+#~ msgid "Set series cover…"
+#~ msgstr "Seri kapağını ayarla…"
+
+#~ msgid "Set virtual folder cover…"
+#~ msgstr "Sanal klasör kapağını ayarla…"
+
+#~ msgid "To Be Read list is full (max. 5 books)."
+#~ msgstr "Okunacaklar listesi dolu (maksimum 5 kitap)."
+
+#~ msgid "Top separator"
+#~ msgstr "Üst ayırıcı"
+
+#~ msgid "Virtual folder cover"
+#~ msgstr "Sanal klasör kapağı"
+
+#~ msgid ""
+#~ "When enabled, long-pressing a section opens its settings menu.\n"
+#~ "Disable this to prevent the settings menu from appearing on long tap."
+#~ msgstr ""
+#~ "Etkinleştirildiğinde, bir bölüme uzun basmak ayarlar menüsünü açar.\n"
+#~ "Uzun basıldığında ayarlar menüsünün görünmesini engellemek için bunu "
+#~ "devre dışı bırakın."
+
+#~ msgid ""
+#~ "When enabled, long-pressing the bottom bar opens its settings menu.\n"
+#~ "Disable this to prevent the settings menu from appearing on long tap."
+#~ msgstr ""
+#~ "Etkinleştirildiğinde, alt çubuğa uzun basmak ayarlar menüsünü açar.\n"
+#~ "Uzun basıldığında ayarlar menüsünün görünmesini engellemek için bunu "
+#~ "devre dışı bırakın."
+
+#~ msgid ""
+#~ "When enabled, opening the file browser after finishing or closing a book "
+#~ "navigates to the folder the book is in, matching native KOReader "
+#~ "behaviour.\n"
+#~ "When disabled (default), SimpleUI always returns to the library root.\n"
+#~ "This option works independently of \"Start with Home Screen\"."
+#~ msgstr ""
+#~ "Etkinleştirildiğinde, bir kitabı bitirdikten veya kapattıktan sonra dosya "
+#~ "tarayıcısını açmak, yerel KOReader davranışıyla eşleşerek kitabın "
+#~ "bulunduğu klasöre gider.\n"
+#~ "Devre dışı bırakıldığında (varsayılan), SimpleUI her zaman kütüphane "
+#~ "köküne döner.\n"
+#~ "Bu seçenek \"Ana Ekran ile Başlat\" ayarından bağımsız çalışır."
+
+#~ msgid "e.g. Comics…"
+#~ msgstr "örn. Çizgi Romanlar…"
+
+#~ msgid "e.g. Rakuyomi…"
+#~ msgstr "örn. Rakuyomi…"
+
+#~ msgid "e.g. Sci-Fi…"
+#~ msgstr "örn. Bilim Kurgu…"
+
+#~ msgid "e.g. Sleep, Refresh…"
+#~ msgstr "örn. Uyut, Yenile…"
+
+#~ msgid "Physical: %d book in %s"
+#~ msgid_plural "Physical: %d books in %s"
+#~ msgstr[0] "Fiziksel: %d kitap (%s)"
+#~ msgstr[1] "Fiziksel: %d kitap (%s)"

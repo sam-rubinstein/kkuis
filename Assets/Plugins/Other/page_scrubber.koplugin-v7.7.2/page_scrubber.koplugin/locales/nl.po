@@ -1,0 +1,403 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: page_scrubber\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Library"
+msgstr "Bibliotheek"
+
+msgid "Page"
+msgstr "Pagina"
+
+msgid "Pages"
+msgstr "Pagina's"
+
+msgid "Added on"
+msgstr "Toegevoegd op"
+
+msgid "Bookmarked"
+msgstr "Bladwijzer"
+
+msgid "Delete"
+msgstr "Verwijderen"
+
+msgid "Jan"
+msgstr "Jan"
+
+msgid "Feb"
+msgstr "Feb"
+
+msgid "Mar"
+msgstr "Mrt"
+
+msgid "Apr"
+msgstr "Apr"
+
+msgid "May"
+msgstr "Mei"
+
+msgid "Jun"
+msgstr "Jun"
+
+msgid "Jul"
+msgstr "Jul"
+
+msgid "Aug"
+msgstr "Aug"
+
+msgid "Sep"
+msgstr "Sep"
+
+msgid "Oct"
+msgstr "Okt"
+
+msgid "Nov"
+msgstr "Nov"
+
+msgid "Dec"
+msgstr "Dec"
+
+msgid "No chapters found"
+msgstr "Geen hoofdstukken gevonden"
+
+msgid "Updating highlight…"
+msgstr "Arcering bijwerken…"
+
+msgid "Edit note"
+msgstr "Notitie bewerken"
+
+msgid "Cancel"
+msgstr "Annuleren"
+
+msgid "Save"
+msgstr "Opslaan"
+
+msgid "Configuration"
+msgstr "Configuratie"
+
+msgid "UI Scale:"
+msgstr "Schaal van gebruikersinterface:"
+
+msgid "UI Scale (%)"
+msgstr "Schaal van gebruikersinterface (%)"
+
+msgid "3-Page Grid: Show full pages"
+msgstr "3-pagina raster: Toon volledige pagina's"
+
+msgid "Page Scrubber: Grid"
+msgstr "Page Scrubber: Raster"
+
+msgid "Page Scrubber: Simple Grid"
+msgstr "Page Scrubber: Eenvoudig raster"
+
+msgid "Page Scrubber: Multi-Grid"
+msgstr "Page Scrubber: Multi-raster"
+
+msgid "Page Scrubber: Menu (Bookmarks)"
+msgstr "Page Scrubber: Menu (Bladwijzers)"
+
+msgid "Page Scrubber: Menu (Highlights)"
+msgstr "Page Scrubber: Menu (Arceringen)"
+
+msgid "Page Scrubber: Index"
+msgstr "Page Scrubber: Inhoudsopgave"
+
+msgid "Export notes of this document"
+msgstr "Exporteer notities van dit document"
+
+msgid "Notes"
+msgstr "Notities"
+
+msgid "Export as..."
+msgstr "Exporteren als..."
+
+msgid "Exporting..."
+msgstr "Exporteren..."
+
+msgid "Saved successfully in:"
+msgstr "Succesvol opgeslagen in:"
+
+msgid "Failed to export notes"
+msgstr "Exporteren van notities mislukt"
+
+msgid "Untitled"
+msgstr "Naamloos"
+
+msgid "Chapter"
+msgstr "Hoofdstuk"
+
+msgid "Reading Pop-Ups"
+msgstr "Lees Pop-ups"
+
+msgid "Scrubber Dictionary"
+msgstr "Scrubber Woordenboek"
+
+msgid "Standard Buttons in dictionary"
+msgstr "Standaardknoppen in woordenboek"
+
+msgid "Show external plugin buttons in dictionary"
+msgstr "Toon externe plug-inknoppen in woordenboek"
+
+msgid "Scrubber Selection Menu"
+msgstr "Scrubber Selectiemenu"
+
+msgid "Buttons in selection menu"
+msgstr "Knoppen in selectiemenu"
+
+msgid "Wikipedia"
+msgstr "Wikipedia"
+
+msgid "Translate"
+msgstr "Vertalen"
+
+msgid "Highlight"
+msgstr "Markeren"
+
+msgid "Search"
+msgstr "Zoeken"
+
+msgid "Note"
+msgstr "Notitie"
+
+msgid "Strikethrough"
+msgstr "Doorhalen"
+
+msgid "Underline"
+msgstr "Onderstrepen"
+
+msgid "Invert"
+msgstr "Inverteren"
+
+msgid "AI Assistant"
+msgstr "AI Assistent"
+
+msgid "X-Ray"
+msgstr "X-Ray"
+
+msgid "Text size"
+msgstr "Tekstgrootte"
+
+msgid "Small"
+msgstr "Klein"
+
+msgid "Medium"
+msgstr "Middel"
+
+msgid "Large"
+msgstr "Groot"
+
+msgid "Adjust Selection"
+msgstr "Selectie aanpassen"
+
+msgid "Adj"
+msgstr "Aanp"
+
+msgid "Show chapter marks in slider"
+msgstr "Hoofdstukmarkeringen weergeven op voortgangsbalk"
+
+msgid "Buttons in dictionary"
+msgstr "Knoppen in woordenboek"
+
+msgid "Plugin buttons in dictionary"
+msgstr "Plugin-knoppen in woordenboek"
+
+msgid "Position of selection menu"
+msgstr "Positie van selectiemenu"
+
+msgid "Right (Vertical)"
+msgstr "Rechts (verticaal)"
+
+msgid "Left (Vertical)"
+msgstr "Links (verticaal)"
+
+msgid "Bottom (Horizontal)"
+msgstr "Onder (horizontaal)"
+
+msgid "Center (Horizontal)"
+msgstr "Midden (horizontaal)"
+
+msgid "Buttons in selection menu"
+msgstr "Knoppen in selectiemenu"
+
+msgid "Scrubber Selection Menu"
+msgstr "Scrubber-selectiemenu"
+
+msgid "Scrubber Dictionary"
+msgstr "Scrubber-woordenboek"
+
+msgid "Reverse selection buttons"
+msgstr "Selectieknoppen omkeren"
+
+msgid "Scrubber Actions"
+msgstr "Scrubber-acties"
+
+msgid "+ Add action"
+msgstr "+ Actie toevoegen"
+
+msgid "Add Scrubber Action"
+msgstr "Scrubber-actie toevoegen"
+
+msgid "Remove \"%s\" from Scrubber Actions?"
+msgstr "„%s” verwijderen uit Scrubber-acties?"
+
+msgid "Remove"
+msgstr "Verwijderen"
+
+msgid "Cancel"
+msgstr "Annuleren"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Maximum of 8 actions reached. Remove one first."
+msgstr "Maximum van 8 acties bereikt. Verwijder er eerst een."
+
+msgid "No system actions available."
+msgstr "Geen systeemacties beschikbaar."
+
+msgid "Action unavailable in this document or view."
+msgstr "Actie niet beschikbaar in dit document of deze weergave."
+
+# Lay-out & Achtergrond
+msgid "Layout"
+msgstr "Lay-out"
+
+msgid "Appearance"
+msgstr "Uiterlijk"
+
+msgid "Wallpaper"
+msgstr "Achtergrond"
+
+msgid "Choose wallpaper"
+msgstr "Achtergrond kiezen"
+
+msgid "Add wallpaper"
+msgstr "Achtergrond toevoegen"
+
+msgid "None"
+msgstr "Geen"
+
+# Boektitelachtergrond
+msgid "Book title background"
+msgstr "Achtergrond van boektitel"
+
+msgid "Book title style"
+msgstr "Stijl van boektitel"
+
+msgid "With border"
+msgstr "Met rand"
+
+msgid "No border"
+msgstr "Zonder rand"
+
+msgid "Translucent"
+msgstr "Doorschijnend"
+
+msgid "Aura"
+msgstr "Aura"
+
+msgid "Off"
+msgstr "Uit"
+
+msgid "Top bar separator line"
+msgstr "Scheidingslijn bovenbalk"
+
+# Snelmenu & Lettertypen
+msgid "Quick Menu"
+msgstr "Snelmenu"
+
+msgid "Enable Quick Menu"
+msgstr "Snelmenu inschakelen"
+
+msgid "Start quick menu with..."
+msgstr "Start snelmenu met..."
+
+msgid "Quick actions"
+msgstr "Snelle acties"
+
+msgid "Typography (Aa)"
+msgstr "Typografie (Aa)"
+
+msgid "Favorite Fonts"
+msgstr "Favoriete lettertypen"
+
+msgid "+ Add fonts"
+msgstr "+ Lettertypen toevoegen"
+
+msgid "Remove \"%s\" from Favorite Fonts?"
+msgstr "„%s” verwijderen uit favoriete lettertypen?"
+
+# Mapinformatie
+msgid "To add your own wallpapers, copy images (.png, .jpg) to:"
+msgstr "Om je eigen achtergronden toe te voegen, kopieer afbeeldingen (.png, .jpg) naar:"
+
+msgid "Shared folders also detected:"
+msgstr "Gedeelde mappen ook gedetecteerd:"
+
+# Systeem
+msgid "System Error exporting notes."
+msgstr "Systeemfout bij exporteren van notities."
+
+# System Font
+msgid "System Font"
+msgstr "Systeemlettertype"
+
+msgid "System Font (Disabled by ZenOS)"
+msgstr "Systeemlettertype (uitgeschakeld door ZenOS)"
+
+msgid "For the changes to apply, KOReader needs to be restarted."
+msgstr "Om de wijzigingen toe te passen, moet KOReader opnieuw worden gestart."
+
+msgid "Restart"
+msgstr "Opnieuw starten"
+
+msgid "Restore default order"
+msgstr "Standaardvolgorde herstellen"
+
+msgid "More"
+msgstr "Meer"
+
+msgid "Quick Actions"
+msgstr "Snelle acties"
+
+msgid "System Font (Managed by SimpleUI)"
+msgstr "Systeemlettertype (Beheerd door SimpleUI)"
+
+msgid "The system font is managed by SimpleUI. Restart KOReader to apply it."
+msgstr "Het systeemlettertype wordt beheerd door SimpleUI. Start KOReader opnieuw op om dit toe te passen."
+
+msgid "The system font is managed by SimpleUI. Change it from SimpleUI's settings."
+msgstr "Het systeemlettertype wordt beheerd door SimpleUI. Wijzig dit in de instellingen van SimpleUI."
+
+msgid "UI font: %1"
+msgstr "Systeemlettertype: %1"
+
+msgid "UI font: [Select a font]"
+msgstr "Systeemlettertype: [Kies een lettertype]"
+
+msgid "UI font: [Disabled]"
+msgstr "Systeemlettertype: [Uitgeschakeld]"
+
+msgid "UI font: [Managed by SimpleUI]"
+msgstr "Systeemlettertype: [Beheerd door SimpleUI]"
+
+msgid "UI font: [Disabled by ZenOS]"
+msgstr "Systeemlettertype: [Uitgeschakeld door ZenOS]"
+
+msgid "Disable font replacement"
+msgstr "Lettertypevervanging uitschakelen"
+
+msgid "Enable font replacement"
+msgstr "Lettertypevervanging inschakelen"
+
+msgid "Restart to apply the change"
+msgstr "Opnieuw starten om de wijziging toe te passen"
+
+msgid "Restart to apply the UI font change"
+msgstr "Opnieuw starten om de wijziging in het systeemlettertype toe te passen"
+
+

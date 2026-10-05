@@ -1,0 +1,421 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: page_scrubber\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: hi\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Library"
+msgstr "लाइब्रेरी"
+
+msgid "Page"
+msgstr "पृष्ठ"
+
+msgid "Pages"
+msgstr "पृष्ठ"
+
+msgid "Added on"
+msgstr "को जोड़ा गया"
+
+msgid "Bookmarked"
+msgstr "बुकमार्क किया गया"
+
+msgid "Delete"
+msgstr "हटाएं"
+
+msgid "Jan"
+msgstr "जन"
+
+msgid "Feb"
+msgstr "फर"
+
+msgid "Mar"
+msgstr "मार्च"
+
+msgid "Apr"
+msgstr "अप्रै"
+
+msgid "May"
+msgstr "मई"
+
+msgid "Jun"
+msgstr "जून"
+
+msgid "Jul"
+msgstr "जुला"
+
+msgid "Aug"
+msgstr "अग"
+
+msgid "Sep"
+msgstr "सित"
+
+msgid "Oct"
+msgstr "अक्टू"
+
+msgid "Nov"
+msgstr "नवं"
+
+msgid "Dec"
+msgstr "दिसं"
+
+msgid "No chapters found"
+msgstr "कोई अध्याय नहीं मिला"
+
+msgid "Updating highlight…"
+msgstr "हाईलाइट अपडेट हो रहा है…"
+
+msgid "Edit note"
+msgstr "नोट संपादित करें"
+
+msgid "Cancel"
+msgstr "रद्द करें"
+
+msgid "Save"
+msgstr "सहेजें"
+
+msgid "Page Scrubber UI scale (%)"
+msgstr "पेज स्क्रबर UI स्केल (%)"
+
+msgid "Configuration"
+msgstr "कॉन्फ़िगरेशन"
+
+msgid "UI Scale:"
+msgstr "UI स्केल:"
+
+msgid "UI Scale (%)"
+msgstr "UI स्केल (%)"
+
+msgid "3-Page Grid: Show full pages"
+msgstr "3-पेज ग्रिड: पूरे पेज दिखाएं"
+
+msgid "Page Scrubber: Grid"
+msgstr "Page Scrubber: ग्रिड"
+
+msgid "Page Scrubber: Simple Grid"
+msgstr "Page Scrubber: सरल ग्रिड"
+
+msgid "Page Scrubber: Multi-Grid"
+msgstr "Page Scrubber: मल्टी-ग्रिड"
+
+msgid "Page Scrubber: Menu (Bookmarks)"
+msgstr "Page Scrubber: मेनू (बुकमार्क)"
+
+msgid "Page Scrubber: Menu (Highlights)"
+msgstr "Page Scrubber: मेनू (हाईलाइट)"
+
+msgid "Page Scrubber: Index"
+msgstr "Page Scrubber: इंडेक्स"
+
+msgid "Export notes of this document"
+msgstr "इस दस्तावेज़ के नोट निर्यात करें"
+
+msgid "Notes"
+msgstr "नोट्स"
+
+msgid "Export as..."
+msgstr "इस रूप में निर्यात करें..."
+
+msgid "Exporting..."
+msgstr "निर्यात हो रहा है..."
+
+msgid "Saved successfully in:"
+msgstr "इसमें सफलतापूर्वक सहेजा गया:"
+
+msgid "Failed to export notes"
+msgstr "नोट्स निर्यात करने में विफल"
+
+msgid "Untitled"
+msgstr "शीर्षकहीन"
+
+msgid "Chapter"
+msgstr "अध्याय"
+
+msgid "Buttons in dictionary"
+msgstr "शब्दकोश में बटन"
+
+msgid "Plugin buttons in dictionary"
+msgstr "शब्दकोश में प्लगइन बटन"
+
+msgid "Position of selection menu"
+msgstr "चयन मेनू की स्थिति"
+
+msgid "Right (Vertical)"
+msgstr "दाएँ (ऊर्ध्वाधर)"
+
+msgid "Left (Vertical)"
+msgstr "बाएँ (ऊर्ध्वाधर)"
+
+msgid "Bottom (Horizontal)"
+msgstr "नीचे (क्षैतिज)"
+
+msgid "Center (Horizontal)"
+msgstr "मध्य (क्षैतिज)"
+
+msgid "Buttons in selection menu"
+msgstr "चयन मेनू में बटन"
+
+msgid "Scrubber Selection Menu"
+msgstr "स्क्रबर चयन मेनू"
+
+msgid "Scrubber Dictionary"
+msgstr "स्क्रबर शब्दकोश"
+
+# लेआउट और वॉलपेपर
+msgid "Layout"
+msgstr "लेआउट"
+
+msgid "Appearance"
+msgstr "दिखावट"
+
+msgid "Wallpaper"
+msgstr "वॉलपेपर"
+
+msgid "Choose wallpaper"
+msgstr "वॉलपेपर चुनें"
+
+msgid "Add wallpaper"
+msgstr "वॉलपेपर जोड़ें"
+
+msgid "None"
+msgstr "कोई नहीं"
+
+# पुस्तक शीर्षक पृष्ठभूमि
+msgid "Book title background"
+msgstr "पुस्तक शीर्षक पृष्ठभूमि"
+
+msgid "Book title style"
+msgstr "पुस्तक शीर्षक शैली"
+
+msgid "With border"
+msgstr "बॉर्डर के साथ"
+
+msgid "No border"
+msgstr "बिना बॉर्डर"
+
+msgid "Translucent"
+msgstr "पारभासी"
+
+msgid "Aura"
+msgstr "आभा (Aura)"
+
+msgid "Off"
+msgstr "बंद"
+
+msgid "Top bar separator line"
+msgstr "शीर्ष पट्टी विभाजक रेखा"
+
+# त्वरित मेनू और फ़ॉन्ट
+msgid "Quick Menu"
+msgstr "त्वरित मेनू"
+
+msgid "Enable Quick Menu"
+msgstr "त्वरित मेनू सक्षम करें"
+
+msgid "Start quick menu with..."
+msgstr "त्वरित मेनू इससे शुरू करें..."
+
+msgid "Quick actions"
+msgstr "त्वरित क्रियाएं"
+
+msgid "Typography (Aa)"
+msgstr "टाइपोग्राफी (Aa)"
+
+msgid "Favorite Fonts"
+msgstr "पसंदीदा फ़ॉन्ट"
+
+msgid "+ Add fonts"
+msgstr "+ फ़ॉन्ट जोड़ें"
+
+msgid "Remove \"%s\" from Favorite Fonts?"
+msgstr "क्या \"%s\" को पसंदीदा फ़ॉन्ट से हटाएं?"
+
+# फ़ोल्डर जानकारी
+msgid "To add your own wallpapers, copy images (.png, .jpg) to:"
+msgstr "अपने वॉलपेपर जोड़ने के लिए, छवियों (.png, .jpg) को यहाँ कॉपी करें:"
+
+msgid "Shared folders also detected:"
+msgstr "साझा फ़ोल्डर भी मिले:"
+
+# सिस्टम
+msgid "System Error exporting notes."
+msgstr "नोट्स निर्यात करने में सिस्टम त्रुटि।"
+
+# पॉप-अप और बटन
+msgid "Reading Pop-Ups"
+msgstr "रीडिंग पॉप-अप"
+
+msgid "Standard Buttons in dictionary"
+msgstr "शब्दकोश में मानक बटन"
+
+msgid "Show external plugin buttons in dictionary"
+msgstr "शब्दकोश में बाहरी प्लगइन बटन दिखाएं"
+
+msgid "Wikipedia"
+msgstr "विकिपीडिया"
+
+msgid "Translate"
+msgstr "अनुवाद"
+
+msgid "Highlight"
+msgstr "हाईलाइट"
+
+msgid "Search"
+msgstr "खोजें"
+
+msgid "Note"
+msgstr "नोट"
+
+msgid "Strikethrough"
+msgstr "काटें"
+
+msgid "Underline"
+msgstr "रेखांकित करें"
+
+msgid "Invert"
+msgstr "उलटें"
+
+msgid "AI Assistant"
+msgstr "AI सहायक"
+
+msgid "X-Ray"
+msgstr "X-Ray"
+
+msgid "Text size"
+msgstr "टेक्स्ट आकार"
+
+msgid "Small"
+msgstr "छोटा"
+
+msgid "Medium"
+msgstr "मध्यम"
+
+msgid "Large"
+msgstr "बड़ा"
+
+msgid "Adjust Selection"
+msgstr "चयन समायोजित करें"
+
+msgid "Adj"
+msgstr "समा"
+
+msgid "Show chapter marks in slider"
+msgstr "स्लाइडर में अध्याय चिह्न दिखाएं"
+
+msgid "Reverse selection buttons"
+msgstr "चयन बटन उलटें"
+
+# स्क्रबर क्रियाएं
+msgid "Scrubber Actions"
+msgstr "स्क्रबर क्रियाएं"
+
+msgid "+ Add action"
+msgstr "+ क्रिया जोड़ें"
+
+msgid "Add Scrubber Action"
+msgstr "स्क्रबर क्रिया जोड़ें"
+
+msgid "Remove \"%s\" from Scrubber Actions?"
+msgstr "क्या स्क्रबर क्रियाओं से \"%s\" हटाएं?"
+
+msgid "Remove"
+msgstr "हटाएं"
+
+msgid "OK"
+msgstr "ठीक है"
+
+msgid "Maximum of 8 actions reached. Remove one first."
+msgstr "अधिकतम 8 क्रियाओं की सीमा समाप्त। पहले एक हटाएं।"
+
+msgid "No system actions available."
+msgstr "कोई सिस्टम क्रिया उपलब्ध नहीं है।"
+
+msgid "Action unavailable in this document or view."
+msgstr "इस दस्तावेज़ या दृश्य में क्रिया अनुपलब्ध है।"
+
+# Gestos y acciones del Scrubber / RTL
+msgid "Page Scrubber: Index (Table of Content)"
+msgstr "Page Scrubber: इंडेक्स (विषय सूची)"
+
+msgid "Page Scrubber: Toggle RTL"
+msgstr "Page Scrubber: RTL टॉगल करें"
+
+msgid "Page Scrubber: RTL (ON)"
+msgstr "Page Scrubber: RTL (चालू)"
+
+msgid "Page Scrubber: RTL (OFF)"
+msgstr "Page Scrubber: RTL (बंद)"
+
+# शब्दकोश टेक्स्ट आकार
+msgid "Dictionary text size"
+msgstr "शब्दकोश टेक्स्ट आकार"
+
+msgid "Very small"
+msgstr "बहुत छोटा"
+
+msgid "Normal"
+msgstr "सामान्य"
+
+msgid "Very large"
+msgstr "बहुत बड़ा"
+
+# System Font
+msgid "System Font"
+msgstr "सिस्टम फ़ॉन्ट"
+
+msgid "System Font (Disabled by ZenOS)"
+msgstr "सिस्टम फ़ॉन्ट (ZenOS द्वारा अक्षम)"
+
+msgid "For the changes to apply, KOReader needs to be restarted."
+msgstr "परिवर्तन लागू करने के लिए KOReader को पुनः आरंभ करना होगा।"
+
+msgid "Restart"
+msgstr "पुनः आरंभ करें"
+
+msgid "Restore default order"
+msgstr "डिफ़ॉल्ट क्रम पुनर्स्थापित करें"
+
+msgid "More"
+msgstr "अधिक"
+
+msgid "Quick Actions"
+msgstr "त्वरित क्रियाएं"
+
+msgid "System Font (Managed by SimpleUI)"
+msgstr "सिस्टम फ़ॉन्ट (SimpleUI द्वारा प्रबंधित)"
+
+msgid "The system font is managed by SimpleUI. Restart KOReader to apply it."
+msgstr "सिस्टम फ़ॉन्ट SimpleUI द्वारा प्रबंधित है। इसे लागू करने के लिए KOReader को पुनः आरंभ करें।"
+
+msgid "The system font is managed by SimpleUI. Change it from SimpleUI's settings."
+msgstr "सिस्टम फ़ॉन्ट SimpleUI द्वारा प्रबंधित है। इसे SimpleUI की सेटिंग्स से बदलें।"
+
+msgid "UI font: %1"
+msgstr "UI फ़ॉन्ट: %1"
+
+msgid "UI font: [Select a font]"
+msgstr "UI फ़ॉन्ट: [फ़ॉन्ट चुनें]"
+
+msgid "UI font: [Disabled]"
+msgstr "UI फ़ॉन्ट: [अक्षम]"
+
+msgid "UI font: [Managed by SimpleUI]"
+msgstr "UI फ़ॉन्ट: [SimpleUI द्वारा प्रबंधित]"
+
+msgid "UI font: [Disabled by ZenOS]"
+msgstr "UI फ़ॉन्ट: [ZenOS द्वारा अक्षम]"
+
+msgid "Disable font replacement"
+msgstr "फ़ॉन्ट प्रतिस्थापन अक्षम करें"
+
+msgid "Enable font replacement"
+msgstr "फ़ॉन्ट प्रतिस्थापन सक्षम करें"
+
+msgid "Restart to apply the change"
+msgstr "परिवर्तन लागू करने के लिए पुनः आरंभ करें"
+
+msgid "Restart to apply the UI font change"
+msgstr "UI फ़ॉन्ट परिवर्तन लागू करने के लिए पुनः आरंभ करें"
+

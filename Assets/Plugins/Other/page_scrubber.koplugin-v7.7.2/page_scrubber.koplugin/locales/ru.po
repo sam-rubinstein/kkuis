@@ -1,0 +1,454 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: page_scrubber\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Library"
+msgstr "Библиотека"
+
+msgid "Page"
+msgstr "Стр."
+
+msgid "Pages"
+msgstr "Страницы"
+
+msgid "Added on"
+msgstr "Добавлено"
+
+msgid "Bookmarked"
+msgstr "В закладках"
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "Jan"
+msgstr "Янв"
+
+msgid "Feb"
+msgstr "Фев"
+
+msgid "Mar"
+msgstr "Мар"
+
+msgid "Apr"
+msgstr "Апр"
+
+msgid "May"
+msgstr "Май"
+
+msgid "Jun"
+msgstr "Июн"
+
+msgid "Jul"
+msgstr "Июл"
+
+msgid "Aug"
+msgstr "Авг"
+
+msgid "Sep"
+msgstr "Сен"
+
+msgid "Oct"
+msgstr "Окт"
+
+msgid "Nov"
+msgstr "Ноя"
+
+msgid "Dec"
+msgstr "Дек"
+
+msgid "No chapters found"
+msgstr "Главы не найдены"
+
+msgid "Updating highlight…"
+msgstr "Обновление выделения…"
+
+msgid "Edit note"
+msgstr "Изменить заметку"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Configuration"
+msgstr "Настройки"
+
+msgid "UI Scale:"
+msgstr "Масштаб интерфейса:"
+
+msgid "UI Scale (%)"
+msgstr "Масштаб интерфейса (%)"
+
+msgid "3-Page Grid: Show full pages"
+msgstr "Сетка на 3 страницы: Показывать полные страницы"
+
+msgid "Page Scrubber: Grid"
+msgstr "Page Scrubber: Сетка"
+
+msgid "Page Scrubber: Simple Grid"
+msgstr "Page Scrubber: Простая сетка"
+
+msgid "Page Scrubber: Multi-Grid"
+msgstr "Page Scrubber: Мульти-сетка"
+
+msgid "Page Scrubber: Menu (Bookmarks)"
+msgstr "Page Scrubber: Меню (Закладки)"
+
+msgid "Page Scrubber: Menu (Highlights)"
+msgstr "Page Scrubber: Меню (Выделения)"
+
+msgid "Page Scrubber: Index"
+msgstr "Page Scrubber: Оглавление"
+
+msgid "Export notes of this document"
+msgstr "Экспорт заметок этого документа"
+
+msgid "Notes"
+msgstr "Заметки"
+
+msgid "Export as..."
+msgstr "Экспортировать как..."
+
+msgid "Exporting..."
+msgstr "Экспорт..."
+
+msgid "Saved successfully in:"
+msgstr "Успешно сохранено в:"
+
+msgid "Failed to export notes"
+msgstr "Не удалось экспортировать заметки"
+
+msgid "Untitled"
+msgstr "Без названия"
+
+msgid "Chapter"
+msgstr "Глава"
+
+msgid "Reading Pop-Ups"
+msgstr "Всплывающие окна чтения"
+
+msgid "Scrubber Dictionary"
+msgstr "Словарь Scrubber"
+
+msgid "Standard Buttons in dictionary"
+msgstr "Стандартные кнопки в словаре"
+
+msgid "Show external plugin buttons in dictionary"
+msgstr "Показывать кнопки внешних плагинов в словаре"
+
+msgid "Scrubber Selection Menu"
+msgstr "Меню выделения Scrubber"
+
+msgid "Buttons in selection menu"
+msgstr "Кнопки в меню выделения"
+
+msgid "Wikipedia"
+msgstr "Википедия"
+
+msgid "Translate"
+msgstr "Перевести"
+
+msgid "Highlight"
+msgstr "Выделить"
+
+msgid "Search"
+msgstr "Искать"
+
+msgid "Note"
+msgstr "Заметка"
+
+msgid "Strikethrough"
+msgstr "Зачеркнуть"
+
+msgid "Underline"
+msgstr "Подчеркнуть"
+
+msgid "Invert"
+msgstr "Инвертировать"
+
+msgid "AI Assistant"
+msgstr "ИИ Ассистент"
+
+msgid "X-Ray"
+msgstr "X-Ray"
+
+msgid "Text size"
+msgstr "Размер текста"
+
+msgid "Small"
+msgstr "Маленький"
+
+msgid "Medium"
+msgstr "Средний"
+
+msgid "Large"
+msgstr "Большой"
+
+msgid "Adjust Selection"
+msgstr "Настроить выделение"
+
+msgid "Adj"
+msgstr "Настр"
+
+msgid "Show chapter marks in slider"
+msgstr "Показывать метки глав на ползунке"
+
+msgid "Buttons in dictionary"
+msgstr "Кнопки в словаре"
+
+msgid "Plugin buttons in dictionary"
+msgstr "Кнопки плагинов в словаре"
+
+msgid "Position of selection menu"
+msgstr "Положение меню выделения"
+
+msgid "Right (Vertical)"
+msgstr "Справа (вертикально)"
+
+msgid "Left (Vertical)"
+msgstr "Слева (вертикально)"
+
+msgid "Bottom (Horizontal)"
+msgstr "Снизу (горизонтально)"
+
+msgid "Center (Horizontal)"
+msgstr "По центру (горизонтально)"
+
+msgid "Buttons in selection menu"
+msgstr "Кнопки в меню выделения"
+
+msgid "Scrubber Selection Menu"
+msgstr "Меню выделения Scrubber"
+
+msgid "Scrubber Dictionary"
+msgstr "Словарь Scrubber"
+
+msgid "Reverse selection buttons"
+msgstr "Обратный порядок кнопок выделения"
+
+msgid "Scrubber Actions"
+msgstr "Действия Scrubber"
+
+msgid "+ Add action"
+msgstr "+ Добавить действие"
+
+msgid "Add Scrubber Action"
+msgstr "Добавить действие Scrubber"
+
+msgid "Remove \"%s\" from Scrubber Actions?"
+msgstr "Удалить «%s» из действий Scrubber?"
+
+msgid "Remove"
+msgstr "Удалить"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "OK"
+msgstr "ОК"
+
+msgid "Maximum of 8 actions reached. Remove one first."
+msgstr "Достигнут максимум из 8 действий. Сначала удалите одно."
+
+msgid "No system actions available."
+msgstr "Нет доступных системных действий."
+
+msgid "Action unavailable in this document or view."
+msgstr "Действие недоступно в этом документе или режиме просмотра."
+
+# Макет и Обои
+msgid "Layout"
+msgstr "Макет"
+
+msgid "Appearance"
+msgstr "Внешний вид"
+
+msgid "Wallpaper"
+msgstr "Обои"
+
+msgid "Choose wallpaper"
+msgstr "Выбрать обои"
+
+msgid "Add wallpaper"
+msgstr "Добавить обои"
+
+msgid "None"
+msgstr "Нет"
+
+# Фон названия книги
+msgid "Book title background"
+msgstr "Фон названия книги"
+
+msgid "Book title style"
+msgstr "Стиль названия книги"
+
+msgid "With border"
+msgstr "С рамкой"
+
+msgid "No border"
+msgstr "Без рамки"
+
+msgid "Translucent"
+msgstr "Полупрозрачный"
+
+msgid "Aura"
+msgstr "Ореол"
+
+msgid "Off"
+msgstr "Выкл."
+
+msgid "Top bar separator line"
+msgstr "Разделительная линия верхней панели"
+
+# Быстрое меню и Шрифты
+msgid "Quick Menu"
+msgstr "Быстрое меню"
+
+msgid "Enable Quick Menu"
+msgstr "Включить быстрое меню"
+
+msgid "Start quick menu with..."
+msgstr "Открывать быстрое меню с..."
+
+msgid "Quick actions"
+msgstr "Быстрые действия"
+
+msgid "Typography (Aa)"
+msgstr "Типографика (Aa)"
+
+msgid "Favorite Fonts"
+msgstr "Избранные шрифты"
+
+msgid "+ Add fonts"
+msgstr "+ Добавить шрифты"
+
+msgid "Remove \"%s\" from Favorite Fonts?"
+msgstr "Удалить «%s» из избранных шрифтов?"
+
+# Информация о папках
+msgid "To add your own wallpapers, copy images (.png, .jpg) to:"
+msgstr "Чтобы добавить свои обои, скопируйте изображения (.png, .jpg) в:"
+
+msgid "Shared folders also detected:"
+msgstr "Также обнаружены общие папки:"
+
+# Система
+msgid "System Error exporting notes."
+msgstr "Системная ошибка при экспорте заметок."
+
+# Жесты и действия Scrubber / RTL
+msgid "Page Scrubber: Index (Table of Content)"
+msgstr "Page Scrubber: Индекс (Оглавление)"
+
+msgid "Page Scrubber: Toggle RTL"
+msgstr "Page Scrubber: Переключить RTL"
+
+msgid "Page Scrubber: RTL (ON)"
+msgstr "Page Scrubber: RTL (ВКЛ)"
+
+msgid "Page Scrubber: RTL (OFF)"
+msgstr "Page Scrubber: RTL (ВЫКЛ)"
+
+# Размеры текста словаря
+msgid "Dictionary text size"
+msgstr "Размер текста словаря"
+
+msgid "Very small"
+msgstr "Очень маленький"
+
+msgid "Normal"
+msgstr "Обычный"
+
+msgid "Very large"
+msgstr "Очень большой"
+
+# Жесты и действия Scrubber / RTL
+msgid "Page Scrubber: Index (Table of Content)"
+msgstr "Page Scrubber: Индекс (Оглавление)"
+
+msgid "Page Scrubber: Toggle RTL"
+msgstr "Page Scrubber: Переключить RTL"
+
+msgid "Page Scrubber: RTL (ON)"
+msgstr "Page Scrubber: RTL (ВКЛ)"
+
+msgid "Page Scrubber: RTL (OFF)"
+msgstr "Page Scrubber: RTL (ВЫКЛ)"
+
+# Размеры текста словаря
+msgid "Dictionary text size"
+msgstr "Размер текста словаря"
+
+msgid "Very small"
+msgstr "Очень маленький"
+
+msgid "Normal"
+msgstr "Обычный"
+
+msgid "Very large"
+msgstr "Очень большой"
+
+# System Font
+msgid "System Font"
+msgstr "Системный шрифт"
+
+msgid "System Font (Disabled by ZenOS)"
+msgstr "Системный шрифт (отключён ZenOS)"
+
+msgid "For the changes to apply, KOReader needs to be restarted."
+msgstr "Чтобы изменения вступили в силу, необходимо перезапустить KOReader."
+
+msgid "Restart"
+msgstr "Перезапустить"
+
+msgid "Restore default order"
+msgstr "Восстановить порядок по умолчанию"
+
+msgid "More"
+msgstr "Ещё"
+
+msgid "Quick Actions"
+msgstr "Быстрые действия"
+
+msgid "System Font (Managed by SimpleUI)"
+msgstr "Системный шрифт (управляется SimpleUI)"
+
+msgid "The system font is managed by SimpleUI. Restart KOReader to apply it."
+msgstr "Системный шрифт управляется SimpleUI. Перезапустите KOReader, чтобы применить его."
+
+msgid "The system font is managed by SimpleUI. Change it from SimpleUI's settings."
+msgstr "Системный шрифт управляется SimpleUI. Измените его в настройках SimpleUI."
+
+msgid "UI font: %1"
+msgstr "Шрифт интерфейса: %1"
+
+msgid "UI font: [Select a font]"
+msgstr "Шрифт интерфейса: [Выбрать шрифт]"
+
+msgid "UI font: [Disabled]"
+msgstr "Шрифт интерфейса: [Отключен]"
+
+msgid "UI font: [Managed by SimpleUI]"
+msgstr "Шрифт интерфейса: [Управляется SimpleUI]"
+
+msgid "UI font: [Disabled by ZenOS]"
+msgstr "Шрифт интерфейса: [Отключен ZenOS]"
+
+msgid "Disable font replacement"
+msgstr "Отключить замену шрифта"
+
+msgid "Enable font replacement"
+msgstr "Включить замену шрифта"
+
+msgid "Restart to apply the change"
+msgstr "Перезапустите, чтобы применить изменение"
+
+msgid "Restart to apply the UI font change"
+msgstr "Перезапустите, чтобы применить изменение шрифта интерфейса"
+

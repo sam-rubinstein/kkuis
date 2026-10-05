@@ -1,0 +1,763 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: DoctorBattery 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-04 12:55+0200\n"
+"PO-Revision-Date: 2026-07-29 00:00+0000\n"
+"Last-Translator: Lo Shady\n"
+"Language-Team: \n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: diagnosis.lua:59
+#, lua-format
+msgid "%s Battery Score: %d/100"
+msgstr "%s Battery Score: %d/100"
+
+#: diagnosis.lua:76
+#, fuzzy
+msgid "🟢 Battery in excellent condition"
+msgstr "🟡 Battery is in good condition"
+
+#: diagnosis.lua:83
+#, fuzzy
+msgid "🟡 Battery in good condition"
+msgstr "🟡 Battery is in good condition"
+
+#: diagnosis.lua:90
+#, fuzzy
+msgid "🔴 Worn battery"
+msgstr "🩺 DoctorBattery"
+
+#: diagnosis.lua:105
+#, lua-format
+msgid "• Charge Cycles: %d"
+msgstr ""
+
+#: diagnosis.lua:112
+msgid "🟢 Battery is still young"
+msgstr ""
+
+#: diagnosis.lua:119
+msgid "🟡 Wear is within normal limits"
+msgstr ""
+
+#: diagnosis.lua:126
+msgid "🟠 High cycle count"
+msgstr ""
+
+#: diagnosis.lua:133
+msgid "🔴 Very high cycle count"
+msgstr ""
+
+#: diagnosis.lua:149
+#, fuzzy, lua-format
+msgid "• Full Charge Capacity: %.0f / %.0f mAh"
+msgstr "• Actual capacity: %.0f / %.0f mAh"
+
+#: diagnosis.lua:162
+#, fuzzy, lua-format
+msgid "🟢 Excellent capacity (%.1f%%)"
+msgstr "🟢 Excellent capacity (%.1f%%)"
+
+#: diagnosis.lua:172
+#, fuzzy, lua-format
+msgid "🟡 Good capacity (%.1f%%)"
+msgstr "🟡 Good capacity (%.1f%%)"
+
+#: diagnosis.lua:182
+#, fuzzy, lua-format
+msgid "🟠 Reduced capacity (%.1f%%)"
+msgstr "🟠 Reduced capacity (%.1f%%)"
+
+#: diagnosis.lua:192
+#, fuzzy, lua-format
+msgid "🔴 Severely degraded capacity (%.1f%%)"
+msgstr "🔴 Severely degraded capacity (%.1f%%)"
+
+#: diagnosis.lua:213
+#, fuzzy, lua-format
+msgid "🔴 Critical temperature: %.1f°C"
+msgstr "🔴 Critical temperature: %.1f°C"
+
+#: diagnosis.lua:220
+#, fuzzy, lua-format
+msgid "🟡 Battery is cold (%.1f°C)"
+msgstr "🟠 Battery is warm (%.1f°C)"
+
+#: diagnosis.lua:227
+#, fuzzy, lua-format
+msgid "🟢 Optimal temperature (%.1f°C)"
+msgstr "🟢 Optimal temperature (%.1f°C)"
+
+#: diagnosis.lua:234
+#, fuzzy, lua-format
+msgid "🟠 Battery is warm (%.1f°C)"
+msgstr "🟠 Battery is warm (%.1f°C)"
+
+#: diagnosis.lua:241
+#, fuzzy, lua-format
+msgid "🔴 Battery is overheating (%.1f°C)"
+msgstr "🟡 Battery is cold (%.1f°C)"
+
+#: diagnosis.lua:258
+msgid "🟢 Charging protection enabled"
+msgstr ""
+
+#: diagnosis.lua:263
+msgid "• The system is limiting charging to help preserve battery lifespan."
+msgstr ""
+
+#: diagnosis.lua:270
+msgid "🟢 Normal charging"
+msgstr ""
+
+#: diagnosis.lua:287
+#, fuzzy
+msgid "🔴 The battery shows signs of stress"
+msgstr "🔴 The battery shows signs of stress"
+
+#: diagnosis.lua:292
+msgid ""
+"• Avoid deep discharges and high temperatures to preserve battery lifespan."
+msgstr ""
+
+#: diagnosis.lua:299
+msgid "🟢 No signs of battery stress detected"
+msgstr ""
+
+#: diagnosis.lua:317
+msgid "Discharging"
+msgstr ""
+
+#: diagnosis.lua:318
+msgid "Charging"
+msgstr ""
+
+#: diagnosis.lua:319
+msgid "Fully charged"
+msgstr ""
+
+#: diagnosis.lua:320 diagnosis.lua:332
+msgid "Unknown"
+msgstr ""
+
+#: diagnosis.lua:328
+msgid "Excellent"
+msgstr ""
+
+#: diagnosis.lua:329
+msgid "Dead"
+msgstr ""
+
+#: diagnosis.lua:330
+msgid "Overheated"
+msgstr ""
+
+#: diagnosis.lua:331
+msgid "Too cold"
+msgstr ""
+
+#: main.lua:30
+#, fuzzy, lua-format
+msgid ""
+"🩺 DoctorBattery\n"
+"━━━━━━━━━━━━━━━━\n"
+"\n"
+"📋 BATTERY STATUS\n"
+"\n"
+"🔋 Charge: %d%%\n"
+"❤️ Health: %s\n"
+"⚡ Status: %s\n"
+"🔄 Charge Cycles: %d"
+msgstr ""
+"🩺 DoctorBattery\n"
+"━━━━━━━━━━━━━━━━\n"
+"\n"
+"📋 BATTERY STATUS\n"
+"\n"
+"🔋 Charge: %d%%\n"
+"❤️ Health: %s\n"
+"⚡ Status: %s\n"
+"🔄 Charge cycles: %d"
+
+#: main.lua:54
+#, fuzzy
+msgid ""
+"🩺 DoctorBattery\n"
+"━━━━━━━━━━━━━━━━\n"
+"\n"
+"🩺 Diagnosis\n"
+"\n"
+msgstr ""
+"🩺 DoctorBattery\n"
+"━━━━━━━━━━━━━━━━\n"
+"\n"
+"🩺 DIAGNOSIS\n"
+"\n"
+
+#: main.lua:68
+#, fuzzy, lua-format
+msgid ""
+"🩺 DoctorBattery\n"
+"━━━━━━━━━━━━━━━━\n"
+"\n"
+"⚙️ ELECTRICAL PARAMETERS\n"
+"\n"
+"🌡️ Temperature: %d °C\n"
+"🔌 Current voltage: %.3f V\n"
+"⬆️ Maximum voltage : %.3f V\n"
+"⬇️ Minimum voltage: %.3f V\n"
+"\n"
+"⚡ Current: %.1f mA\n"
+"📊 Average current: %.1f mA\n"
+"⬆️ Maximum current: %.0f mA\n"
+"\n"
+"🔋 Current capacity: %.0f mAh\n"
+"📈 Full Charge Capacity: %.0f mAh\n"
+"🏭 Design Capacity: %.0f mAh\n"
+"📦 Estimated Gauge: %.0f mAh\n"
+"\n"
+"📉 Wear: %.1f%%\n"
+"🛡️ Safe Charging: %s\n"
+"⚠️ Stress: %s"
+msgstr ""
+"🩺 DoctorBattery\n"
+"━━━━━━━━━━━━━━━━\n"
+"\n"
+"⚙️ ELECTRICAL PARAMETERS\n"
+"\n"
+"🌡️ Temperature: %d °C\n"
+"🔌 Current voltage: %.3f V\n"
+"⬆️ Maximum voltage: %.3f V\n"
+"⬇️ Minimum voltage: %.3f V\n"
+"\n"
+"⚡ Current: %.1f mA\n"
+"📊 Average current: %.1f mA\n"
+"⬆️ Maximum current: %.0f mA\n"
+"\n"
+"🔋 Current capacity: %.0f mAh\n"
+"📈 Actual capacity: %.0f mAh\n"
+"🏭 Design capacity: %.0f mAh\n"
+"📦 Estimated gauge: %.0f mAh\n"
+"\n"
+"📉 Wear: %.1f%%\n"
+"🛡️ Safe charging: %s\n"
+"⚠️ Stress: %s"
+
+#: main.lua:106
+msgid "Enable"
+msgstr ""
+
+#: main.lua:106
+msgid "Disabled"
+msgstr ""
+
+#: main.lua:107
+#, fuzzy
+msgid "Present"
+msgstr "Present"
+
+#: main.lua:107
+#, fuzzy
+msgid "Absent"
+msgstr "Absent"
+
+#: main.lua:118
+#, fuzzy
+msgid ""
+"🩺 DoctorBattery\n"
+"━━━━━━━━━━━━━━━━\n"
+"\n"
+"ℹ️ Information\n"
+"\n"
+"DoctorBattery analyzes the battery status\n"
+"using the data provided by the system..\n"
+"\n"
+"The reported values are estimates and do not\n"
+"replace the manufacturer's diagnostic tools.\n"
+"\n"
+"Developed for KOReader\n"
+"By Lo Shady"
+msgstr ""
+"🩺 DoctorBattery\n"
+"━━━━━━━━━━━━━━━━\n"
+"\n"
+"ℹ️ INFORMATION\n"
+"\n"
+"DoctorBattery analyzes the battery status\n"
+"using data provided by the Kindle system.\n"
+"\n"
+"The reported values are estimates and do not replace\n"
+"the manufacturer's diagnostic tools.\n"
+"\n"
+"Developed for KOReader.\n"
+"By Lo Shady"
+
+#: main.lua:143
+msgid "Model"
+msgstr ""
+
+#: main.lua:146
+msgid "Platform"
+msgstr ""
+
+#: main.lua:149
+msgid "Firmware"
+msgstr ""
+
+#: main.lua:166
+msgid "Touch Screen"
+msgstr ""
+
+#: main.lua:169
+msgid "Multi-touch"
+msgstr ""
+
+#: main.lua:172
+msgid "Frontlight"
+msgstr ""
+
+#: main.lua:175
+msgid "Warm Light"
+msgstr ""
+
+#: main.lua:178
+msgid "Color Screen"
+msgstr ""
+
+#: main.lua:181
+msgid "Stylus"
+msgstr ""
+
+#: main.lua:184
+msgid "Physical Buttons"
+msgstr ""
+
+#: main.lua:187
+msgid "Keyboard"
+msgstr ""
+
+#: main.lua:190
+msgid "Light Sensor"
+msgstr ""
+
+#: main.lua:193
+msgid "Gyroscope"
+msgstr ""
+
+#: main.lua:210
+msgid "Total RAM"
+msgstr ""
+
+#: main.lua:213
+msgid "Free RAM"
+msgstr ""
+
+#: main.lua:216
+msgid "Used RAM"
+msgstr ""
+
+#: main.lua:219
+msgid "RAM Usage"
+msgstr ""
+
+#: main.lua:236
+msgid "Total Storage"
+msgstr ""
+
+#: main.lua:239
+msgid "Available"
+msgstr ""
+
+#: main.lua:242
+msgid "Used"
+msgstr ""
+
+#: main.lua:245
+msgid "Usage"
+msgstr ""
+
+#: main.lua:262
+msgid "Version"
+msgstr ""
+
+#: main.lua:265
+msgid "Build"
+msgstr ""
+
+#: main.lua:268
+msgid "LuaJIT"
+msgstr ""
+
+#: main.lua:271
+msgid "Data Directory"
+msgstr ""
+
+#: main.lua:274
+msgid "Git Revision"
+msgstr ""
+
+#: main.lua:291
+msgid "Connection"
+msgstr ""
+
+#: main.lua:294
+msgid "Status"
+msgstr ""
+
+#: main.lua:297
+msgid "Wi-Fi"
+msgstr ""
+
+#: main.lua:300
+msgid "IP Address"
+msgstr ""
+
+#: main.lua:303
+msgid "MAC Address"
+msgstr ""
+
+#: main.lua:306
+msgid "Hostname"
+msgstr ""
+
+#: main.lua:323
+msgid "Operating System"
+msgstr ""
+
+#: main.lua:326
+msgid "Kernel"
+msgstr ""
+
+#: main.lua:329
+msgid "Uptime"
+msgstr ""
+
+#: main.lua:332
+msgid "Local Time"
+msgstr ""
+
+#: main.lua:335
+msgid "User"
+msgstr ""
+
+#: main.lua:352
+msgid "CPU Model"
+msgstr ""
+
+#: main.lua:355
+msgid "Architecture"
+msgstr ""
+
+#: main.lua:358
+msgid "CPU Cores"
+msgstr ""
+
+#: main.lua:361
+msgid "Max Frequency"
+msgstr ""
+
+#: main.lua:364
+msgid "Governor"
+msgstr ""
+
+#: main.lua:462 main.lua:504
+msgid "Export Complete"
+msgstr ""
+
+#: main.lua:463 main.lua:505
+msgid ""
+"Saved to:\n"
+"\n"
+msgstr ""
+
+#: main.lua:469 main.lua:511
+msgid "Export Error"
+msgstr ""
+
+#: main.lua:470 main.lua:512
+msgid "Unable to save report."
+msgstr ""
+
+#: main.lua:486
+msgid "Export Debug Report"
+msgstr ""
+
+#: main.lua:491
+msgid "📄 Export Everything"
+msgstr ""
+
+#: main.lua:523 main.lua:648
+msgid "📱 Device"
+msgstr ""
+
+#: main.lua:537 main.lua:669
+msgid "🛠 Hardware"
+msgstr ""
+
+#: main.lua:546
+msgid "⚙ CPU"
+msgstr ""
+
+#: main.lua:555
+msgid "🧠 Memory"
+msgstr ""
+
+#: main.lua:564 main.lua:771
+msgid "💽 Storage"
+msgstr ""
+
+#: main.lua:573 main.lua:791
+msgid "🌐 Network"
+msgstr ""
+
+#: main.lua:582
+msgid "ℹ System"
+msgstr ""
+
+#: main.lua:591
+msgid "📖 KOReader"
+msgstr ""
+
+#: main.lua:600 main.lua:710
+msgid "🧩 Plugins"
+msgstr ""
+
+#: main.lua:609 main.lua:730
+msgid "🩹 Patches"
+msgstr ""
+
+#: main.lua:618 main.lua:865
+msgid "⬅ Back"
+msgstr ""
+
+#: main.lua:642 main.lua:944
+msgid "🖥 System Information"
+msgstr ""
+
+#: main.lua:655
+msgid "Device"
+msgstr ""
+
+#: main.lua:676
+msgid "Hardware"
+msgstr ""
+
+#: main.lua:690
+msgid "📦 KOReader"
+msgstr ""
+
+#: main.lua:697
+msgid "KOReader"
+msgstr ""
+
+#: main.lua:717
+msgid "Plugins"
+msgstr ""
+
+#: main.lua:737
+msgid "Patches"
+msgstr ""
+
+#: main.lua:750
+msgid "💾 Memory"
+msgstr ""
+
+#: main.lua:757
+msgid "Memory"
+msgstr ""
+
+#: main.lua:778
+msgid "Storage"
+msgstr ""
+
+#: main.lua:798
+msgid "Network"
+msgstr ""
+
+#: main.lua:811
+msgid "⚙️ CPU"
+msgstr ""
+
+#: main.lua:818
+msgid "CPU"
+msgstr ""
+
+#: main.lua:832
+msgid "ℹ️ System"
+msgstr ""
+
+#: main.lua:839
+msgid "System"
+msgstr ""
+
+#: main.lua:852
+msgid "📤 Export Debug Report"
+msgstr ""
+
+#: main.lua:908
+msgid "🩺 DoctorBattery"
+msgstr "🩺 DoctorBattery"
+
+#: main.lua:914
+msgid "📋 Summary"
+msgstr ""
+
+#: main.lua:917
+msgid "Summary"
+msgstr ""
+
+#: main.lua:924
+#, fuzzy
+msgid "🩺 Diagnosis"
+msgstr "🩺 Diagnosis"
+
+#: main.lua:927
+#, fuzzy
+msgid "Diagnosis"
+msgstr "Diagnosis"
+
+#: main.lua:934
+msgid "⚙️ Technical Parameters"
+msgstr ""
+
+#: main.lua:937
+msgid "Technical Parameters"
+msgstr ""
+
+#: main.lua:954
+#, fuzzy
+msgid "ℹ️ Information"
+msgstr "ℹ️ Information"
+
+#: main.lua:957
+#, fuzzy
+msgid "Information"
+msgstr "Information"
+
+#: main.lua:963
+msgid "🛠 Export Debug Report"
+msgstr ""
+
+#: main.lua:975
+msgid "Debug Report"
+msgstr ""
+
+#: main.lua:976
+msgid ""
+"Debug report saved to:\n"
+"\n"
+msgstr ""
+
+#: main.lua:982
+msgid "Error"
+msgstr ""
+
+#: main.lua:994
+msgid "❌ Close"
+msgstr ""
+
+#: main.lua:1024 _meta.lua:4
+msgid "DoctorBattery"
+msgstr "DoctorBattery"
+
+#: _meta.lua:5
+msgid "Analyze battery health and charging status"
+msgstr "Analyze battery health and charging status"
+
+#~ msgid "Attiva"
+#~ msgstr "Enabled"
+
+#~ msgid "Non attiva"
+#~ msgstr "Disabled"
+
+#~ msgid "📋 Riepilogo"
+#~ msgstr "📋 Summary"
+
+#~ msgid "Riepilogo"
+#~ msgstr "Summary"
+
+#~ msgid "⚙️ Parametri tecnici"
+#~ msgstr "⚙️ Technical parameters"
+
+#~ msgid "Parametri tecnici"
+#~ msgstr "Technical parameters"
+
+#~ msgid "❌ Chiudi"
+#~ msgstr "❌ Close"
+
+#~ msgid "🟢 Batteria in condizioni eccellenti"
+#~ msgstr "🟢 Battery is in excellent condition"
+
+#~ msgid "🔴 Batteria usurata"
+#~ msgstr "🔴 Battery is worn"
+
+#, lua-format
+#~ msgid "• Cicli di ricarica: %d"
+#~ msgstr "• Charge cycles: %d"
+
+#~ msgid "🟢 Batteria ancora giovane"
+#~ msgstr "🟢 Battery is still in its early life"
+
+#~ msgid "🟡 Usura nella norma"
+#~ msgstr "🟡 Wear is within the normal range"
+
+#~ msgid "🟠 Cicli elevati"
+#~ msgstr "🟠 High cycle count"
+
+#~ msgid "🔴 Numero di cicli molto elevato"
+#~ msgstr "🔴 Very high cycle count"
+
+#, lua-format
+#~ msgid "🔴 Batteria molto calda (%.1f°C)"
+#~ msgstr "🔴 Battery is overheating (%.1f°C)"
+
+#~ msgid "🟢 Ricarica protetta attiva"
+#~ msgstr "🟢 Safe charging is enabled"
+
+#~ msgid ""
+#~ "• Il sistema sta limitando la ricarica per preservare la durata della "
+#~ "batteria."
+#~ msgstr "• The system is limiting charging to extend the battery's lifespan."
+
+#~ msgid "🟢 Ricarica normale"
+#~ msgstr "🟢 Normal charging"
+
+#~ msgid ""
+#~ "• Evita scariche complete e temperature elevate per preservarne la durata."
+#~ msgstr ""
+#~ "• Avoid deep discharges and high temperatures to extend battery life."
+
+#~ msgid "🟢 Nessun segno di stress rilevato"
+#~ msgstr "🟢 No signs of battery stress detected"
+
+#~ msgid "In scarica"
+#~ msgstr "Discharging"
+
+#~ msgid "In carica"
+#~ msgstr "Charging"
+
+#~ msgid "Carica completa"
+#~ msgstr "Fully charged"
+
+#~ msgid "Sconosciuto"
+#~ msgstr "Unknown"
+
+#~ msgid "Ottima"
+#~ msgstr "Excellent"
+
+#~ msgid "Esaurita"
+#~ msgstr "Dead"
+
+#~ msgid "Surriscaldata"
+#~ msgstr "Overheated"
+
+#~ msgid "Troppo fredda"
+#~ msgstr "Too cold"
+
+#~ msgid "Sconosciuta"
+#~ msgstr "Unknown"

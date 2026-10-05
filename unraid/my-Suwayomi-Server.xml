@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Suwayomi-Server</Name>
+  <Repository>ghcr.io/suwayomi/suwayomi-server:stable</Repository>
+  <Registry>https://github.com/Suwayomi/Suwayomi-Server-docker/pkgs/container/suwayomi-server</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/Suwayomi/Suwayomi-Server-docker/issues</Support>
+  <Project>https://github.com/Suwayomi/Suwayomi-Server</Project>
+  <Overview>Self-hosted manga server using Mihon/Tachiyomi extensions. Downloads chapters as CBZ into the Downloads share (add that folder to Grimmory as a Manga library), solves Cloudflare through Byparr (FlareSolverr API) and serves an OPDS feed at /api/opds/v1.2 for KOReader.&#xD;
+&#xD;
+Settings given here as variables overwrite the matching web UI settings on every start; leave a variable out to manage that setting in the web UI instead.</Overview>
+  <Category>Downloaders: MediaApp:Books</Category>
+  <WebUI>http://[IP]:[PORT:4567]/</WebUI>
+  <TemplateURL/>
+  <Icon>https://raw.githubusercontent.com/Suwayomi/Suwayomi-Server/master/server/src/main/resources/icon/faviconlogo-128.png</Icon>
+  <ExtraParams>--user 99:100</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires>Byparr (or FlareSolverr) on port 8191 for Cloudflare-protected sources.</Requires>
+  <Config Name="Web UI / API port" Target="4567" Default="4567" Mode="tcp" Description="Web UI, API and OPDS (/api/opds/v1.2)." Type="Port" Display="always" Required="true" Mask="false">4567</Config>
+  <Config Name="Downloads" Target="/home/suwayomi/.local/share/Tachidesk/downloads" Default="/mnt/user/media/manga/suwayomi" Mode="rw" Description="Downloaded chapters (CBZ). Point a Grimmory Manga library at this folder (read-only there). Must stay listed before AppData." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/media/manga/suwayomi</Config>
+  <Config Name="AppData" Target="/home/suwayomi/.local/share/Tachidesk" Default="/mnt/user/appdata/suwayomi" Mode="rw" Description="Database, extensions, settings, backups." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/suwayomi</Config>
+  <Config Name="TZ" Target="TZ" Default="America/New_York" Mode="" Description="Time zone." Type="Variable" Display="always" Required="false" Mask="false">America/New_York</Config>
+  <Config Name="Download as CBZ" Target="DOWNLOAD_AS_CBZ" Default="true" Mode="" Description="Save chapters as CBZ files (needed for Grimmory and KOReader)." Type="Variable" Display="always" Required="true" Mask="false">true</Config>
+  <Config Name="Auth mode" Target="AUTH_MODE" Default="basic_auth|none|simple_login|ui_login" Mode="" Description="basic_auth works with both KOReader's OPDS catalog and the Suwayomi KOReader plugin." Type="Variable" Display="always" Required="true" Mask="false">basic_auth</Config>
+  <Config Name="Auth username" Target="AUTH_USERNAME" Default="" Mode="" Description="Login for the web UI, OPDS and the KOReader plugin." Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Auth password" Target="AUTH_PASSWORD" Default="" Mode="" Description="Password for the login above." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="FlareSolverr enabled" Target="FLARESOLVERR_ENABLED" Default="true|false" Mode="" Description="Send Cloudflare challenges to Byparr." Type="Variable" Display="always" Required="false" Mask="false">true</Config>
+  <Config Name="FlareSolverr (Byparr) URL" Target="FLARESOLVERR_URL" Default="http://YOUR-UNRAID-IP:8191" Mode="" Description="Byparr's address as this container sees it. On the default bridge network use the Unraid IP; on a shared custom network http://byparr:8191 works." Type="Variable" Display="always" Required="false" Mask="false">http://YOUR-UNRAID-IP:8191</Config>
+  <Config Name="FlareSolverr timeout" Target="FLARESOLVERR_TIMEOUT" Default="60" Mode="" Description="Seconds to wait for a challenge to be solved." Type="Variable" Display="advanced" Required="false" Mask="false">60</Config>
+  <Config Name="FlareSolverr response as fallback" Target="FLARESOLVERR_RESPONSE_AS_FALLBACK" Default="false|true" Mode="" Description="Use Byparr's own page response when Suwayomi's request still fails with the solved cookies." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+</Container>

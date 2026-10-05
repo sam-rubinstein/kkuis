@@ -1,0 +1,47 @@
+# ── Local and personal (never pushed) ───────────────────────────────────────
+# Installer backups of Kindle settings: contain logins and reading history.
+Backups/
+# Server addresses saved by the installer, SSH defaults for tools/kssh.sh.
+servers.local
+tools/kssh.local
+*.local
+
+# ── Reference material (not needed to install) ──────────────────────────────
+Reddit_Message.txt
+Reddit_Images/
+Screens/
+Mapping/
+KPP_Patch/
+Claude_export_*.json
+testepub.epub
+
+# ── Downloaded assets the installer doesn't use ─────────────────────────────
+# FS Me: the original setup's UI font, commercial; Inclusive Sans replaces it.
+Assets/Fonts/FSME/
+Assets/Plugins/Other/appstore.koplugin/
+Assets/Plugins/Other/audiobook-koplugin-*/
+Assets/Plugins/Other/backgammon.koplugin/
+Assets/Plugins/Other/batterygraph.koplugin/
+Assets/Plugins/Other/filebrowserplus.koplugin-*/
+Assets/Plugins/Other/foot-cream-*.koplugin/
+Assets/Plugins/Other/kinamp/
+Assets/Plugins/Other/opds_plus.koplugin/
+Assets/Plugins/Other/simpleui_ext.koplugin/
+# Merriweather: only the four 24pt static styles are installed.
+Assets/Fonts/Merriweather/*.ttf
+Assets/Fonts/Merriweather/static/*
+!Assets/Fonts/Merriweather/static/Merriweather_24pt-Regular.ttf
+!Assets/Fonts/Merriweather/static/Merriweather_24pt-Bold.ttf
+!Assets/Fonts/Merriweather/static/Merriweather_24pt-Italic.ttf
+!Assets/Fonts/Merriweather/static/Merriweather_24pt-BoldItalic.ttf
+
+# ── OS and editor clutter ───────────────────────────────────────────────────
+Thumbs.db
+desktop.ini
+.DS_Store
+._*
+*.tmp
+*.bak
+*.swp
+.vscode/
+.idea/

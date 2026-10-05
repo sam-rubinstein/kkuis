@@ -1,0 +1,428 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: page_scrubber\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Library"
+msgstr "Biblioteca"
+
+msgid "Page"
+msgstr "Pag"
+
+msgid "Pages"
+msgstr "Pagine"
+
+msgid "Added on"
+msgstr "Aggiunto il"
+
+msgid "Bookmarked"
+msgstr "Segnalibro"
+
+msgid "Delete"
+msgstr "Elimina"
+
+msgid "Jan"
+msgstr "Gen"
+
+msgid "Feb"
+msgstr "Feb"
+
+msgid "Mar"
+msgstr "Mar"
+
+msgid "Apr"
+msgstr "Apr"
+
+msgid "May"
+msgstr "Mag"
+
+msgid "Jun"
+msgstr "Giu"
+
+msgid "Jul"
+msgstr "Lug"
+
+msgid "Aug"
+msgstr "Ago"
+
+msgid "Sep"
+msgstr "Set"
+
+msgid "Oct"
+msgstr "Ott"
+
+msgid "Nov"
+msgstr "Nov"
+
+msgid "Dec"
+msgstr "Dic"
+
+msgid "No chapters found"
+msgstr "Nessun capitolo trovato"
+
+msgid "Updating highlight…"
+msgstr "Aggiornamento evidenziazione…"
+
+msgid "Edit note"
+msgstr "Modifica nota"
+
+msgid "Cancel"
+msgstr "Annulla"
+
+msgid "Save"
+msgstr "Salva"
+
+msgid "Configuration"
+msgstr "Configurazione"
+
+msgid "UI Scale:"
+msgstr "Scala dell'interfaccia:"
+
+msgid "UI Scale (%)"
+msgstr "Scala dell'interfaccia (%)"
+
+msgid "3-Page Grid: Show full pages"
+msgstr "Griglia a 3 pagine: Mostra pagine intere"
+
+msgid "Page Scrubber: Grid"
+msgstr "Page Scrubber: Griglia"
+
+msgid "Page Scrubber: Simple Grid"
+msgstr "Page Scrubber: Griglia semplice"
+
+msgid "Page Scrubber: Multi-Grid"
+msgstr "Page Scrubber: Multi-Griglia"
+
+msgid "Page Scrubber: Menu (Bookmarks)"
+msgstr "Page Scrubber: Menu (Segnalibri)"
+
+msgid "Page Scrubber: Menu (Highlights)"
+msgstr "Page Scrubber: Menu (Evidenziazioni)"
+
+msgid "Page Scrubber: Index"
+msgstr "Page Scrubber: Indice"
+
+msgid "Export notes of this document"
+msgstr "Esporta le note di questo documento"
+
+msgid "Notes"
+msgstr "Note"
+
+msgid "Export as..."
+msgstr "Esporta come..."
+
+msgid "Exporting..."
+msgstr "Esportazione..."
+
+msgid "Saved successfully in:"
+msgstr "Salvato con successo in:"
+
+msgid "Failed to export notes"
+msgstr "Impossibile esportare le note"
+
+msgid "Untitled"
+msgstr "Senza titolo"
+
+msgid "Chapter"
+msgstr "Capitolo"
+
+msgid "Reading Pop-Ups"
+msgstr "Pop-up di lettura"
+
+msgid "Scrubber Dictionary"
+msgstr "Dizionario dello Scrubber"
+
+msgid "Standard Buttons in dictionary"
+msgstr "Pulsanti standard nel dizionario"
+
+msgid "Show external plugin buttons in dictionary"
+msgstr "Mostra i pulsanti dei plugin esterni nel dizionario"
+
+msgid "Scrubber Selection Menu"
+msgstr "Menu di selezione dello Scrubber"
+
+msgid "Buttons in selection menu"
+msgstr "Pulsanti nel menu di selezione"
+
+msgid "Wikipedia"
+msgstr "Wikipedia"
+
+msgid "Translate"
+msgstr "Traduci"
+
+msgid "Highlight"
+msgstr "Evidenzia"
+
+msgid "Search"
+msgstr "Cerca"
+
+msgid "Note"
+msgstr "Nota"
+
+msgid "Strikethrough"
+msgstr "Barrato"
+
+msgid "Underline"
+msgstr "Sottolineato"
+
+msgid "Invert"
+msgstr "Inverti"
+
+msgid "AI Assistant"
+msgstr "Assistente IA"
+
+msgid "X-Ray"
+msgstr "X-Ray"
+
+msgid "Text size"
+msgstr "Dimensione del testo"
+
+msgid "Small"
+msgstr "Piccolo"
+
+msgid "Medium"
+msgstr "Medio"
+
+msgid "Large"
+msgstr "Grande"
+
+msgid "Adjust Selection"
+msgstr "Regola selezione"
+
+msgid "Adj"
+msgstr "Reg"
+
+msgid "Show chapter marks in slider"
+msgstr "Mostra i segni dei capitoli nella barra"
+
+msgid "Buttons in dictionary"
+msgstr "Pulsanti nel dizionario"
+
+msgid "Plugin buttons in dictionary"
+msgstr "Pulsanti dei plugin nel dizionario"
+
+msgid "Position of selection menu"
+msgstr "Posizione del menu di selezione"
+
+msgid "Right (Vertical)"
+msgstr "Destra (Verticale)"
+
+msgid "Left (Vertical)"
+msgstr "Sinistra (Verticale)"
+
+msgid "Bottom (Horizontal)"
+msgstr "In basso (Orizzontale)"
+
+msgid "Center (Horizontal)"
+msgstr "Centro (Orizzontale)"
+
+msgid "Buttons in selection menu"
+msgstr "Pulsanti nel menu di selezione"
+
+msgid "Scrubber Selection Menu"
+msgstr "Menu di selezione Scrubber"
+
+msgid "Scrubber Dictionary"
+msgstr "Dizionario Scrubber"
+
+msgid "Reverse selection buttons"
+msgstr "Inverti pulsanti di selezione"
+
+msgid "Scrubber Actions"
+msgstr "Azioni dello Scrubber"
+
+msgid "+ Add action"
+msgstr "+ Aggiungi azione"
+
+msgid "Add Scrubber Action"
+msgstr "Aggiungi azione Scrubber"
+
+msgid "Remove \"%s\" from Scrubber Actions?"
+msgstr "Rimuovere \"%s\" dalle azioni dello Scrubber?"
+
+msgid "Remove"
+msgstr "Rimuovi"
+
+msgid "Cancel"
+msgstr "Annulla"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Maximum of 8 actions reached. Remove one first."
+msgstr "Raggiunto il limite di 8 azioni. Rimuovine prima una."
+
+msgid "No system actions available."
+msgstr "Nessuna azione di sistema disponibile."
+
+msgid "Action unavailable in this document or view."
+msgstr "Azione non disponibile in questo documento o visualizzazione."
+
+# Layout & Sfondo
+msgid "Layout"
+msgstr "Layout"
+
+msgid "Appearance"
+msgstr "Aspetto"
+
+msgid "Wallpaper"
+msgstr "Sfondo"
+
+msgid "Choose wallpaper"
+msgstr "Scegli sfondo"
+
+msgid "Add wallpaper"
+msgstr "Aggiungi sfondo"
+
+msgid "None"
+msgstr "Nessuno"
+
+# Sfondo titolo libro
+msgid "Book title background"
+msgstr "Sfondo del titolo del libro"
+
+msgid "Book title style"
+msgstr "Stile del titolo del libro"
+
+msgid "With border"
+msgstr "Con bordo"
+
+msgid "No border"
+msgstr "Senza bordo"
+
+msgid "Translucent"
+msgstr "Traslucido"
+
+msgid "Aura"
+msgstr "Aura"
+
+msgid "Off"
+msgstr "Disattivato"
+
+msgid "Top bar separator line"
+msgstr "Linea di separazione superiore"
+
+# Menu rapido e Font
+msgid "Quick Menu"
+msgstr "Menu rapido"
+
+msgid "Enable Quick Menu"
+msgstr "Attiva menu rapido"
+
+msgid "Start quick menu with..."
+msgstr "Avvia menu rapido con..."
+
+msgid "Quick actions"
+msgstr "Azioni rapide"
+
+msgid "Typography (Aa)"
+msgstr "Tipografia (Aa)"
+
+msgid "Favorite Fonts"
+msgstr "Font preferiti"
+
+msgid "+ Add fonts"
+msgstr "+ Aggiungi font"
+
+msgid "Remove \"%s\" from Favorite Fonts?"
+msgstr "Rimuovere \"%s\" dai font preferiti?"
+
+# Info cartelle
+msgid "To add your own wallpapers, copy images (.png, .jpg) to:"
+msgstr "Per aggiungere i tuoi sfondi, copia le immagini (.png, .jpg) in:"
+
+msgid "Shared folders also detected:"
+msgstr "Cartelle condivise rilevate:"
+
+# Sistema
+msgid "System Error exporting notes."
+msgstr "Errore di sistema durante l'esportazione delle note."
+
+# Gesti e azioni dello Scrubber / RTL
+msgid "Page Scrubber: Index (Table of Content)"
+msgstr "Page Scrubber: Indice (Sommario)"
+
+msgid "Page Scrubber: Toggle RTL"
+msgstr "Page Scrubber: Alterna RTL"
+
+msgid "Page Scrubber: RTL (ON)"
+msgstr "Page Scrubber: RTL (ATTIVATO)"
+
+msgid "Page Scrubber: RTL (OFF)"
+msgstr "Page Scrubber: RTL (DISATTIVATO)"
+
+# Dimensioni del dizionario
+msgid "Dictionary text size"
+msgstr "Dimensione testo del dizionario"
+
+msgid "Very small"
+msgstr "Molto piccolo"
+
+msgid "Normal"
+msgstr "Normale"
+
+msgid "Very large"
+msgstr "Molto grande"
+
+# System Font
+msgid "System Font"
+msgstr "Carattere di sistema"
+
+msgid "System Font (Disabled by ZenOS)"
+msgstr "Carattere di sistema (disabilitato da ZenOS)"
+
+msgid "For the changes to apply, KOReader needs to be restarted."
+msgstr "Per applicare le modifiche è necessario riavviare KOReader."
+
+msgid "Restart"
+msgstr "Riavvia"
+
+msgid "Restore default order"
+msgstr "Ripristina ordine predefinito"
+
+msgid "More"
+msgstr "Altro"
+
+msgid "Quick Actions"
+msgstr "Azioni rapide"
+
+msgid "System Font (Managed by SimpleUI)"
+msgstr "Carattere di sistema (Gestito da SimpleUI)"
+
+msgid "The system font is managed by SimpleUI. Restart KOReader to apply it."
+msgstr "Il carattere di sistema è gestito da SimpleUI. Riavvia KOReader per applicarlo."
+
+msgid "The system font is managed by SimpleUI. Change it from SimpleUI's settings."
+msgstr "Il carattere di sistema è gestito da SimpleUI. Modificalo dalle impostazioni di SimpleUI."
+
+msgid "UI font: %1"
+msgstr "Carattere di sistema: %1"
+
+msgid "UI font: [Select a font]"
+msgstr "Carattere di sistema: [Scegli un carattere]"
+
+msgid "UI font: [Disabled]"
+msgstr "Carattere di sistema: [Disabilitato]"
+
+msgid "UI font: [Managed by SimpleUI]"
+msgstr "Carattere di sistema: [Gestito da SimpleUI]"
+
+msgid "UI font: [Disabled by ZenOS]"
+msgstr "Carattere di sistema: [Disabilitato da ZenOS]"
+
+msgid "Disable font replacement"
+msgstr "Disabilita sostituzione carattere"
+
+msgid "Enable font replacement"
+msgstr "Abilita sostituzione carattere"
+
+msgid "Restart to apply the change"
+msgstr "Riavvia per applicare la modifica"
+
+msgid "Restart to apply the UI font change"
+msgstr "Riavvia per applicare il carattere di sistema"
+

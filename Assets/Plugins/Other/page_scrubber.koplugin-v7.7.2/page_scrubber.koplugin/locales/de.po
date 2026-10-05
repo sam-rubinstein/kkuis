@@ -1,0 +1,428 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: page_scrubber\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Library"
+msgstr "Bibliothek"
+
+msgid "Page"
+msgstr "Seite"
+
+msgid "Pages"
+msgstr "Seiten"
+
+msgid "Added on"
+msgstr "Hinzugefügt am"
+
+msgid "Bookmarked"
+msgstr "Lesezeichen"
+
+msgid "Delete"
+msgstr "Löschen"
+
+msgid "Jan"
+msgstr "Jan"
+
+msgid "Feb"
+msgstr "Feb"
+
+msgid "Mar"
+msgstr "Mär"
+
+msgid "Apr"
+msgstr "Apr"
+
+msgid "May"
+msgstr "Mai"
+
+msgid "Jun"
+msgstr "Jun"
+
+msgid "Jul"
+msgstr "Jul"
+
+msgid "Aug"
+msgstr "Aug"
+
+msgid "Sep"
+msgstr "Sep"
+
+msgid "Oct"
+msgstr "Okt"
+
+msgid "Nov"
+msgstr "Nov"
+
+msgid "Dec"
+msgstr "Dez"
+
+msgid "No chapters found"
+msgstr "Keine Kapitel gefunden"
+
+msgid "Updating highlight…"
+msgstr "Markierung wird aktualisiert…"
+
+msgid "Edit note"
+msgstr "Notiz bearbeiten"
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Save"
+msgstr "Speichern"
+
+msgid "Configuration"
+msgstr "Konfiguration"
+
+msgid "UI Scale:"
+msgstr "Benutzeroberflächen-Skalierung:"
+
+msgid "UI Scale (%)"
+msgstr "Benutzeroberflächen-Skalierung (%)"
+
+msgid "3-Page Grid: Show full pages"
+msgstr "3-Seiten-Raster: Ganze Seiten anzeigen"
+
+msgid "Page Scrubber: Grid"
+msgstr "Page Scrubber: Raster"
+
+msgid "Page Scrubber: Simple Grid"
+msgstr "Page Scrubber: Einfaches Raster"
+
+msgid "Page Scrubber: Multi-Grid"
+msgstr "Page Scrubber: Multi-Raster"
+
+msgid "Page Scrubber: Menu (Bookmarks)"
+msgstr "Page Scrubber: Menü (Lesezeichen)"
+
+msgid "Page Scrubber: Menu (Highlights)"
+msgstr "Page Scrubber: Menü (Markierungen)"
+
+msgid "Page Scrubber: Index"
+msgstr "Page Scrubber: Inhaltsverzeichnis"
+
+msgid "Export notes of this document"
+msgstr "Notizen dieses Dokuments exportieren"
+
+msgid "Notes"
+msgstr "Notizen"
+
+msgid "Export as..."
+msgstr "Exportieren als..."
+
+msgid "Exporting..."
+msgstr "Wird exportiert..."
+
+msgid "Saved successfully in:"
+msgstr "Erfolgreich gespeichert in:"
+
+msgid "Failed to export notes"
+msgstr "Fehler beim Exportieren der Notizen"
+
+msgid "Untitled"
+msgstr "Ohne Titel"
+
+msgid "Chapter"
+msgstr "Kapitel"
+
+msgid "Reading Pop-Ups"
+msgstr "Lese-Popups"
+
+msgid "Scrubber Dictionary"
+msgstr "Scrubber-Wörterbuch"
+
+msgid "Standard Buttons in dictionary"
+msgstr "Standard-Schaltflächen im Wörterbuch"
+
+msgid "Show external plugin buttons in dictionary"
+msgstr "Externe Plugin-Schaltflächen im Wörterbuch anzeigen"
+
+msgid "Scrubber Selection Menu"
+msgstr "Scrubber-Auswahlmenü"
+
+msgid "Buttons in selection menu"
+msgstr "Schaltflächen im Auswahlmenü"
+
+msgid "Wikipedia"
+msgstr "Wikipedia"
+
+msgid "Translate"
+msgstr "Übersetzen"
+
+msgid "Highlight"
+msgstr "Markieren"
+
+msgid "Search"
+msgstr "Suchen"
+
+msgid "Note"
+msgstr "Notiz"
+
+msgid "Strikethrough"
+msgstr "Durchstreichen"
+
+msgid "Underline"
+msgstr "Unterstreichen"
+
+msgid "Invert"
+msgstr "Invertieren"
+
+msgid "AI Assistant"
+msgstr "KI-Assistent"
+
+msgid "X-Ray"
+msgstr "X-Ray"
+
+msgid "Text size"
+msgstr "Textgröße"
+
+msgid "Small"
+msgstr "Klein"
+
+msgid "Medium"
+msgstr "Mittel"
+
+msgid "Large"
+msgstr "Groß"
+
+msgid "Adjust Selection"
+msgstr "Auswahl anpassen"
+
+msgid "Adj"
+msgstr "Anp"
+
+msgid "Show chapter marks in slider"
+msgstr "Kapitelmarkierungen im Schieberegler anzeigen"
+
+msgid "Buttons in dictionary"
+msgstr "Schaltflächen im Wörterbuch"
+
+msgid "Plugin buttons in dictionary"
+msgstr "Plugin-Schaltflächen im Wörterbuch"
+
+msgid "Position of selection menu"
+msgstr "Position des Auswahlmenüs"
+
+msgid "Right (Vertical)"
+msgstr "Rechts (Vertikal)"
+
+msgid "Left (Vertical)"
+msgstr "Links (Vertikal)"
+
+msgid "Bottom (Horizontal)"
+msgstr "Unten (Horizontal)"
+
+msgid "Center (Horizontal)"
+msgstr "Mitte (Horizontal)"
+
+msgid "Buttons in selection menu"
+msgstr "Schaltflächen im Auswahlmenü"
+
+msgid "Scrubber Selection Menu"
+msgstr "Scrubber-Auswahlmenü"
+
+msgid "Scrubber Dictionary"
+msgstr "Scrubber-Wörterbuch"
+
+msgid "Reverse selection buttons"
+msgstr "Auswahlschaltflächen umkehren"
+
+msgid "Scrubber Actions"
+msgstr "Scrubber-Aktionen"
+
+msgid "+ Add action"
+msgstr "+ Aktion hinzufügen"
+
+msgid "Add Scrubber Action"
+msgstr "Scrubber-Aktion hinzufügen"
+
+msgid "Remove \"%s\" from Scrubber Actions?"
+msgstr "„%s“ aus Scrubber-Aktionen entfernen?"
+
+msgid "Remove"
+msgstr "Entfernen"
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Maximum of 8 actions reached. Remove one first."
+msgstr "Maximum von 8 Aktionen erreicht. Entfernen Sie zuerst eine."
+
+msgid "No system actions available."
+msgstr "Keine Systemaktionen verfügbar."
+
+msgid "Action unavailable in this document or view."
+msgstr "Aktion in diesem Dokument oder dieser Ansicht nicht verfügbar."
+
+# Layout & Wallpaper
+msgid "Layout"
+msgstr "Layout"
+
+msgid "Appearance"
+msgstr "Erscheinungsbild"
+
+msgid "Wallpaper"
+msgstr "Hintergrundbild"
+
+msgid "Choose wallpaper"
+msgstr "Hintergrundbild auswählen"
+
+msgid "Add wallpaper"
+msgstr "Hintergrundbild hinzufügen"
+
+msgid "None"
+msgstr "Keines"
+
+# Buchtitel-Hintergrund & Stile
+msgid "Book title background"
+msgstr "Buchtitel-Hintergrund"
+
+msgid "Book title style"
+msgstr "Buchtitel-Stil"
+
+msgid "With border"
+msgstr "Mit Rahmen"
+
+msgid "No border"
+msgstr "Ohne Rahmen"
+
+msgid "Translucent"
+msgstr "Durchscheinend"
+
+msgid "Aura"
+msgstr "Aura"
+
+msgid "Off"
+msgstr "Aus"
+
+msgid "Top bar separator line"
+msgstr "Trennlinie der oberen Leiste"
+
+# Schnellmenü & Schriften
+msgid "Quick Menu"
+msgstr "Schnellmenü"
+
+msgid "Enable Quick Menu"
+msgstr "Schnellmenü aktivieren"
+
+msgid "Start quick menu with..."
+msgstr "Schnellmenü starten mit..."
+
+msgid "Quick actions"
+msgstr "Schnellaktionen"
+
+msgid "Typography (Aa)"
+msgstr "Typografie (Aa)"
+
+msgid "Favorite Fonts"
+msgstr "Bevorzugte Schriftarten"
+
+msgid "+ Add fonts"
+msgstr "+ Schriftarten hinzufügen"
+
+msgid "Remove \"%s\" from Favorite Fonts?"
+msgstr "„%s“ aus bevorzugten Schriftarten entfernen?"
+
+# Ordnerinformationen
+msgid "To add your own wallpapers, copy images (.png, .jpg) to:"
+msgstr "Um eigene Hintergrundbilder hinzuzufügen, kopieren Sie Bilder (.png, .jpg) nach:"
+
+msgid "Shared folders also detected:"
+msgstr "Geteilte Ordner ebenfalls erkannt:"
+
+# System
+msgid "System Error exporting notes."
+msgstr "Systemfehler beim Exportieren der Notizen."
+
+# Gesten & Scrubber-Aktionen / RTL
+msgid "Page Scrubber: Index (Table of Content)"
+msgstr "Page Scrubber: Index (Inhaltsverzeichnis)"
+
+msgid "Page Scrubber: Toggle RTL"
+msgstr "Page Scrubber: RTL umschalten"
+
+msgid "Page Scrubber: RTL (ON)"
+msgstr "Page Scrubber: RTL (EIN)"
+
+msgid "Page Scrubber: RTL (OFF)"
+msgstr "Page Scrubber: RTL (AUS)"
+
+# Wörterbuch-Textgrößen
+msgid "Dictionary text size"
+msgstr "Wörterbuch-Textgröße"
+
+msgid "Very small"
+msgstr "Sehr klein"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Very large"
+msgstr "Sehr groß"
+
+# System Font
+msgid "System Font"
+msgstr "Systemschrift"
+
+msgid "System Font (Disabled by ZenOS)"
+msgstr "Systemschrift (durch ZenOS deaktiviert)"
+
+msgid "For the changes to apply, KOReader needs to be restarted."
+msgstr "Damit die Änderungen wirksam werden, muss KOReader neu gestartet werden."
+
+msgid "Restart"
+msgstr "Neu starten"
+
+msgid "Restore default order"
+msgstr "Standardreihenfolge wiederherstellen"
+
+msgid "More"
+msgstr "Mehr"
+
+msgid "Quick Actions"
+msgstr "Schnellaktionen"
+
+msgid "System Font (Managed by SimpleUI)"
+msgstr "Systemschrift (Verwaltet von SimpleUI)"
+
+msgid "The system font is managed by SimpleUI. Restart KOReader to apply it."
+msgstr "Die Systemschrift wird von SimpleUI verwaltet. Starten Sie KOReader neu, um sie anzuwenden."
+
+msgid "The system font is managed by SimpleUI. Change it from SimpleUI's settings."
+msgstr "Die Systemschrift wird von SimpleUI verwaltet. Ändern Sie sie in den SimpleUI-Einstellungen."
+
+msgid "UI font: %1"
+msgstr "Systemschrift: %1"
+
+msgid "UI font: [Select a font]"
+msgstr "Systemschrift: [Schriftart auswählen]"
+
+msgid "UI font: [Disabled]"
+msgstr "Systemschrift: [Deaktiviert]"
+
+msgid "UI font: [Managed by SimpleUI]"
+msgstr "Systemschrift: [Verwaltet von SimpleUI]"
+
+msgid "UI font: [Disabled by ZenOS]"
+msgstr "Systemschrift: [Durch ZenOS deaktiviert]"
+
+msgid "Disable font replacement"
+msgstr "Schriftersetzung deaktivieren"
+
+msgid "Enable font replacement"
+msgstr "Schriftersetzung aktivieren"
+
+msgid "Restart to apply the change"
+msgstr "Neustart, um die Änderung anzuwenden"
+
+msgid "Restart to apply the UI font change"
+msgstr "Neustart, um die Änderung der Systemschrift anzuwenden"
+

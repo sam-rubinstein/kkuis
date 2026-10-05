@@ -1,0 +1,58 @@
+# kindle_ui
+
+Sets up KOReader on a jailbroken Kindle in one go: the look (Simple UI home
+screen, fonts, icons, screensavers, plugins, reader defaults) and the hookup to
+a self-hosted library, so books and manga are requested from the Kindle,
+downloaded by the home server, and read from one catalog.
+
+| On the Kindle | Talks to | Does |
+|---|---|---|
+| **Shelfmark** tab | Shelfmark | Search a book, the server downloads it into Grimmory |
+| **Suwayomi** tab (`plugins/manga.koplugin`) | Suwayomi-Server (+ Byparr) | Search manga across sources, the server downloads chapters into Grimmory |
+| **Catalog** tab | Grimmory (OPDS) | Browse and download anything in the library |
+| Progress sync | Grimmory | Reading position, matched by file |
+
+Manga chapters downloaded from Catalog are filed by series
+(`.books/Manga/<Series>/`); at the end of one, **Delete & read next** fetches
+and opens the next chapter. The home screen's last page has **Clean up**
+(deletes finished books and chapters; they stay in Grimmory).
+
+## Requirements
+
+- Kindle: jailbroken, KOReader installed and started once.
+- PC: Windows PowerShell (`install.ps1`, bundled Lua), or bash with Lua 5.3+
+  (`install.sh`, macOS/Linux/Git Bash).
+- Server: Shelfmark, Grimmory, Suwayomi-Server with Byparr. An Unraid
+  template for Suwayomi is in `unraid/`.
+
+## Install
+
+1. Close KOReader and connect the Kindle over USB.
+2. Run `.\install.ps1` (or `./install.sh`). The first run copies files.
+3. Eject, start KOReader once (let Simple UI finish), close it, reconnect.
+4. Run the installer again. It asks for the **server addresses** (remembered
+   in `servers.local`) and this Kindle's **logins** (Shelfmark, Suwayomi,
+   Grimmory OPDS, Grimmory progress sync). Enter keeps what's already there.
+
+Options: `-DryRun`, `-Drive G:`, `-Scale 0.85`, `-NoAutostart`,
+`-SkipLogins` (no questions; uses `servers.local` and the Kindle's logins).
+Settings files are backed up to `Backups/` before every change.
+
+## Layout
+
+- `install.ps1`, `install.sh`: the installers (same steps).
+- `recipes/`: settings merged into the Kindle's files by `tools/apply_settings.lua`.
+- `patches/`: KOReader user patches (Simple UI actions, manga filing and
+  next chapter, clean up, frontlight Min button…).
+- `plugins/`: this project's plugins (Shelfmark, Suwayomi/manga).
+- `Assets/`: third-party plugins, fonts, icons, screensavers.
+- `autostart/`: optional KOReader start on boot.
+
+## Not in the repo
+
+`servers.local` (server addresses), `Backups/` (contain logins), and
+`tools/kssh.local` (Kindle IP for `tools/kssh.sh`) are git-ignored. No
+addresses or logins are stored in tracked files.
+
+Third-party plugins, fonts and images keep their own licenses. The UI font
+is Inclusive Sans (SIL OFL), a free stand-in for the original setup's FS Me.

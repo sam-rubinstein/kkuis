@@ -1,0 +1,2868 @@
+--[[
+Reading Insights - the full-screen insights popup.
+
+Draws the scrollable page of reading history and handles everything on it:
+year navigation, the taps that open the other popups, and the layout of the
+sections. The figures themselves come from lib/insights_data.lua; nothing
+here reads the statistics DB.
+
+Sections, top to bottom:
+  - Last week     7-day totals and averages + daily bar chart
+  - Streaks       current and best daily/weekly streaks
+  - Year          time, days read or books read + pages, per year
+  - Monthly chart per-month bars; the header cycles hours/days/books
+  - Reading goal  finished books vs. a per-year target (can be switched off
+                  in Settings > Advanced settings)
+  - Total read    all-time totals
+
+Gestures:
+  - Tap "Total read" header            reading heatmap (swipe there to page
+                                       through older periods)
+  - Tap yearly value or monthly bar    book list for that period
+  - Tap monthly chart header           cycle hours/days/books
+  - Tap a streak                       that streak's dates and totals
+  - Tap a Last week value              8-week trend popup
+  - Tap today's bar in Last week       Today Timeline
+  - Long press current month           CalendarView
+  - Tap finished-book count            books finished that year
+  - Long press finished-book count     checklist to correct that list
+  - Long press reading goal value      set that year's goal
+  - Long press title bar               force-reload everything from the DB
+  - Swipe left/right                   change year
+  - Swipe down / any key               close
+
+Refresh: "ui" on open/close by default, "full" if the Tools-menu toggle for
+it is on. The trend and streak popups repaint only their own box, so they
+don't flash the whole screen.
+
+Bar chart heights: by default both charts size themselves while the page is
+built so it fits one screen without a scroll bar - see _buildUI's fit loop,
+and Settings > Advanced settings > "Bar chart height" to turn it off.
+]]--
+
+local Blitbuffer = require("ffi/blitbuffer")
+local BottomContainer = require("ui/widget/container/bottomcontainer")
+local CenterContainer = require("ui/widget/container/centercontainer")
+local Device = require("device")
+local FrameContainer = require("ui/widget/container/framecontainer")
+local Geom = require("ui/geometry")
+local GestureRange = require("ui/gesturerange")
+local HorizontalGroup = require("ui/widget/horizontalgroup")
+local HorizontalSpan = require("ui/widget/horizontalspan")
+local InfoMessage = require("ui/widget/infomessage")
+local InputContainer = require("ui/widget/container/inputcontainer")
+local logger = require("logger")
+local OverlapGroup = require("ui/widget/overlapgroup")
+local Size = require("ui/size")
+local TextBoxWidget = require("ui/widget/textboxwidget")
+local TextWidget = require("ui/widget/textwidget")
+local TitleBar = require("ui/widget/titlebar")
+local UIManager = require("ui/uimanager")
+local VerticalGroup = require("ui/widget/verticalgroup")
+local VerticalSpan = require("ui/widget/verticalspan")
+local Screen = Device.screen
+local T = require("ffi/util").template
+
+-- Shared translations/number-formatting, shared chart/text color settings,
+-- and this view's own settings module (VS - lib/insights_settings.lua, every
+-- user-settable option this popup reads or writes), all loaded once by
+-- main.lua and passed in as this chunk's arguments (see main.lua's
+-- loadModule() call for this file).
+-- Shared modules, passed in as one named table by main.lua (see there).
+local deps = ...
+local Locale, Colors, Fonts, PopupUtil, VS, Cache, UI, Trend, Heatmap, BookList, Data, Manual, Achievements, AchievementsView, Prefs, Streak, Records =
+    deps.Locale, deps.Colors, deps.Fonts, deps.PopupUtil,
+    deps.VS, deps.Cache, deps.UI, deps.Trend, deps.Heatmap, deps.BookList,
+    deps.Data, deps.Manual, deps.Achievements, deps.AchievementsView, deps.Prefs, deps.Streak,
+    deps.Records
+
+-- true: today's bar in the weekly chart is black. false: all bars gray.
+local WEEKLY_CHART_HIGHLIGHT_TODAY = true
+
+-- Fill used behind a handful of section headers ("Last week", "Current
+-- streak"/"Best streak", the year header, "Achievements" when shown next
+-- to "Reading goal", and "Total read") to visually group them with the
+-- section above rather than reading as their own separate block. Backed by
+-- the user-configurable "Section header background color" (white by
+-- default, i.e. no visible fill) - see colors.lua. A function rather than
+-- a value computed once at load time, so it always reflects the current
+-- setting even if changed after this module was first loaded.
+local function HEADER_BG() return Colors.headerBg() end
+
+-- Value-based (not reference-based) equality for the small stat tables
+-- returned by the getters below. Needed because a per-minute cache refresh
+-- allocates a brand new result table every time it recomputes, even when
+-- the actual numbers haven't changed (e.g. no reading happened in the last
+-- minute) - a plain "==" would treat that as "changed" and force a needless
+-- UI rebuild + e-ink redraw on almost every popup open.
+local function valuesEqual(a, b)
+    if a == b then return true end
+    if type(a) ~= "table" or type(b) ~= "table" then return false end
+    for k, v in pairs(a) do
+        if not valuesEqual(v, b[k]) then return false end
+    end
+    for k in pairs(b) do
+        if a[k] == nil then return false end
+    end
+    return true
+end
+
+-- Localisation and number formatting now live in the shared locale.lua module
+-- (required by main.lua and handed to this view as `Locale`), so both this
+-- popup and the reading-stats popup translate from the same locale/<lang>.po
+-- files instead of each keeping its own copy.
+local _            = Locale._
+local N_           = Locale.N_
+local getLangBase  = Locale.getLangBase
+local formatNumber = Locale.formatNumber
+local formatCount  = Locale.formatCount
+
+-- Format a YYYY-MM-DD string in the configured date format (Settings ▸
+-- Advanced settings ▸ Date & time ▸ "Date format" - see
+-- Locale.formatDate).
+-- no_trailing_dot: ignored (kept for compatibility); every date keeps its
+-- final dot, also the first date of a range.
+local function formatDateForDisplay(date_str, no_trailing_dot)
+    if not date_str then return "?" end
+    return Locale.formatDate(date_str, no_trailing_dot)
+end
+
+local MONTH_NAMES_SHORT = {
+    _("Jan"), _("Feb"), _("Mar"), _("Apr"), _("May"), _("Jun"),
+    _("Jul"), _("Aug"), _("Sep"), _("Oct"), _("Nov"), _("Dec"),
+}
+-- Hungarian month abbreviations for the monthly bar chart only: lower case
+-- ("jan.", "febr.", ...), the way they are normally written in running
+-- text. A lookup table rather than string.lower(), which can't lower-case
+-- accented capitals like "Á". Everywhere else the shared, capitalised
+-- _("Jan") ... _("Dec") strings stay as they were.
+local MONTH_NAMES_SHORT_HU_LC = {
+    "jan.", "febr.", "márc.", "ápr.", "máj.", "jún.",
+    "júl.", "aug.", "szept.", "okt.", "nov.", "dec.",
+}
+local ReadingInsightsPopup
+
+-- Format seconds as a clock-style duration for book list display, honouring
+-- KOReader's global "duration_format" setting (classic "1:30:10", modern
+-- "1h30'10\"", ...) - see Locale.formatDuration() in locale.lua for details.
+local function formatHHMMSS(seconds)
+    return Locale.formatDuration(seconds, false)
+end
+
+-- Splits a formatted duration into a bold "value" and a plain "unit" for
+-- the value/label row layout used throughout this popup (bold number +
+-- plain description, e.g. "7.3" + "days reading time"). Normally the
+-- number is just the clock string and unit is exactly `base_label`
+-- unchanged. But when "Show long durations (24h+) as days" is on and the
+-- duration crosses a day, Locale.formatDurationParts() returns a trailing
+-- "day"/"nap" word that must NOT be bold - so it's merged into the plain
+-- `unit` ahead of the row's usual label instead of staying glued to the
+-- bold number.
+local function splitDurationValueUnit(seconds, base_label)
+    local parts = Locale.formatDurationParts(seconds, true)
+    local unit = base_label or ""
+    if parts.unit ~= "" then
+        unit = (unit ~= "" and (parts.unit .. " " .. unit)) or parts.unit
+    end
+    return parts.value, unit
+end
+
+-- Font faces for this popup's four text roles, sourced from the shared
+-- Fonts settings module (see fonts.lua) so they're user-configurable via
+-- the "Fonts" Tools-menu entry, the same way Colors.* works for colors.
+-- Fonts.getFace() already caches per-role, so this is cheap to call again
+-- on every popup (re)build - which is what keeps a just-changed font
+-- setting picked up immediately, without needing our own extra cache.
+local function buildSerifFonts()
+    return {
+        section = Fonts.getFace("insights_section"),
+        value   = Fonts.getFace("insights_value"),
+        label   = Fonts.getFace("insights_label"),
+        small   = Fonts.getFace("insights_small"),
+    }
+end
+
+local _cached_layout = nil
+
+-- Deliberately NOT cached at this module level (unlike getCachedLayout()
+-- below): fonts are user-configurable via the Fonts menu, and
+-- Fonts.getFace() already caches per-role internally, so rebuilding this
+-- small table on every popup (re)build is cheap and guarantees a
+-- just-changed font setting is picked up on the very next open, with no
+-- stale fonts left over from before the change.
+local function getCachedFonts()
+    return buildSerifFonts()
+end
+
+-- Rebuilt whenever the screen width changes - not just on first use - so a
+-- rotation between two openings of the popup (or, on devices that support
+-- it, while it's open) is picked up instead of serving a stale portrait/
+-- landscape layout.
+local function getCachedLayout()
+    local screen_w = Screen:getWidth()
+    if not _cached_layout or _cached_layout.full_width ~= screen_w then
+        _cached_layout = UI.buildLayout(screen_w, Size.padding.large, Screen:scaleBySize(20))
+    end
+    return _cached_layout
+end
+
+-- Landscape vs. portrait, used to switch a couple of sections (the "Last
+-- week" figures, the monthly chart) between a layout tuned for a narrow
+-- portrait popup and one that makes use of the extra horizontal room in
+-- landscape. Shared with the calendar popups - see uikit.lua.
+local isLandscapeScreen = UI.isLandscapeScreen
+
+local function buildValueLine(font_value, font_label, col_width, value, unit)
+    if value == "" then
+        return TextBoxWidget:new{
+            text      = unit,
+            face      = font_label,
+            fgcolor   = Colors.label(),
+            width     = col_width,
+            alignment = "left",
+        }
+    end
+
+    local value_widget = TextWidget:new{ text = value, face = font_value, fgcolor = Colors.value() }
+    local value_width = value_widget:getSize().w
+    local text_desc_width = col_width - value_width - Size.padding.large
+    return HorizontalGroup:new{
+        align = "center",
+        value_widget,
+        HorizontalSpan:new{ width = Size.padding.large },
+        TextBoxWidget:new{
+            text      = unit,
+            face      = font_label,
+            fgcolor   = Colors.label(),
+            width     = text_desc_width,
+            alignment = "left",
+        },
+    }
+end
+
+local function tappableCell(widget, col_width, callback)
+    local cell = InputContainer:new{
+        dimen = Geom:new{ x = 0, y = 0, w = col_width, h = widget:getSize().h },
+        widget,
+    }
+    cell.ges_events = {
+        Tap = { GestureRange:new{ ges = "tap", range = cell.dimen } },
+    }
+    function cell:onTap()
+        callback()
+        return true
+    end
+    return cell
+end
+
+-- Same as UI.buildSectionHeader, but insets the returned widget (including
+-- its background) so its left/right edges land exactly where the section's
+-- divider lines do. buildSectionHeader on its own spans layout.full_width
+-- with the horizontal inset baked in as *internal* left/right padding, so a
+-- plain white background bleeding out to the screen edges is invisible -
+-- but a colored one (HEADER_BG) visibly overshoots the lines above/below
+-- it, which is what this wrapper avoids.
+local function buildAlignedSectionHeader(font_section, text, layout, background)
+    return UI.padded(layout.padding_h,
+        UI.buildSectionHeader(font_section, text, layout.content_width, 0, background))
+end
+
+local function buildYearHeader(popup_self, font_section, font_label, layout, year_range, selected_year)
+    local prev_available = selected_year > year_range.min_year
+    local next_available = selected_year < year_range.max_year
+
+    local inner_pad = Size.padding.default
+    local gap       = Size.padding.small
+
+    -- The previous/next year on either side use the plain "label" face
+    -- (like the "pages read" text below), so only the centre year - in the
+    -- bold "section" face - stands out as the selected one.
+    local sample_arrow = TextWidget:new{ text = "\xe2\x80\xb9", face = font_label }
+    local arrow_w = sample_arrow:getSize().w
+    sample_arrow:free()
+
+    local sample_yr = TextWidget:new{ text = tostring(selected_year - 1), face = font_label }
+    local yr_side_w = sample_yr:getSize().w
+    sample_yr:free()
+
+    local slot_w = arrow_w + gap + yr_side_w + inner_pad
+
+    local year_label = TextWidget:new{
+        text = tostring(selected_year),
+        face = font_section,
+        fgcolor = Colors.section(),
+    }
+    -- Year navigation is done via swipe on the whole popup (see
+    -- onSwipe/_goToYear) and by tapping the previous/next year slot on either
+    -- side of the centre year (the InputContainer wrappers below). The reading
+    -- heatmap opens from the "Total read" header instead of from tapping the
+    -- year (see showReadingHeatmap and buildInsightsSections).
+
+    local function makeSlot(yr, arrow_glyph, left, visible, on_tap)
+        if not visible then
+            return HorizontalSpan:new{ width = slot_w }, slot_w
+        end
+
+        local arrow_tw = TextWidget:new{
+            text    = arrow_glyph,
+            face    = font_label,
+            fgcolor = Colors.label(),
+        }
+        local yr_tw = TextWidget:new{
+            text    = tostring(yr),
+            face    = font_label,
+            fgcolor = Colors.label(),
+        }
+
+        local parts
+        if left then
+            parts = HorizontalGroup:new{
+                align = "center",
+                arrow_tw,
+                HorizontalSpan:new{ width = gap },
+                yr_tw,
+                HorizontalSpan:new{ width = inner_pad },
+            }
+        else
+            parts = HorizontalGroup:new{
+                align = "center",
+                HorizontalSpan:new{ width = inner_pad },
+                yr_tw,
+                HorizontalSpan:new{ width = gap },
+                arrow_tw,
+            }
+        end
+
+        -- Tapping the slot navigates to that year, same as the swipe.
+        local tappable = InputContainer:new{
+            dimen = Geom:new{ x = 0, y = 0, w = parts:getSize().w, h = parts:getSize().h },
+            parts,
+        }
+        tappable.ges_events = {
+            Tap = { GestureRange:new{ ges = "tap", range = tappable.dimen } },
+        }
+        function tappable:onTap()
+            on_tap()
+            return true
+        end
+        return tappable, slot_w
+    end
+
+    local left_slot,  left_w  = makeSlot(selected_year - 1, "\xe2\x80\xb9", true,  prev_available,
+        function() popup_self:onGoToPrevYear() end)
+    local right_slot, right_w = makeSlot(selected_year + 1, "\xe2\x80\xba", false, next_available,
+        function() popup_self:onGoToNextYear() end)
+
+    local year_w    = year_label:getSize().w
+    local remaining = layout.content_width - left_w - right_w - year_w
+    if remaining < 0 then remaining = 0 end
+    local side_l = math.floor(remaining / 2)
+    local side_r = remaining - side_l
+
+    local header_content = HorizontalGroup:new{
+        align = "center",
+        left_slot,
+        HorizontalSpan:new{ width = side_l },
+        year_label,
+        HorizontalSpan:new{ width = side_r },
+        right_slot,
+    }
+
+    -- padding_left/right were layout.padding_h here (baked into the
+    -- background-painted area, so the background bled out to the screen
+    -- edge). Moved to an external UI.padded wrap at the call site instead,
+    -- so the background aligns with the section's divider lines like every
+    -- other header background does.
+    return FrameContainer:new{
+        background     = HEADER_BG(),
+        bordersize     = 0,
+        padding_top    = Size.padding.small,
+        padding_bottom = Size.padding.small,
+        padding_left   = 0,
+        padding_right  = 0,
+        header_content,
+    }
+end
+
+-- Builds the reading-goal section header text, e.g. "Reading goal"
+-- (en) / "Olvasási cél" (hu). Deliberately year-agnostic: the section
+-- already shows and lets you navigate the selected year via swipe (like the
+-- yearly/monthly sections above it), so repeating it in the header itself
+-- (e.g. "2026-os olvasási cél") was redundant and needed a
+-- vowel-harmony-dependent Hungarian suffix ("-os/-es/...") that had to be
+-- recomputed per year.
+local function buildGoalYearLabel(year)
+    return _("Reading goal")
+end
+
+-- Title for the goal-edit popup (the SpinWidget opened by long-pressing the
+-- goal value - see editReadingGoal below), e.g. "2026 - reading goal" (en) /
+-- "2026 - olvasási cél" (hu). Unlike buildGoalYearLabel above, this one DOES
+-- include the year: the section header can stay year-agnostic because the
+-- section it titles is always on screen right below it, but this dialog is
+-- a separate popup on top of everything else, so the year needs to be
+-- spelled out here for it to be clear which year is being edited.
+local function buildGoalEditTitle(year)
+    return T(_("%1 - reading goal"), tostring(year))
+end
+
+local function buildYearlyRow(popup_self, yearly_stats, fonts, layout)
+    local left_value = ""
+    local left_unit  = ""
+    if popup_self.mode == VS.INSIGHTS_MODE_HOURS then
+        local yr_secs = yearly_stats.duration or 0
+        left_value, left_unit = splitDurationValueUnit(yr_secs, _("reading time"))
+    elseif popup_self.mode == VS.INSIGHTS_MODE_BOOKS then
+        left_value = formatCount(yearly_stats.books_started)
+        left_unit  = N_("book read", "books read", yearly_stats.books_started)
+    else
+        left_value = formatCount(yearly_stats.days)
+        left_unit  = N_("day read", "days read", yearly_stats.days)
+    end
+    local left_line = buildValueLine(
+        fonts.value, fonts.label, layout.col_width, left_value, left_unit)
+    local right_value, right_unit
+    if popup_self.mode == VS.INSIGHTS_MODE_DAYS then
+        local selected_year = popup_self.selected_year or tonumber(os.date("%Y"))
+        local current_year  = tonumber(os.date("%Y"))
+        local days_in_year
+        if selected_year == current_year then
+            days_in_year = tonumber(os.date("%j"))
+        else
+            local is_leap = (selected_year % 4 == 0 and selected_year % 100 ~= 0)
+                         or (selected_year % 400 == 0)
+            days_in_year = is_leap and 366 or 365
+        end
+        local pct = (days_in_year > 0)
+            and math.floor((yearly_stats.days / days_in_year) * 100 + 0.5)
+            or 0
+        right_value = pct .. "%"
+        right_unit  = _("of days read")
+    elseif popup_self.mode == VS.INSIGHTS_MODE_BOOKS then
+        local avg_days = yearly_stats.avg_days_per_book or 0
+        right_value = formatCount(avg_days)
+        right_unit  = N_("day/book avg", "days/book avg", avg_days)
+    else
+        right_value = formatCount(yearly_stats.pages)
+        right_unit  = N_("page read", "pages read", yearly_stats.pages)
+    end
+    local pages_val = buildValueLine(
+        fonts.value, fonts.label, layout.col_width, right_value, right_unit)
+
+    local selected_year_for_tap = popup_self.selected_year
+
+    local left_cell = InputContainer:new{
+        dimen = Geom:new{ x = 0, y = 0, w = layout.col_width, h = left_line:getSize().h },
+        left_line,
+    }
+    left_cell.ges_events = {
+        Tap = { GestureRange:new{ ges = "tap", range = left_cell.dimen } },
+    }
+    function left_cell:onTap()
+        popup_self:showBooksForYear(selected_year_for_tap)
+        return true
+    end
+
+    local right_cell = InputContainer:new{
+        dimen = Geom:new{ x = 0, y = 0, w = layout.col_width, h = pages_val:getSize().h },
+        pages_val,
+    }
+    right_cell.ges_events = {
+        Tap = { GestureRange:new{ ges = "tap", range = right_cell.dimen } },
+    }
+    function right_cell:onTap()
+        popup_self:showBooksForYear(selected_year_for_tap)
+        return true
+    end
+
+    local yearly_row = UI.buildTwoColRow(left_cell, right_cell, layout)
+
+    return VerticalGroup:new{
+        align = "left",
+        FrameContainer:new{
+            bordersize = 0,
+            padding    = 0,
+            UI.padded(layout.padding_h, yearly_row),
+        },
+    }
+end
+
+local function buildMonthlyChart(popup_self, monthly_data, layout, fonts)
+    if #monthly_data == 0 then return nil end
+
+    local value_key = (popup_self.mode == VS.INSIGHTS_MODE_HOURS and "hours")
+        or (popup_self.mode == VS.INSIGHTS_MODE_BOOKS and "book_count")
+        or "days"
+    local max_value = 1
+    for _, m in ipairs(monthly_data) do
+        local v = tonumber(m[value_key]) or 0
+        if v > max_value then max_value = v end
+    end
+
+    local chart_width  = layout.content_width
+    VS.Opt.built_monthly = true
+    local bar_height   = tonumber(Screen:scaleBySize(VS.Opt.monthlyBarHeight()))
+    -- Portrait: two rows of up to 6 months. Landscape: the popup is wide
+    -- enough to fit all 12 months on one row, so the year reads as a
+    -- single strip instead of two stacked ones.
+    local months_per_row = isLandscapeScreen() and 12 or 6
+    local bar_width    = math.floor(chart_width / months_per_row) - tonumber(Screen:scaleBySize(8))
+    local bar_gap      = math.floor((chart_width - bar_width * months_per_row) / (months_per_row - 1))
+    local font_small   = fonts.small
+
+    local sample_label = TextWidget:new{ text = "0", face = font_small }
+    local label_height = sample_label:getSize().h
+    sample_label:free()
+
+    local current_year  = tonumber(os.date("%Y"))
+    local current_month = os.date("%Y-%m")
+
+    local function createBarRow(data_slice)
+        local bars_row        = HorizontalGroup:new{ align = "bottom" }
+        local month_labels_row = HorizontalGroup:new{ align = "top" }
+        local baseline_h      = Size.line.medium
+        local total_bar_height = bar_height + label_height
+
+        for i, m in ipairs(data_slice) do
+            local value = tonumber(m[value_key]) or 0
+            local ratio = max_value > 0 and (value / max_value) or 0
+            local bar_h = math.floor(ratio * bar_height + 0.5)
+            if bar_h == 0 and value > 0 then bar_h = 1 end
+
+            local is_current = (popup_self.selected_year == current_year) and (m.month == current_month)
+            local bar_color  = is_current and Colors.activeBar() or Colors.inactiveBar()
+
+            local bar_label_str
+            if popup_self.mode == VS.INSIGHTS_MODE_HOURS then
+                local mo_secs = tonumber(m.seconds) or math.floor((tonumber(m.hours) or 0) * 3600 + 0.5)
+                bar_label_str = Locale.formatDuration(mo_secs, true)
+            else
+                bar_label_str = formatNumber(value)
+            end            local value_label   = TextWidget:new{ text = bar_label_str, face = font_small, fgcolor = Colors.small() }
+            local centered_label = CenterContainer:new{
+                dimen  = Geom:new{ w = bar_width, h = label_height },
+                value_label,
+            }
+
+            local bar_column = VerticalGroup:new{ align = "center" }
+            table.insert(bar_column, centered_label)
+            if bar_h > 0 then
+                table.insert(bar_column, Colors.newBar(bar_width, bar_h, bar_color))
+            end
+            table.insert(bar_column, Colors.newBar(bar_width, baseline_h, bar_color))
+
+            local bar_container = BottomContainer:new{
+                dimen = Geom:new{ w = bar_width, h = total_bar_height },
+                bar_column,
+            }
+
+            local tappable_bar = InputContainer:new{
+                dimen = Geom:new{ x = 0, y = 0, w = bar_width, h = total_bar_height },
+                bar_container,
+            }
+            local month_data       = m
+            local month_year_label = m.label_full .. " " .. popup_self.selected_year
+            if getLangBase() == "hu" then
+                -- Hungarian: "2026. január" (year first, lower-case month),
+                -- matching the calendar headers.
+                month_year_label = tostring(popup_self.selected_year) .. ". " .. m.label_full
+            end
+            tappable_bar.ges_events = {
+                Tap  = { GestureRange:new{ ges = "tap",  range = tappable_bar.dimen } },
+            }
+            function tappable_bar:onTap()
+                popup_self:showBooksForMonth(month_data.month, month_year_label)
+                return true
+            end
+            if is_current then
+                popup_self._current_month_bar_widget = tappable_bar
+            end
+
+            table.insert(bars_row, tappable_bar)
+
+            local month_label_text = m.label
+            if getLangBase() == "hu" then
+                local mn = tonumber(tostring(m.month):match("%-(%d%d)$"))
+                month_label_text = MONTH_NAMES_SHORT_HU_LC[mn] or m.label
+            end
+            local month_label_widget = TextWidget:new{ text = month_label_text, face = font_small, fgcolor = Colors.small() }
+            table.insert(month_labels_row, CenterContainer:new{
+                dimen = Geom:new{ w = bar_width, h = month_label_widget:getSize().h },
+                month_label_widget,
+            })
+
+            if i < #data_slice then
+                table.insert(bars_row,         HorizontalSpan:new{ width = bar_gap })
+                table.insert(month_labels_row, HorizontalSpan:new{ width = bar_gap })
+            end
+        end
+
+        return VerticalGroup:new{
+            align = "center",
+            bars_row,
+            VerticalSpan:new{ height = Size.padding.small },
+            month_labels_row,
+        }
+    end
+
+    local chart     = VerticalGroup:new{ align = "center" }
+    local row_index = 0
+    for i = 1, #monthly_data, months_per_row do
+        local row_data = {}
+        for j = i, math.min(i + months_per_row - 1, #monthly_data) do
+            table.insert(row_data, monthly_data[j])
+        end
+        if #row_data > 0 then
+            if row_index > 0 then
+                table.insert(chart, VerticalSpan:new{ height = Size.padding.default })
+            end
+            table.insert(chart, createBarRow(row_data))
+            row_index = row_index + 1
+        end
+    end
+
+    return chart
+end
+
+-- Any tap / swipe / key dismisses; onShow/onCloseWidget mark the popup box
+-- region dirty. All five come from the shared helper (see popuputil.lua).
+PopupUtil.makeDismissable(Trend.Popup, function(self) return self.box_content.dimen end)
+
+-- Weekly bar chart: 7 bars, index 1 = today, index 7 = 6 days ago. Which end
+-- of the row today is drawn at follows the "Last week chapter bar order"
+-- setting (leftmost by default); the data index stays the same either way.
+-- Labels: "Today", "Yesterday", then weekday abbreviations.
+local function buildWeeklyChart(popup_self, daily_data, layout, fonts, mode)
+    if not daily_data or #daily_data == 0 then return nil end
+    mode = VS.normalizeWeeklyChartMode(mode)
+    local show_pages = (mode == VS.WEEKLY_CHART_MODE_PAGES)
+
+    -- Pad to exactly 7 entries.
+    while #daily_data < 7 do
+        table.insert(daily_data, { hours = 0, seconds = 0, pages = 0, label = "" })
+    end
+
+    local chart_width  = layout.content_width
+
+    VS.Opt.built_weekly = true
+    local bar_height   = tonumber(Screen:scaleBySize(VS.Opt.weeklyBarHeight()))
+    local num_bars     = 7
+    local bar_width    = math.floor(chart_width / num_bars) - tonumber(Screen:scaleBySize(6))
+    local bar_gap      = math.floor((chart_width - bar_width * num_bars) / (num_bars - 1))
+    local font_small   = fonts.small
+
+    local sample_label = TextWidget:new{ text = "0", face = font_small }
+    local label_height = sample_label:getSize().h
+    sample_label:free()
+
+    local max_value = 0
+    for _, d in ipairs(daily_data) do
+        local v = show_pages and (tonumber(d.pages) or 0) or (tonumber(d.seconds) or 0)
+        if v > max_value then max_value = v end
+    end
+    if max_value < 0.1 then max_value = 1 end  -- avoid division by zero
+
+    local bars_row        = HorizontalGroup:new{ align = "bottom" }
+    local day_labels_row  = HorizontalGroup:new{ align = "top" }
+    local baseline_h      = Size.line.medium
+    local total_bar_height = bar_height + label_height
+
+    -- pos = where the bar is drawn (1 = leftmost), i = which day it holds
+    -- (1 = today). They are the same unless today is drawn on the right.
+    local today_last = (VS.readWeeklyBarOrderSetting() == VS.WEEKLY_BAR_ORDER_TODAY_LAST)
+
+    for pos = 1, num_bars do
+        local i = today_last and (num_bars + 1 - pos) or pos
+        local d = daily_data[i]
+        local value = show_pages and (tonumber(d.pages) or 0) or (tonumber(d.seconds) or 0)
+        local ratio = value / max_value
+        local bar_h = math.floor(ratio * bar_height + 0.5)
+        if bar_h == 0 and value > 0 then bar_h = 1 end
+
+        local bar_color = (WEEKLY_CHART_HIGHLIGHT_TODAY and i == 1) and Colors.activeBar() or Colors.inactiveBar()
+
+        local val_str
+        if show_pages then
+            local pages = math.floor((tonumber(d.pages) or 0) + 0.5)
+            val_str = string.format(_("%d p"), pages)
+        else
+            local secs = tonumber(d.seconds) or 0
+            val_str = Locale.formatDuration(secs, true)
+        end
+        local value_label   = TextWidget:new{ text = val_str, face = font_small, fgcolor = Colors.small() }
+        local centered_label = CenterContainer:new{
+            dimen  = Geom:new{ w = bar_width, h = label_height },
+            value_label,
+        }
+
+        local bar_column = VerticalGroup:new{ align = "center" }
+        table.insert(bar_column, centered_label)
+        if bar_h > 0 then
+            table.insert(bar_column, Colors.newBar(bar_width, bar_h, bar_color))
+        end
+        table.insert(bar_column, Colors.newBar(bar_width, baseline_h, bar_color))
+
+        local bar_container = BottomContainer:new{
+            dimen = Geom:new{ w = bar_width, h = total_bar_height },
+            bar_column,
+        }
+
+        if i == 1 then
+            local tappable_bar = InputContainer:new{
+                dimen = Geom:new{ x = 0, y = 0, w = bar_width, h = total_bar_height },
+                bar_container,
+            }
+            tappable_bar.ges_events = {
+                Tap = { GestureRange:new{ ges = "tap", range = tappable_bar.dimen } },
+            }
+            function tappable_bar:onTap()
+                popup_self:openTodayTimeline()
+                return true
+            end
+            table.insert(bars_row, tappable_bar)
+        else
+            table.insert(bars_row, bar_container)
+        end
+
+        local day_label_widget = TextWidget:new{ text = d.label, face = font_small, fgcolor = Colors.small() }
+        table.insert(day_labels_row, CenterContainer:new{
+            dimen = Geom:new{ w = bar_width, h = day_label_widget:getSize().h },
+            day_label_widget,
+        })
+
+        if pos < num_bars then
+            table.insert(bars_row,       HorizontalSpan:new{ width = bar_gap })
+            table.insert(day_labels_row, HorizontalSpan:new{ width = bar_gap })
+        end
+    end
+
+    return VerticalGroup:new{
+        align = "center",
+        bars_row,
+        VerticalSpan:new{ height = Size.padding.small },
+        day_labels_row,
+    }
+end
+
+-- A year strictly before the current calendar year: its reading is history
+-- and won't change, so its year-specific data can be frozen in the
+-- completed-year cache and served without ever re-querying (see
+-- Cache._completed_year and _fetchYearSpecific/_primeYearSpecific below).
+local function isCompletedYear(year)
+    return year ~= nil and year < tonumber(os.date("%Y"))
+end
+
+local function buildInsightsSections(popup_self, streaks, yearly_stats, year_range, monthly_data, all_time_stats, last_week_stats, last_week_daily, fonts, layout, goal_finished_count)
+    local sections = VerticalGroup:new{ align = "left" }
+
+    do
+        local lw = last_week_stats or { avg_seconds = 0, avg_pages = 0 }
+        local has_week = lw.avg_seconds > 0 or lw.avg_pages > 0
+        if has_week then
+
+            local avg_secs = lw.avg_seconds or 0
+            local week_time_val, week_time_unit_full = splitDurationValueUnit(avg_secs, _("read time avg/day"))
+
+            local avg_pages_rounded
+            if lw.avg_pages >= 10 then
+                avg_pages_rounded = math.floor(lw.avg_pages + 0.5)
+            else
+                avg_pages_rounded = math.floor(lw.avg_pages * 10 + 0.5) / 10
+            end
+            local week_pages_val  = formatNumber(avg_pages_rounded, avg_pages_rounded ~= math.floor(avg_pages_rounded) and 1 or 0)
+            local pages_unit_base = N_("page read", "pages read", avg_pages_rounded)
+            local avg_day_str = _("avg/day")
+            local week_pages_unit
+            if getLangBase() == "hu" then
+                week_pages_unit = avg_day_str
+            else
+                week_pages_unit = pages_unit_base .. " " .. avg_day_str
+            end
+
+            local total_secs = (lw.avg_seconds or 0) * 7
+            local total_time_val, total_time_unit = splitDurationValueUnit(total_secs, _("reading time"))
+
+            local total_pages_raw = math.floor((lw.avg_pages or 0) * 7 + 0.5)
+            local total_pages_val = formatCount(total_pages_raw)
+            local total_pages_unit = N_("page read", "pages read", total_pages_raw)
+
+            -- Portrait: two 2-column rows (total above, daily average
+            -- below). Landscape: the popup is wide enough to lay all four
+            -- values out on a single row instead - reading time, reading
+            -- time per day, pages read, pages read per day.
+            local last_week_rows
+            if isLandscapeScreen() then
+                local four_row = UI.buildFourColRow(
+                    tappableCell(
+                        buildValueLine(fonts.value, fonts.label, layout.col_width_4, total_time_val, total_time_unit),
+                        layout.col_width_4, function() popup_self:showWeeklyTrendPopup("time_total") end),
+                    tappableCell(
+                        buildValueLine(fonts.value, fonts.label, layout.col_width_4, week_time_val,   week_time_unit_full),
+                        layout.col_width_4, function() popup_self:showWeeklyTrendPopup("time_avg") end),
+                    tappableCell(
+                        buildValueLine(fonts.value, fonts.label, layout.col_width_4, total_pages_val, total_pages_unit),
+                        layout.col_width_4, function() popup_self:showWeeklyTrendPopup("pages_total") end),
+                    tappableCell(
+                        buildValueLine(fonts.value, fonts.label, layout.col_width_4, week_pages_val,  week_pages_unit),
+                        layout.col_width_4, function() popup_self:showWeeklyTrendPopup("pages_avg") end),
+                    layout)
+                last_week_rows = { four_row }
+            else
+                local week_row = UI.buildTwoColRow(
+                    tappableCell(
+                        buildValueLine(fonts.value, fonts.label, layout.col_width, week_time_val,   week_time_unit_full),
+                        layout.col_width, function() popup_self:showWeeklyTrendPopup("time_avg") end),
+                    tappableCell(
+                        buildValueLine(fonts.value, fonts.label, layout.col_width, week_pages_val,  week_pages_unit),
+                        layout.col_width, function() popup_self:showWeeklyTrendPopup("pages_avg") end),
+                    layout)
+
+                local total_row = UI.buildTwoColRow(
+                    tappableCell(
+                        buildValueLine(fonts.value, fonts.label, layout.col_width, total_time_val, total_time_unit),
+                        layout.col_width, function() popup_self:showWeeklyTrendPopup("time_total") end),
+                    tappableCell(
+                        buildValueLine(fonts.value, fonts.label, layout.col_width, total_pages_val, total_pages_unit),
+                        layout.col_width, function() popup_self:showWeeklyTrendPopup("pages_total") end),
+                    layout)
+                last_week_rows = { total_row, week_row }
+            end
+
+            local weekly_chart_mode = VS.normalizeWeeklyChartMode(popup_self.weekly_chart_mode)
+            local weekly_chart = buildWeeklyChart(popup_self, last_week_daily, layout, fonts, weekly_chart_mode)
+            local last_week_content = VerticalGroup:new{ align = "left" }
+            for idx, row in ipairs(last_week_rows) do
+                if idx > 1 then
+                    table.insert(last_week_content, VerticalSpan:new{ height = Size.padding.default })
+                end
+                table.insert(last_week_content, UI.padded(layout.padding_h, row))
+            end
+            -- Thin divider under the avg time/day - avg pages/day row, so it
+            -- reads as visually separated from the daily bar chart below it
+            -- (mirrors the thin divider used under the yearly figures,
+            -- above the monthly chart).
+            table.insert(last_week_content, VerticalSpan:new{ height = Size.padding.default })
+            table.insert(last_week_content, UI.padded(layout.padding_h,
+                Colors.newBar(layout.content_width, Size.line.thin, Colors.separator())))
+            if weekly_chart then
+                table.insert(last_week_content, VerticalSpan:new{ height = Size.padding.default })
+                table.insert(last_week_content, UI.padded(layout.padding_h, weekly_chart))
+            end
+
+            -- Tapping the header toggles the chart above between reading
+            -- time and pages read per day (see toggleWeeklyChartMode()).
+            local last_week_header = buildAlignedSectionHeader(fonts.section, _("Last week"), layout, HEADER_BG())
+            local tappable_last_week_header = InputContainer:new{
+                dimen = Geom:new{ x = 0, y = 0, w = last_week_header:getSize().w, h = last_week_header:getSize().h },
+                last_week_header,
+            }
+            tappable_last_week_header.ges_events = {
+                Tap = { GestureRange:new{ ges = "tap", range = tappable_last_week_header.dimen } },
+            }
+            function tappable_last_week_header:onTap()
+                popup_self:toggleWeeklyChartMode()
+                return true
+            end
+
+            UI.addSectionWithRow(sections,
+                tappable_last_week_header,
+                last_week_content, layout, { pad_row = false })
+        end
+    end
+
+    local function streakDisplay(n, unit_label, empty_label)
+        if n < 2 then return "", empty_label end
+        return formatCount(n), unit_label(n)
+    end
+
+    -- Compact unit labels ("days"/"weeks" instead of "days in a row") so that
+    -- the days/weeks values fit side by side within a single Current/Best column.
+    local cd_val, cd_unit = streakDisplay(streaks.current_days,
+        function(n) return N_("day",  "days",  n) end, _("No streak"))
+    local cw_val, cw_unit = streakDisplay(streaks.current_weeks,
+        function(n) return N_("week", "weeks", n) end, _("No streak"))
+    local bd_val, bd_unit = streakDisplay(streaks.best_days,
+        function(n) return N_("day",  "days",  n) end, _("No streak"))
+    local bw_val, bw_unit = streakDisplay(streaks.best_weeks,
+        function(n) return N_("week", "weeks", n) end, _("No streak"))
+
+    -- Two-column streak header (tappable: shows date range for that streak).
+    local streak_header_left  = UI.buildSectionHeader(fonts.section, _("Current streak"), layout.col_width, 0, HEADER_BG())
+    local streak_header_right = UI.buildSectionHeader(fonts.section, _("Best streak"),    layout.col_width, 0, HEADER_BG())
+    local sep_h = streak_header_left:getSize().h
+
+    local tap_current_header = InputContainer:new{
+        dimen = Geom:new{ x=0, y=0, w=layout.col_width, h=streak_header_left:getSize().h },
+        streak_header_left,
+    }
+    tap_current_header.ges_events = { Tap = { GestureRange:new{ ges="tap", range=tap_current_header.dimen } } }
+    function tap_current_header:onTap()
+        Streak.show(streaks)
+        return true
+    end
+
+    local tap_best_header = InputContainer:new{
+        dimen = Geom:new{ x=0, y=0, w=layout.col_width, h=streak_header_right:getSize().h },
+        streak_header_right,
+    }
+    tap_best_header.ges_events = { Tap = { GestureRange:new{ ges="tap", range=tap_best_header.dimen } } }
+    function tap_best_header:onTap()
+        Streak.show(streaks)
+        return true
+    end
+
+    -- The HorizontalSpan that used to sit inside this FrameContainer (as
+    -- the left inset) is now the outer UI.padded wrap below instead, so the
+    -- gray background itself is inset to match the section's divider
+    -- lines, rather than bleeding out to the screen edge the way a plain
+    -- white background could get away with unnoticed.
+    local streak_combined_header = UI.padded(layout.padding_h, FrameContainer:new{
+        background = HEADER_BG(),
+        bordersize = 0,
+        padding    = 0,
+        HorizontalGroup:new{
+            align = "center",
+            UI.fixedCol(tap_current_header, layout.col_width),
+            UI.buildColumnSeparator(layout.column_gap, sep_h),
+            UI.fixedCol(tap_best_header,    layout.col_width),
+        },
+    })
+
+    -- Single data row: each Current/Best column is split into a days sub-cell
+    -- and a weeks sub-cell (tappable, each shows its own date range), giving
+    -- a 2x2 grid overall: [Current | Best] header, [days|weeks  days|weeks] data.
+    local inner_gap        = math.floor(layout.column_gap / 2)
+    local half_col_width   = math.floor((layout.col_width - inner_gap) / 2)
+
+    local cd_line = buildValueLine(fonts.value, fonts.label, half_col_width, cd_val, cd_unit)
+    local cw_line = buildValueLine(fonts.value, fonts.label, half_col_width, cw_val, cw_unit)
+    local bd_line = buildValueLine(fonts.value, fonts.label, half_col_width, bd_val, bd_unit)
+    local bw_line = buildValueLine(fonts.value, fonts.label, half_col_width, bw_val, bw_unit)
+
+    local tap_cd = InputContainer:new{
+        dimen = Geom:new{ x=0, y=0, w=half_col_width, h=cd_line:getSize().h }, cd_line,
+    }
+    tap_cd.ges_events = { Tap = { GestureRange:new{ ges="tap", range=tap_cd.dimen } } }
+    function tap_cd:onTap() Streak.show(streaks) return true end
+
+    local tap_cw = InputContainer:new{
+        dimen = Geom:new{ x=0, y=0, w=half_col_width, h=cw_line:getSize().h }, cw_line,
+    }
+    tap_cw.ges_events = { Tap = { GestureRange:new{ ges="tap", range=tap_cw.dimen } } }
+    function tap_cw:onTap() Streak.show(streaks) return true end
+
+    local tap_bd = InputContainer:new{
+        dimen = Geom:new{ x=0, y=0, w=half_col_width, h=bd_line:getSize().h }, bd_line,
+    }
+    tap_bd.ges_events = { Tap = { GestureRange:new{ ges="tap", range=tap_bd.dimen } } }
+    function tap_bd:onTap() Streak.show(streaks) return true end
+
+    local tap_bw = InputContainer:new{
+        dimen = Geom:new{ x=0, y=0, w=half_col_width, h=bw_line:getSize().h }, bw_line,
+    }
+    tap_bw.ges_events = { Tap = { GestureRange:new{ ges="tap", range=tap_bw.dimen } } }
+    function tap_bw:onTap() Streak.show(streaks) return true end
+
+    local current_cell = HorizontalGroup:new{
+        align = "center",
+        UI.fixedCol(tap_cd, half_col_width),
+        UI.buildColumnSeparator(inner_gap, tap_cd:getSize().h),
+        UI.fixedCol(tap_cw, half_col_width),
+    }
+    local best_cell = HorizontalGroup:new{
+        align = "center",
+        UI.fixedCol(tap_bd, half_col_width),
+        UI.buildColumnSeparator(inner_gap, tap_bd:getSize().h),
+        UI.fixedCol(tap_bw, half_col_width),
+    }
+
+    local streak_data_row = UI.buildTwoColRow(current_cell, best_cell, layout)
+
+    local streak_rows = VerticalGroup:new{
+        align = "left",
+        FrameContainer:new{
+            bordersize = 0,
+            padding    = 0,
+            UI.padded(layout.padding_h, streak_data_row),
+        },
+    }
+
+    UI.addSectionWithRow(sections,
+        streak_combined_header,
+        streak_rows, layout, { pad_row = false })
+
+    local year_header = UI.padded(layout.padding_h,
+        buildYearHeader(popup_self, fonts.section, fonts.label, layout, year_range, popup_self.selected_year))
+    local yearly_row  = buildYearlyRow(popup_self, yearly_stats, fonts, layout)
+
+    local chart = buildMonthlyChart(popup_self, monthly_data, layout, fonts)
+
+    UI.addSectionWithRow(sections, year_header, yearly_row, layout, { pad_row = false, no_bottom_line = not chart, bottom_line_thin = true })
+
+    if chart then
+        local chart_header_text = (popup_self.mode == VS.INSIGHTS_MODE_HOURS
+            and _("Time read per month"))
+            or (popup_self.mode == VS.INSIGHTS_MODE_BOOKS
+            and _("Books read per month"))
+            or _("Days read per month")
+        chart_header_text = chart_header_text
+        --.. " \xe2\x80\xba"
+        -- Styled like the label captions under a value (e.g. "pages read",
+        -- "reading time" - fonts.label/Colors.label()) rather than a bold
+        -- section title, and with no divider under it (no_top_line below),
+        -- so it reads as a lightweight caption for the chart rather than a
+        -- heavyweight section header.
+        local chart_header_text_widget = TextWidget:new{
+            text = chart_header_text, face = fonts.label, fgcolor = Colors.label(),
+        }
+        local chart_header = FrameContainer:new{
+            background     = Blitbuffer.COLOR_WHITE,
+            bordersize     = 0,
+            padding_top    = Size.padding.small,
+            padding_bottom = Size.padding.small,
+            padding_left   = Size.padding.large,
+            padding_right  = 0,
+            chart_header_text_widget,
+        }
+        local tappable_chart_header = InputContainer:new{
+            dimen = Geom:new{ x = 0, y = 0, w = chart_header:getSize().w, h = chart_header:getSize().h },
+            chart_header,
+        }
+        tappable_chart_header.ges_events = {
+            Tap  = { GestureRange:new{ ges = "tap",  range = tappable_chart_header.dimen } },
+        }
+        function tappable_chart_header:onTap()
+            popup_self:cycleInsightsMode()
+            return true
+        end
+        -- The divider below the chart depends on what comes right after it:
+        --   - GOAL_MODE_BOTH: the "Reading goal | Achievements" header/row
+        --     follows, with its own gray header background - keep the
+        --     regular thick line to separate it clearly.
+        --   - GOAL_MODE_GOAL: the goal row now follows with no header of
+        --     its own (see the goal-only branch below) - thin line, so
+        --     the row still reads as visually separated from the chart.
+        --   - GOAL_MODE_OFF: "Total read" follows instead (its own thin
+        --     top line included) - since nothing else sits between them,
+        --     use the regular thick line, same as any other section end.
+        -- no_top_line: no divider directly under the chart header - it now
+        -- reads as a plain caption for the chart rather than a section
+        -- title with its own separator line.
+        local goal_mode = VS.Opt.readGoalSectionMode()
+        UI.addSectionWithRow(sections, tappable_chart_header, chart, layout,
+            { add_divider = true, no_top_line = true,
+              no_bottom_line = false, bottom_line_thin = goal_mode == VS.Opt.GOAL_MODE_GOAL })
+    end
+
+    -- Long-press targets for the reading-goal section (its headers and
+    -- cells). Reset every build so onHold never tests a hold against the
+    -- coordinates a previous build's widgets occupied. Each entry is
+    -- { w = widget, fn = function }.
+    popup_self._goal_hold_targets = {}
+
+    if VS.Opt.readShowReadingGoal() then
+        local mode           = VS.Opt.readGoalSectionMode()
+        local goal_year      = popup_self.selected_year
+        local finished_count = goal_finished_count or 0
+        local goal_value     = VS.readReadingGoal(goal_year)
+
+        local function addHold(widget, fn)
+            table.insert(popup_self._goal_hold_targets, { w = widget, fn = fn })
+        end
+
+        -- Actions shared by the cells and their header labels, so a tap/hold
+        -- on the "Reading goal"/"Achievements" title behaves like the cell
+        -- under it.
+        local function openFinished()     popup_self:showFinishedBooksForYear(goal_year) end
+        local function openFinishedMenu() popup_self:showFinishedBooksMenu(goal_year) end
+        local function editGoal()         popup_self:editReadingGoal(goal_year) end
+        -- Shared with the hamburger menu - see
+        -- ReadingInsightsPopup:openAchievementsList() above.
+        local function openAchievements() popup_self:openAchievementsList() end
+
+        -- A value/label data cell (col_width wide) with a tap action.
+        local function dataCell(line, on_tap)
+            local cell = InputContainer:new{
+                dimen = Geom:new{ x = 0, y = 0, w = layout.col_width, h = line:getSize().h },
+                line,
+            }
+            cell.ges_events = { Tap = { GestureRange:new{ ges = "tap", range = cell.dimen } } }
+            cell.onTap = function() on_tap(); return true end
+            return cell
+        end
+
+        -- An interactive section-title cell, so the header label is tappable
+        -- like the cell below it. `width` defaults to one column.
+        local function headerCell(text, on_tap, width)
+            local tw = TextWidget:new{ text = text, face = fonts.section, fgcolor = Colors.section() }
+            local cell = InputContainer:new{
+                dimen = Geom:new{ x = 0, y = 0, w = width or layout.col_width, h = tw:getSize().h },
+                tw,
+            }
+            if on_tap then
+                cell.ges_events = { Tap = { GestureRange:new{ ges = "tap", range = cell.dimen } } }
+                cell.onTap = function() on_tap(); return true end
+            end
+            return cell
+        end
+
+        -- Same small top/bottom padding buildSectionHeader wraps its title
+        -- in, but baked into each column individually (instead of once for
+        -- the whole row), so one column can get its own background (used to
+        -- gray out only "Achievements", not "Reading goal" next to it -
+        -- see HEADER_BG above) while staying the same height as the other.
+        -- `extra_left_gap`, when given, adds that much blank space *inside*
+        -- the (possibly colored) frame before the widget - used to let a
+        -- colored column's background absorb the gap before it, so it
+        -- reaches right up to the column divider instead of stopping short
+        -- with a visible white sliver in between.
+        local function headerCol(widget, background, extra_left_gap)
+            local content = widget
+            if extra_left_gap then
+                content = HorizontalGroup:new{
+                    align = "center",
+                    HorizontalSpan:new{ width = extra_left_gap },
+                    widget,
+                }
+            end
+            return FrameContainer:new{
+                background     = background or Blitbuffer.COLOR_WHITE,
+                bordersize     = 0,
+                padding_top    = Size.padding.small,
+                padding_bottom = Size.padding.small,
+                padding_left   = 0,
+                padding_right  = 0,
+                content,
+            }
+        end
+
+        -- Two-column title row (goal_title | ach_title). Built by hand
+        -- rather than via UI.buildTwoColRow so the right column's
+        -- background - when given - can start right after the divider
+        -- line (covering what would otherwise be a plain gap), reaching
+        -- all the way to the line instead of floating short of it.
+        local function paddedTwoColHeader(left_widget, right_widget, right_bg)
+            local left_col  = UI.fixedCol(headerCol(left_widget), layout.col_width)
+            local row_h     = left_col:getSize().h
+            local separator = HorizontalGroup:new{
+                align = "center",
+                HorizontalSpan:new{ width = layout.column_gap },
+                Colors.newBar(Size.line.medium, row_h, Colors.separator()),
+            }
+            local right_col = UI.fixedCol(
+                headerCol(right_widget, right_bg, layout.column_gap),
+                layout.col_width + layout.column_gap, row_h)
+
+            return FrameContainer:new{
+                background = Blitbuffer.COLOR_WHITE,
+                bordersize = 0,
+                padding    = 0,
+                UI.padded(layout.padding_h,
+                    HorizontalGroup:new{ align = "center", left_col, separator, right_col }),
+            }
+        end
+
+        local function wrapRow(row)
+            return VerticalGroup:new{
+                align = "left",
+                FrameContainer:new{ bordersize = 0, padding = 0, UI.padded(layout.padding_h, row) },
+            }
+        end
+
+        if mode == VS.Opt.GOAL_MODE_GOAL then
+            -- Old two-cell view: finished-book count | this year's target.
+            local left_line = buildValueLine(fonts.value, fonts.label, layout.col_width,
+                formatCount(finished_count), N_("book finished", "books finished", finished_count))
+            local right_line = buildValueLine(fonts.value, fonts.label, layout.col_width,
+                formatCount(goal_value), N_("book to read", "books to read", goal_value))
+
+            local left_cell  = dataCell(left_line, openFinished)
+            addHold(left_cell, openFinishedMenu)
+            -- The target figure is informational only in this mode - with
+            -- no "Achievements" column next to it to label, tap/hold used
+            -- to open the goal-edit dialog, but that made it too easy to
+            -- trigger by accident while reading the count. Leave it a
+            -- plain, non-interactive cell; the goal can still be changed
+            -- from the settings menu.
+            local right_cell = right_line
+
+            -- Reading-goal-only mode drops the "Reading goal" header/title
+            -- row entirely - unlike the combined view below, there's no
+            -- "Achievements" column next to it to label, and tapping/
+            -- holding the finished-book cell still does what the header
+            -- used to (openFinished / openFinishedMenu), so nothing is
+            -- lost by removing the caption. No top divider of its own
+            -- either - the chart section's own (thin) bottom line, right
+            -- above, already separates it from the chart.
+            table.insert(sections, VerticalSpan:new{ height = Size.padding.default })
+            table.insert(sections, wrapRow(UI.buildTwoColRow(left_cell, right_cell, layout)))
+            table.insert(sections, VerticalSpan:new{ height = Size.padding.large })
+            table.insert(sections, UI.padded(layout.padding_h,
+                Colors.newBar(layout.content_width, Size.line.thick, Colors.separator())))
+        else
+            -- Combined view: "finished/target" figure + achievements count.
+            local left_value = formatCount(finished_count) .. "/" .. formatCount(goal_value)
+            local left_line  = buildValueLine(fonts.value, fonts.label, layout.col_width,
+                left_value, N_("book finished", "books finished", finished_count))
+
+            local earned_count = Achievements and Achievements.earnedCount() or 0
+            local ach_total    = Achievements and Achievements.totalCount() or 0
+            -- Trailing star = achievements earned since the list was last
+            -- opened (see Achievements.newCount); tapping opens & clears it.
+            local has_new      = Achievements and Achievements.newCount() > 0
+            local right_value  = formatCount(earned_count) .. "/" .. formatCount(ach_total)
+                                 .. (has_new and " ★" or "")
+            local right_line   = buildValueLine(fonts.value, fonts.label, layout.col_width,
+                right_value, _("earned"))
+
+            local left_cell  = dataCell(left_line, openFinished)
+            addHold(left_cell, openFinishedMenu)
+            local right_cell = dataCell(right_line, openAchievements)
+
+            -- Two-column header: "Reading goal" (behaves like the left cell)
+            -- and "Achievements" (opens the list, like the right cell).
+            local goal_title = headerCell(buildGoalYearLabel(goal_year), openFinished)
+            addHold(goal_title, openFinishedMenu)
+            local ach_title  = headerCell(_("Achievements"), openAchievements)
+
+            UI.addSectionWithRow(sections,
+                paddedTwoColHeader(goal_title, ach_title, HEADER_BG()),
+                wrapRow(UI.buildTwoColRow(left_cell, right_cell, layout)),
+                layout, { pad_row = false })
+        end
+    end -- if VS.Opt.readShowReadingGoal()
+
+    do
+        local all_hours = all_time_stats and all_time_stats.hours or 0
+        local all_pages = all_time_stats and all_time_stats.pages or 0
+
+        local all_secs_approx = (all_time_stats and all_time_stats.duration) or (all_hours * 3600)
+        local all_time_val, all_time_unit = splitDurationValueUnit(all_secs_approx, _("reading time"))
+        local all_pages_val  = formatCount(all_pages)
+        local all_pages_unit = N_("page read", "pages read", all_pages)
+
+        local left_line  = buildValueLine(fonts.value, fonts.label, layout.col_width, all_time_val,  all_time_unit)
+        local right_line = buildValueLine(fonts.value, fonts.label, layout.col_width, all_pages_val, all_pages_unit)
+
+        local left_cell = InputContainer:new{
+            dimen = Geom:new{ x = 0, y = 0, w = layout.col_width, h = left_line:getSize().h },
+            left_line,
+        }
+        left_cell.ges_events = {
+            Tap = { GestureRange:new{ ges = "tap", range = left_cell.dimen } },
+        }
+        function left_cell:onTap()
+            popup_self:showAllBooks()
+            return true
+        end
+
+        local right_cell = InputContainer:new{
+            dimen = Geom:new{ x = 0, y = 0, w = layout.col_width, h = right_line:getSize().h },
+            right_line,
+        }
+        right_cell.ges_events = {
+            Tap = { GestureRange:new{ ges = "tap", range = right_cell.dimen } },
+        }
+        function right_cell:onTap()
+            popup_self:showAllBooks()
+            return true
+        end
+
+        local all_time_row = UI.buildTwoColRow(left_cell, right_cell, layout)
+
+        local all_book_count = all_time_stats and all_time_stats.book_count or 0
+        local header_text = _("Total read")
+
+        -- Tapping the header opens the reading heatmap popup (moved here
+        -- from tapping the year, see showReadingHeatmap / buildYearHeader).
+        local total_read_header = buildAlignedSectionHeader(fonts.section, header_text, layout, HEADER_BG())
+        local tappable_total_read_header = InputContainer:new{
+            dimen = Geom:new{ x = 0, y = 0, w = total_read_header:getSize().w, h = total_read_header:getSize().h },
+            total_read_header,
+        }
+        tappable_total_read_header.ges_events = {
+            Tap = { GestureRange:new{ ges = "tap", range = tappable_total_read_header.dimen } },
+        }
+        function tappable_total_read_header:onTap()
+            popup_self:showReadingHeatmap()
+            return true
+        end
+
+        UI.addSectionWithRow(sections,
+            tappable_total_read_header,
+            all_time_row, layout, { no_bottom_line = true })
+    end
+
+    return sections
+end
+
+local ReadingInsightsPopup = InputContainer:extend{
+    modal         = true,
+    ui            = nil,
+    width         = nil,
+    height        = nil,
+    selected_year = nil,
+    mode          = nil,
+    -- When true, the popup is being used as sleep-screen content: swipe-down,
+    -- "any key", and the title bar's close tap are ignored so a stray touch
+    -- or the wake key itself doesn't dismiss it early. Year navigation
+    -- (left/right swipe or key) still works. Actually closing this instance
+    -- is then the caller's responsibility (see main.lua's onResume).
+    readonly      = false,
+    -- Optional text shown in place of the (hidden, since readonly) close
+    -- button, e.g. "sleeping…" / nil/"" shows nothing there.
+    screensaver_label = nil,
+}
+
+-- Returns a { ["YYYY-MM-DD"] = seconds_read } map for the inclusive date
+-- range [start_t, end_t] (timestamps at hour=12), by fetching every
+-- calendar year the range touches via getDailyReadingData (1 or 2 years
+-- for a half-year heatmap period) and filtering each down to just the
+-- days inside the range.
+function ReadingInsightsPopup:getDailyReadingDataForRange(start_t, end_t, shared_conn)
+    local year_start = tonumber(os.date("%Y", start_t))
+    local year_end   = tonumber(os.date("%Y", end_t))
+    local start_str  = os.date("%Y-%m-%d", start_t)
+    local end_str    = os.date("%Y-%m-%d", end_t)
+
+    local merged = {}
+    for year = year_start, year_end do
+        local year_map = Data.getDailyReadingData(year, shared_conn)
+        for dstr, seconds in pairs(year_map) do
+            if dstr >= start_str and dstr <= end_str then
+                merged[dstr] = seconds
+            end
+        end
+    end
+    return merged
+end
+
+-- Opens the "Reading heatmap" popup - tap the "Total read" header (see
+-- buildInsightsSections) to open it, starting on the most recent
+-- half-year; swipe left/right inside the popup to page through older/
+-- newer half-years as far back as there's data.
+function ReadingInsightsPopup:showReadingHeatmap()
+    -- Whether this open is actually going to touch the DB: mirrors the
+    -- exact stale-cache check getHeatmapData (heatmap_view.lua) makes for
+    -- the current (periods_back == 0) period. There's no way to measure a
+    -- blocking Lua call's duration before making it, so this is the best
+    -- available proxy for "this open is about to be slow" - a cache hit
+    -- returns with no DB access at all and stays instant, while a miss
+    -- runs the full calendar + day-part queries synchronously on the UI
+    -- thread. Same "let the message actually reach the screen first"
+    -- pattern as openRecordsPopup above.
+    local start_t, end_t = Heatmap.getHeatmapPeriodRange(0)
+    local key = os.date("%Y-%m-%d", start_t) .. ".." .. os.date("%Y-%m-%d", end_t)
+    local cache_hit = Cache.ENABLE_CACHE
+        and Cache._stale_daily_map[key] and Cache._stale_weekday_hour_map[key]
+
+    if cache_hit then
+        UIManager:show(Heatmap.Popup:new{ popup_self = self, periods_back = 0 })
+        return
+    end
+
+    local popup_self = self
+    local msg = InfoMessage:new{ text = _("Loading data…") }
+    UIManager:show(msg)
+    UIManager:scheduleIn(0.1, function()
+        UIManager:show(Heatmap.Popup:new{ popup_self = popup_self, periods_back = 0 })
+        UIManager:close(msg)
+    end)
+end
+
+-- Opens the achievements list. Shared by the reading-goal section's
+-- "Achievements" title/cell (see buildInsightsSections) and the hamburger
+-- menu (see onShowHamburgerMenu). Refreshes this popup's own build when the
+-- list closes, so the "new" star badge next to the earned count clears at
+-- once (opening the list marks everything seen).
+function ReadingInsightsPopup:openAchievementsList()
+    if not AchievementsView then return end
+    local popup_self = self
+    AchievementsView.show(function()
+        if popup_self._closed then return end
+        popup_self:_buildUI()
+        UIManager:setDirty(popup_self, function()
+            return "ui", popup_self.popup_frame.dimen
+        end)
+    end)
+end
+
+-- Opens the Records popup (all-time reading records) - same popup the
+-- Tools-menu "Show Records" entry opens (see main.lua's
+-- onShowReadingRecordsPopup), reachable here from the hamburger menu.
+function ReadingInsightsPopup:openRecordsPopup()
+    if not Records then return end
+    local popup_self = self
+    -- A first-ever open (no records cache yet) recomputes every record from
+    -- the full statistics history in one blocking scan - the plugin's own
+    -- slowest thing, and it runs on the UI thread (see records_view.lua's
+    -- onHold, which shows this same message before its own forced recount
+    -- for exactly that reason). Shown here too, so a big history doesn't
+    -- read as "nothing happened" while it's still counting - the message is
+    -- given a moment to actually reach the screen before the blocking call.
+    local msg = InfoMessage:new{ text = _("Loading data…") }
+    UIManager:show(msg)
+    UIManager:scheduleIn(0.1, function()
+        -- Wrapped in pcall: this is the one popup among the four
+        -- hamburger-menu entries that also touches the statistics database
+        -- on the way up (RecordsData.load()), so an InfoMessage here beats
+        -- a tap that silently does nothing if that ever throws instead of
+        -- returning its documented zero-value fallback.
+        local ok, err = pcall(function()
+            UIManager:show(Records.Popup:new{ ui = popup_self.ui })
+        end)
+        UIManager:close(msg)
+        if not ok then
+            UIManager:show(InfoMessage:new{
+                text = _("Couldn't open Records: ") .. tostring(err),
+            })
+        end
+    end)
+end
+
+-- Opens the combined current/best streak popup - same popup the streak
+-- header cells open (see buildInsightsSections) and the Tools-menu
+-- "Show Reading streak" entry (Insights.showStreaks below), reachable here
+-- from the hamburger menu. Uses whatever streak data this popup already
+-- has loaded rather than re-querying the DB.
+function ReadingInsightsPopup:openStreakPopup()
+    Streak.show(self._streaks or Data.calculateStreaks())
+end
+
+-- Hamburger menu (title bar, top left): quick access to the other reading-
+-- insights popups without paging/tapping through this one. Mirrors the
+-- sort-menu pattern used by the book-list popups (see
+-- widgets/booklistwidget.lua's onShowWidgetMenu / M.showSortMenu) - a
+-- ButtonDialog anchored under the title bar's left icon button.
+function ReadingInsightsPopup:onShowHamburgerMenu()
+    local ButtonDialog = require("ui/widget/buttondialog")
+    local popup_self = self
+    local dialog
+    local title_bar = self.title_bar
+    dialog = ButtonDialog:new{
+        -- This popup is itself modal, and UIManager stacks a non-modal
+        -- window shown over it underneath it - see showFinishedBooksMenu
+        -- above for the same reasoning.
+        modal                  = true,
+        shrink_unneeded_width  = true,
+        buttons = {
+            {{
+                text  = _("Show Reading streak"),
+                align = "left",
+                callback = function()
+                    UIManager:close(dialog)
+                    popup_self:openStreakPopup()
+                end,
+            }},
+            {{
+                text  = _("Show Reading heatmap"),
+                align = "left",
+                callback = function()
+                    UIManager:close(dialog)
+                    popup_self:showReadingHeatmap()
+                end,
+            }},
+            {{
+                text  = _("Show Records"),
+                align = "left",
+                callback = function()
+                    UIManager:close(dialog)
+                    popup_self:openRecordsPopup()
+                end,
+            }},
+            {{
+                text  = _("Show Achievements"),
+                align = "left",
+                callback = function()
+                    UIManager:close(dialog)
+                    popup_self:openAchievementsList()
+                end,
+            }},
+        },
+        -- Anchored under the title bar's hamburger icon, like the book
+        -- lists' sort menu - falls back to centred if that button isn't
+        -- there for some reason.
+        anchor = title_bar and title_bar.left_button and function()
+            return title_bar.left_button.image.dimen
+        end or nil,
+    }
+    UIManager:show(dialog)
+end
+
+-- Combines getFinishedBooksForYear's query-based list with the user's
+-- manual overrides (see VS.readFinishedOverrides above) for that year: drops
+-- any book explicitly overridden to "not finished", and adds any book
+-- explicitly overridden to "finished" that the query didn't already
+-- include (looked up from popup_self:getBooksForYear, the same candidate
+-- pool the checklist itself is built from - see
+-- ReadingInsightsPopup:showFinishedBooksChecklist below). This is what
+-- both the goal section's tap-to-list (showFinishedBooksForYear) and the
+-- checklist's own checkbox state are based on, so all three stay in sync.
+-- The list is shown in the order the query returns it (last reading entry
+-- first), and the two kinds of book added to it afterwards - the ones the
+-- reader ticked by hand, and the hand-added ones - have to be merged into
+-- that order rather than dropped at the end, or a book finished today
+-- shows up below one finished in January.
+local function sortByLastRead(books)
+    table.sort(books, function(a, b)
+        local ta, tb = a.last_read or 0, b.last_read or 0
+        if ta == tb then return (a.title or "") < (b.title or "") end
+        return ta > tb
+    end)
+    return books
+end
+
+local function getFinishedBooksForYearCombined(popup_self, year)
+    local base_books = Data.getFinishedBooksForYear(year)
+    local overrides = VS.readFinishedOverrides(year)
+
+    -- The books the reader added by hand (lib/manual_books.lua) have no
+    -- rows in the statistics DB at all, so no query can find them - they
+    -- are appended here, as book-shaped entries with no reading time, so
+    -- this list matches the goal count (which adds them the same way, see
+    -- Data.applyFinishedOverrides).
+    local manual_books = {}
+    for _idx, e in ipairs(Manual.list(year)) do
+        table.insert(manual_books, {
+            title     = e.title,
+            -- No author and no reading time in this list: the row is shown
+            -- as a bare title (see BookList.showBookList's `manual` branch).
+            authors   = "",
+            duration  = 0,
+            last_read = e.read_ts or e.ts or 0,
+            manual    = true,
+        })
+    end
+
+    if not next(overrides) then
+        if #manual_books == 0 then return base_books end
+        local out = {}
+        for _idx, b in ipairs(base_books) do table.insert(out, b) end
+        for _idx, b in ipairs(manual_books) do table.insert(out, b) end
+        return sortByLastRead(out)
+    end
+
+    local by_id = {}
+    for _, b in ipairs(base_books) do
+        by_id[tostring(b.id_book)] = b
+    end
+
+    local result = {}
+    for _, b in ipairs(base_books) do
+        if overrides[tostring(b.id_book)] ~= false then
+            table.insert(result, b)
+        end
+    end
+
+    local missing = false
+    for id_str, val in pairs(overrides) do
+        if val == true and not by_id[id_str] then
+            missing = true
+            break
+        end
+    end
+    if missing then
+        local candidates = popup_self:getBooksForYear(year)
+        for _, b in ipairs(candidates) do
+            local id_str = tostring(b.id_book)
+            if overrides[id_str] == true and not by_id[id_str] then
+                table.insert(result, b)
+            end
+        end
+    end
+
+    for _idx, b in ipairs(manual_books) do
+        table.insert(result, b)
+    end
+
+    return sortByLastRead(result)
+end
+
+-- Build and show the 8-week trend popup for the given metric:
+-- "time_total" | "pages_total" | "time_avg" | "pages_avg".
+function ReadingInsightsPopup:showWeeklyTrendPopup(metric)
+    local weeks = Data.getLast8WeeksData()
+    if not weeks or #weeks == 0 then
+        UIManager:show(InfoMessage:new{ text = _("No streak dates") })
+        return
+    end
+
+    local has_data = false
+    for _, w in ipairs(weeks) do
+        if (w.seconds or 0) > 0 or (w.pages or 0) > 0 then
+            has_data = true
+            break
+        end
+    end
+    if not has_data then
+        UIManager:show(InfoMessage:new{ text = _("No reading data in the last 8 weeks") })
+        return
+    end
+
+    local fonts  = getCachedFonts()
+    local inner_padding = Size.padding.large
+    local box_width   = math.floor(Screen:getWidth() * 0.94)
+    local chart_width = box_width - 2 * inner_padding
+
+    local title_w = TextWidget:new{ text = Trend.trendTitle(metric), face = fonts.section, fgcolor = Colors.section() }
+    local title_centered = CenterContainer:new{
+        dimen = Geom:new{ w = chart_width, h = title_w:getSize().h }, title_w,
+    }
+
+    local value_w = TextWidget:new{ text = Trend.totalForMetric(metric, weeks), face = fonts.value, fgcolor = Colors.value() }
+    local value_centered = CenterContainer:new{
+        dimen = Geom:new{ w = chart_width, h = value_w:getSize().h }, value_w,
+    }
+
+    local chart_widget = Trend.buildLine8WeekChart(weeks, metric, chart_width, fonts)
+
+    local content = VerticalGroup:new{
+        align = "center",
+        title_centered,
+        VerticalSpan:new{ height = Size.padding.default },
+        value_centered,
+        VerticalSpan:new{ height = Size.padding.large },
+        chart_widget,
+    }
+
+    local box = FrameContainer:new{
+        background     = Blitbuffer.COLOR_WHITE,
+        bordersize     = Size.border.window,
+        radius         = Size.radius.window,
+        padding_top    = inner_padding,
+        padding_bottom = inner_padding,
+        padding_left   = inner_padding,
+        padding_right  = inner_padding,
+        content,
+    }
+
+    UIManager:show(Trend.Popup:new{ box_content = box })
+end
+
+function ReadingInsightsPopup:getBooksForMonth(year_month)
+    return Data.getBooksForPeriod("%Y-%m", year_month)
+end
+
+function ReadingInsightsPopup:showBooksForMonth(year_month, month_label_full)
+    local books = self:getBooksForMonth(year_month)
+    local total_secs = Data.sumDuration(books)
+    local title = T(N_("%1 - book read %2", "%1 - books read %2", #books), month_label_full, formatCount(#books)) .. " (" .. formatHHMMSS(total_secs) .. ")"
+    BookList.showBooksForPeriod(
+        self, books,
+        T(_("No books read in %1"), month_label_full),
+        title)
+end
+
+-- Open CalendarView for the given "YYYY-MM" string.
+-- Closes this popup first; reopens it when CalendarView is dismissed.
+function ReadingInsightsPopup:openCalendarForMonth(year_month)
+    local year  = tonumber(year_month:sub(1, 4))
+    local month = tonumber(year_month:sub(6, 7))
+    if not year or not month then return end
+
+    local ok, CalendarView = pcall(require, "ui/widget/calendarview")
+    if not ok or not CalendarView then
+        ok, CalendarView = pcall(require, "calendarview")
+    end
+    if not ok or not CalendarView then
+        UIManager:show(InfoMessage:new{ text = _("CalendarView not available") })
+        return
+    end
+
+    -- Save state so the popup can be recreated after CalendarView closes.
+    local saved_year             = self.selected_year
+    local saved_mode             = self.mode
+    local saved_ui               = self.ui
+    local saved_streaks          = self._streaks
+    local saved_yr               = self._year_range
+    local saved_yearly           = self._yearly
+    local saved_monthly          = self._monthly
+    local saved_all_time         = self._all_time
+    local saved_goal_finished    = self._goal_finished
+    local saved_last_week        = self._last_week
+    local saved_last_week_daily  = self._last_week_daily
+
+    self._closed = true
+    UIManager:close(self)
+
+    -- Wait one frame so the popup is fully closed before opening CalendarView.
+    UIManager:scheduleIn(0, function()
+        local stats_plugin = saved_ui and saved_ui.statistics or nil
+
+        local function reopen_popup()
+            local p = ReadingInsightsPopup:new{
+                ui               = saved_ui,
+                selected_year    = saved_year,
+                mode             = saved_mode,
+                _streaks         = saved_streaks,
+                _year_range      = saved_yr,
+                _yearly          = saved_yearly,
+                _monthly         = saved_monthly,
+                _all_time        = saved_all_time,
+                _goal_finished   = saved_goal_finished,
+                _last_week       = saved_last_week,
+                _last_week_daily = saved_last_week_daily,
+            }
+            UIManager:show(p)
+        end
+
+        local reopened = false
+        local function reopen_once()
+            if reopened then return end
+            reopened = true
+            UIManager:scheduleIn(0, reopen_popup)
+        end
+
+        local cv
+        cv = CalendarView:new{
+            reader_statistics = stats_plugin,
+            shown_year        = year,
+            shown_month       = month,
+            close_callback    = function()
+
+                reopen_once()
+            end,
+        }
+        -- onCloseWidget fires on all dismiss paths; the flag prevents double-open.
+        local orig_onCloseWidget = cv.onCloseWidget
+        cv.onCloseWidget = function(self_cv, ...)
+            if orig_onCloseWidget then orig_onCloseWidget(self_cv, ...) end
+            reopen_once()
+        end
+        UIManager:show(cv)
+    end)
+end
+
+-- Open today's reading timeline (CalendarDayView) for the current day.
+-- Closes this popup first; reopens it when the timeline is dismissed.
+function ReadingInsightsPopup:openTodayTimeline()
+    local ok, CalendarView = pcall(require, "ui/widget/calendarview")
+    if not ok or not CalendarView then
+        ok, CalendarView = pcall(require, "calendarview")
+    end
+    if not ok or not CalendarView then
+        UIManager:show(InfoMessage:new{ text = _("CalendarView not available") })
+        return
+    end
+
+    -- Save state so the popup can be recreated after the timeline closes.
+    local saved_year             = self.selected_year
+    local saved_mode             = self.mode
+    local saved_ui               = self.ui
+    local saved_streaks          = self._streaks
+    local saved_yr               = self._year_range
+    local saved_yearly           = self._yearly
+    local saved_monthly          = self._monthly
+    local saved_all_time         = self._all_time
+    local saved_goal_finished    = self._goal_finished
+    local saved_last_week        = self._last_week
+    local saved_last_week_daily  = self._last_week_daily
+
+    self._closed = true
+    UIManager:close(self)
+
+    -- Wait one frame so the popup is fully closed before opening the timeline.
+    UIManager:scheduleIn(0, function()
+        local stats_plugin = saved_ui and saved_ui.statistics or nil
+        if not stats_plugin then
+            UIManager:show(InfoMessage:new{ text = _("CalendarView not available") })
+            return
+        end
+
+        local function reopen_popup()
+            local p = ReadingInsightsPopup:new{
+                ui               = saved_ui,
+                selected_year    = saved_year,
+                mode             = saved_mode,
+                _streaks         = saved_streaks,
+                _year_range      = saved_yr,
+                _yearly          = saved_yearly,
+                _monthly         = saved_monthly,
+                _all_time        = saved_all_time,
+                _goal_finished   = saved_goal_finished,
+                _last_week       = saved_last_week,
+                _last_week_daily = saved_last_week_daily,
+            }
+            UIManager:show(p)
+        end
+
+        local reopened = false
+        local function reopen_once()
+            if reopened then return end
+            reopened = true
+            UIManager:scheduleIn(0, reopen_popup)
+        end
+
+        -- CalendarView:showCalendarDayView() builds and shows the day's
+        -- CalendarDayView for us (its day_ts logic respects the user's
+        -- configured calendar_day_start_hour/minute), but it doesn't expose
+        -- a close_callback hook. We build a CalendarView purely to call
+        -- that helper (it's never itself shown), and intercept the single
+        -- UIManager:show() call it makes so we can attach our own
+        -- close_callback / onCloseWidget before the widget is painted.
+        local cv = CalendarView:new{ reader_statistics = stats_plugin }
+
+        local orig_show = UIManager.show
+        UIManager.show = function(mgr, widget, ...)
+            UIManager.show = orig_show -- one-shot: restore immediately
+            widget.close_callback = reopen_once
+            local orig_onCloseWidget = widget.onCloseWidget
+            widget.onCloseWidget = function(self_w, ...)
+                if orig_onCloseWidget then orig_onCloseWidget(self_w, ...) end
+                reopen_once()
+            end
+            return orig_show(mgr, widget, ...)
+        end
+
+        cv:showCalendarDayView(stats_plugin)
+    end)
+end
+
+-- Open CalendarView for today's month.
+function ReadingInsightsPopup:openCalendarForCurrentMonth()
+    local year_month = os.date("%Y-%m")
+    self:openCalendarForMonth(year_month)
+end
+
+function ReadingInsightsPopup:getBooksForYear(year)
+    return Data.getBooksForPeriod("%Y", tostring(year))
+end
+
+function ReadingInsightsPopup:showAllBooks()
+    local books = Data.getAllBooks()
+    local total_secs = Data.sumDuration(books)
+    BookList.showBooksForPeriod(
+        self, books,
+        _("No books read"),
+        T(_("All books read %1"), formatCount(#books)) .. " (" .. formatHHMMSS(total_secs) .. ")")
+end
+
+function ReadingInsightsPopup:showBooksForYear(year)
+    local books = self:getBooksForYear(year)
+    local total_secs = Data.sumDuration(books)
+    BookList.showBooksForPeriod(
+        self, books,
+        _("No books read in ") .. year,
+        T(N_("%1 - book read %2", "%1 - books read %2", #books), year, formatCount(#books)) .. " (" .. formatHHMMSS(total_secs) .. ")")
+end
+
+-- Tap target for the reading-goal section's left cell ("N book(s)
+-- finished"). Uses the same "last entry >= 99% progress" definition as
+-- getFinishedBookCountForYear.
+function ReadingInsightsPopup:showFinishedBooksForYear(year)
+    local books = getFinishedBooksForYearCombined(self, year)
+    local total_secs = Data.sumDuration(books)
+    BookList.showBooksForPeriod(
+        self, books,
+        T(_("No books finished in %1"), tostring(year)),
+        T(N_("%1 - book finished %2", "%1 - books finished %2", #books), tostring(year), formatCount(#books)) .. " (" .. formatHHMMSS(total_secs) .. ")",
+        -- This list is about *when* each book was finished (it's ordered by
+        -- that), so its value column shows the date rather than the time
+        -- spent - see BookList.showBookList's opts.show_dates.
+        { show_dates = true })
+end
+
+function ReadingInsightsPopup:showFinishedBooksChecklist(year)
+    BookList.showFinishedChecklist(self, year)
+end
+
+-- The other half of the long-press menu on the same cell: the reader's own
+-- list of books the statistics DB knows nothing about (see
+-- lib/manual_books.lua), kept per year - the year currently shown by the
+-- popup is the one entries are added to.
+function ReadingInsightsPopup:showManualBooksList(year)
+    BookList.showManualBooks(self, year)
+end
+
+-- Long press on the reading goal's "N book(s) finished" cell. Two ways to
+-- correct that count, so the press opens a chooser rather than one of them
+-- directly: the checklist for books the statistics DB does know about, and
+-- the hand-kept list for the ones it doesn't.
+function ReadingInsightsPopup:showFinishedBooksMenu(year)
+    local ButtonDialog = require("ui/widget/buttondialog")
+    local dialog
+    dialog = ButtonDialog:new{
+        -- The insights popup itself is modal, and UIManager puts non-modal
+        -- windows below the topmost modal one - without this the chooser
+        -- would open behind the popup that spawned it.
+        modal       = true,
+        title       = T(_("Books finished in %1"), tostring(year)),
+        title_align = "center",
+        buttons = {
+            {{
+                text = _("Mark books finished"),
+                callback = function()
+                    UIManager:close(dialog)
+                    self:showFinishedBooksChecklist(year)
+                end,
+            }},
+            {{
+                text = _("Add books manually"),
+                callback = function()
+                    UIManager:close(dialog)
+                    self:showManualBooksList(year)
+                end,
+            }},
+            -- The yearly goal used to be edited by long-pressing the goal
+            -- value cell; that cell was merged into the "N/M books finished"
+            -- figure, so goal editing moved here.
+            {{
+                text = _("Set reading goal"),
+                callback = function()
+                    UIManager:close(dialog)
+                    self:editReadingGoal(year)
+                end,
+            }},
+        },
+    }
+    UIManager:show(dialog)
+end
+
+-- Normally just "Reading insights"; when shown as a sleep-screen (readonly)
+
+-- with a text indicator configured, appends it, e.g. "Reading insights
+-- (sleeping…)".
+function ReadingInsightsPopup:_titleBarText()
+    -- Popup header has its own translation key, so the Tools menu entry can
+    -- stay "Reading insights" while the popup shows the localised title.
+    -- Falls back to "Reading insights" if a language lacks the key.
+    local title = _("Reading insights popup title")
+    if title == "Reading insights popup title" then
+        title = _("Reading insights")
+    end
+    if self.readonly and self.screensaver_label and self.screensaver_label ~= "" then
+        title = title .. " (" .. self.screensaver_label .. ")"
+    end
+    return title
+end
+
+function ReadingInsightsPopup:_buildUI()
+    local screen_w = Screen:getWidth()
+    local screen_h = Screen:getHeight()
+    local fonts    = getCachedFonts()
+    local layout   = getCachedLayout()
+
+    -- Cold start (e.g. right after a KOReader restart): no cache, no stale
+    -- data, nothing to show yet. Rather than flashing zeroed-out sections
+    -- for a moment, show a plain loading message; _loadAndRebuild() will
+    -- call _buildUI() again as soon as real data is available.
+    if self._initial_loading then
+        local title_bar_inner = TitleBar:new{
+            fullscreen     = true,
+            width          = screen_w,
+            align          = "left",
+            title          = self:_titleBarText(),
+            -- Hamburger menu, top left: quick access to the streak/heatmap/
+            -- records/achievements popups - see onShowHamburgerMenu below.
+            -- Hidden in readonly (sleep-screen) mode, same as close_callback,
+            -- so a stray touch there can't navigate away from the wake screen.
+            left_icon              = (not self.readonly and VS.Opt.readShowHamburgerMenu()) and "appbar.menu" or nil,
+            left_icon_tap_callback = (not self.readonly and VS.Opt.readShowHamburgerMenu()) and function() self:onShowHamburgerMenu() end or nil,
+            close_callback = (not self.readonly) and function() UIManager:close(self) end or nil,
+            show_parent    = self,
+            top_v_padding    = Size.padding.default,
+            bottom_v_padding = Size.padding.default,
+        }
+        self._title_bar_height = title_bar_inner:getSize().h
+        self.title_bar = title_bar_inner
+
+        self.popup_frame = FrameContainer:new{
+            background = Blitbuffer.COLOR_WHITE,
+            bordersize = 0,
+            radius     = 0,
+            padding    = 0,
+            width      = screen_w,
+            height     = screen_h,
+            VerticalGroup:new{
+                align = "left",
+                title_bar_inner,
+                CenterContainer:new{
+                    dimen = Geom:new{ w = screen_w, h = screen_h - title_bar_inner:getSize().h },
+                    TextWidget:new{
+                        text = _("Loading data…"),
+                        face = fonts.label,
+                        fgcolor = Colors.label(),
+                    },
+                },
+            },
+        }
+        self.popup_frame.dimen = Geom:new{ x = 0, y = 0, w = screen_w, h = screen_h }
+        self[1] = VerticalGroup:new{ self.popup_frame }
+        return
+    end
+
+    -- One full pass: build the sections with whatever bar heights are
+    -- currently in force (VS.Opt.auto_height in auto mode, see
+    -- VS.Opt.weeklyBarHeight/monthlyBarHeight) and wrap them in the
+    -- scrollable content group.
+    -- Returns the group plus its total height, which is what the auto-fit
+    -- loop below compares against the screen height.
+    local auto_fit    = VS.Opt.readBarHeightAuto()
+    local bottom_span = auto_fit and Size.padding.large or nil
+
+    local function buildContent()
+        VS.Opt.built_weekly  = false
+        VS.Opt.built_monthly = false
+
+        local sections = buildInsightsSections(
+            self,
+            self._streaks    or { current_days=0, best_days=0, current_weeks=0, best_weeks=0 },
+            self._yearly     or { days=0, pages=0, duration=0 },
+            self._year_range or { min_year=self.selected_year, max_year=self.selected_year },
+            self._monthly    or {},
+            self._all_time   or { hours=0, pages=0 },
+            self._last_week  or { avg_seconds=0, avg_pages=0 },
+            self._last_week_daily or nil,
+            fonts, layout,
+            self._goal_finished)
+
+        local title_bar_inner = TitleBar:new{
+            fullscreen     = true,
+            width          = screen_w,
+            align          = "left",
+            title          = self:_titleBarText(),
+            -- Hamburger menu, top left: quick access to the streak/heatmap/
+            -- records/achievements popups - see onShowHamburgerMenu below.
+            -- Hidden in readonly (sleep-screen) mode, same as close_callback,
+            -- so a stray touch there can't navigate away from the wake screen.
+            left_icon              = (not self.readonly and VS.Opt.readShowHamburgerMenu()) and "appbar.menu" or nil,
+            left_icon_tap_callback = (not self.readonly and VS.Opt.readShowHamburgerMenu()) and function() self:onShowHamburgerMenu() end or nil,
+            close_callback = (not self.readonly) and function() UIManager:close(self) end or nil,
+            show_parent    = self,
+            top_v_padding    = Size.padding.default,
+            bottom_v_padding = Size.padding.default,
+        }
+
+        local title_bar_h = title_bar_inner:getSize().h
+        self._title_bar_height = title_bar_h
+        self.title_bar = title_bar_inner
+
+        -- Manual mode keeps the generous title-bar-tall bottom spacer it
+        -- always had (the page is expected to scroll there anyway); auto
+        -- mode uses a small one, so the space it would have eaten goes to
+        -- the charts instead.
+        local group = VerticalGroup:new{
+            align = "left",
+            title_bar_inner,
+            UI.padded(layout.padding_h, Colors.newBar(layout.content_width, Size.line.thick, Colors.separator())),
+            sections,
+            VerticalSpan:new{ height = bottom_span or title_bar_h },
+        }
+        return group, group:getSize().h
+    end
+
+    -- Auto-fit: grow/shrink the two adjustable charts until the page is as
+    -- close to exactly one screen tall as it can get without going over
+    -- (which is what makes the scroll bar appear).
+    --
+    -- Each build is measured rather than predicted, because a lot of what
+    -- surrounds the charts has data- and font-dependent height (year
+    -- header, streak rows, wrapped labels...). The per-point pixel cost of
+    -- a bar is known though (Screen:scaleBySize is linear), so one
+    -- measurement is enough to compute the next candidate directly instead
+    -- of stepping towards it - in practice this settles in one or two extra
+    -- builds on the very first open, and in zero afterwards, since the
+    -- heights that fit last time are kept as the next starting guess.
+    local content, content_h = buildContent()
+
+    local adjusted = false
+    if auto_fit then
+        local px_per_point = Screen:scaleBySize(1000) / 1000
+        if px_per_point <= 0 then px_per_point = 1 end
+
+        for _ = 1, 4 do
+            local n_charts = (VS.Opt.built_weekly and 1 or 0) + (VS.Opt.built_monthly and 1 or 0)
+            if n_charts == 0 then break end -- nothing adjustable on this page
+
+            local slack_px = screen_h - content_h
+            -- Good enough: it fits, with less than two points of growth
+            -- left over - one for the granularity of a single point of bar
+            -- height, one for the safety point taken off below. Without
+            -- that second point every reopen would see the safety point as
+            -- room to grow, hand it back, take it off again, and pay for
+            -- two extra builds to end up exactly where it started.
+            if slack_px >= 0 and slack_px < px_per_point * n_charts * 2 then break end
+
+            local delta_points = math.floor(slack_px / (px_per_point * n_charts))
+            if delta_points == 0 then
+                -- Overflowing by less than one point per chart: still has
+                -- to come off, or the scroll bar stays.
+                delta_points = (slack_px < 0) and -1 or 0
+            end
+            if delta_points == 0 then break end
+
+            local current = VS.Opt.auto_height or VS.DEFAULT_MONTHLY_BAR_HEIGHT
+            local new_height = math.max(VS.Opt.AUTO_MIN,
+                math.min(VS.Opt.AUTO_MAX, current + delta_points))
+
+            -- Clamped, so another build would produce the exact same page:
+            -- give up and let it scroll (tiny screen, huge fonts) or stay
+            -- slightly short (huge screen, few sections).
+            if new_height == current then break end
+
+            VS.Opt.auto_height = new_height
+            adjusted = true
+
+            local discarded = content
+            content, content_h = buildContent()
+            -- Free the measured-then-thrown-away build; failure here is
+            -- harmless (worst case it's collected later), so it must never
+            -- take the popup down with it.
+            pcall(function() if discarded.free then discarded:free() end end)
+        end
+
+        -- One point of headroom on top of the fit. The loop stops at the
+        -- largest height that still measured as fitting, which leaves the
+        -- page exactly as tall as the screen - close enough to the edge
+        -- that a font or spacing that rounds differently on some other
+        -- device would tip it into showing a scroll bar. Giving the bars a
+        -- point back costs a few pixels of chart and removes that risk.
+        --
+        -- Only when this build actually adjusted something: on later opens
+        -- the loop breaks immediately with the remembered height, and
+        -- subtracting again each time would shrink the charts away.
+        if adjusted and (VS.Opt.auto_height or 0) > VS.Opt.AUTO_MIN then
+            VS.Opt.auto_height = VS.Opt.auto_height - 1
+            local discarded = content
+            content, content_h = buildContent()
+            pcall(function() if discarded.free then discarded:free() end end)
+        end
+    end
+
+    local ScrollableContainer = require("ui/widget/container/scrollablecontainer")
+
+    self.scroll_container = ScrollableContainer:new{
+        dimen               = Geom:new{ w = screen_w, h = screen_h },
+        show_parent         = self,
+        scroll_bar_position = "right",
+        content,
+    }
+
+    self.popup_frame = FrameContainer:new{
+        background = Blitbuffer.COLOR_WHITE,
+        bordersize = 0,
+        radius     = 0,
+        padding    = 0,
+        width      = screen_w,
+        VerticalGroup:new{
+            align = "left",
+            self.scroll_container,
+        },
+    }
+
+    self.popup_frame.dimen = Geom:new{ x = 0, y = 0, w = screen_w, h = screen_h }
+
+    self[1] = VerticalGroup:new{ self.popup_frame }
+end
+
+-- Runs the DB getter for one insights mode's monthly chart. Shared by
+-- _fetchYearSpecific (current mode, on the popup's own load path) and
+-- _prefetchOtherModes (the other two modes, in the background) so both stay
+-- in sync with which getter belongs to which mode.
+local function queryMonthlyForMode(year, mode, conn)
+    if mode == VS.INSIGHTS_MODE_HOURS then
+        return Data.getMonthlyReadingHours(year, conn)
+    elseif mode == VS.INSIGHTS_MODE_BOOKS then
+        return Data.getMonthlyBookCounts(year, conn)
+    end
+    return Data.getMonthlyReadingDays(year, conn)
+end
+
+-- Fetches (and, for a completed year, freezes) one mode's monthly chart for
+-- `year`. This is the completed-year-aware wrapper around
+-- queryMonthlyForMode: a past year is read from the frozen completed-year
+-- cache and only ever queried the first time it's needed for that mode, the
+-- current year always queries live (which itself is cheap after the first
+-- call today - see the base-cache comments on the getters in
+-- lib/insights_data.lua). Used for the popup's own mode as well as for
+-- warming the modes it isn't currently showing.
+local function fetchMonthlyForYearMode(year, mode, conn)
+    if not isCompletedYear(year) then
+        return queryMonthlyForMode(year, mode, conn)
+    end
+    local monthly = Cache.getCompletedMonthly(year, mode)
+    if monthly == nil then
+        monthly = queryMonthlyForMode(year, mode, conn)
+        Cache.setCompletedYearData(year, nil, mode, monthly)
+    end
+    return monthly
+end
+
+-- The two year-specific slices (yearly totals + the monthly chart for the
+-- current mode), fetched the way the selected year wants them. A completed
+-- (past) year is read from the frozen completed-year cache and only queried
+-- the first time it's ever needed - then written back so it's never queried
+-- again; the current year always queries live. `conn` is the shared batch
+-- connection (may be nil, in which case each getter opens its own).
+function ReadingInsightsPopup:_fetchYearSpecific(conn)
+    local year = self.selected_year
+    local mode = self.mode or VS.INSIGHTS_MODE_HOURS
+
+    if not isCompletedYear(year) then
+        return Data.getYearlyStats(year, conn), queryMonthlyForMode(year, mode, conn)
+    end
+
+    local yearly  = Cache.getCompletedYearly(year)
+    local monthly = Cache.getCompletedMonthly(year, mode)
+    if yearly == nil then yearly = Data.getYearlyStats(year, conn) end
+    if monthly == nil then monthly = queryMonthlyForMode(year, mode, conn) end
+    -- Freeze whatever we had to compute (a no-op re-store for cache hits).
+    Cache.setCompletedYearData(year, yearly, mode, monthly)
+    return yearly, monthly
+end
+
+-- Warms the monthly chart cache for the insights modes the popup ISN'T
+-- currently showing, so switching to "days" or "books" later this session
+-- lands on the same warm cache as the mode the popup opened with, instead of
+-- doing the once-a-day full-year scan right when the user taps to switch.
+--
+-- Scheduled from _loadAndRebuild, after that call's own data has already
+-- loaded and painted (see _scheduleAchievementsRefresh right above it for
+-- the same reasoning), so this never delays what's on screen for the
+-- current mode. For a mode whose base cache was already computed today -
+-- an earlier popup open, or an earlier switch this session - the getter
+-- call below is effectively free (same per-day base cache the visible mode
+-- itself relies on), so this is a real DB scan at most once per mode per
+-- day, same cost the visible mode already pays for itself.
+function ReadingInsightsPopup:_schedulePrefetchOtherModes()
+    if self._prefetch_scheduled then return end
+    self._prefetch_scheduled = true
+    UIManager:scheduleIn(0.3, function()
+        self._prefetch_scheduled = false
+        if self._closed then return end
+        local year         = self.selected_year
+        local current_mode = self.mode or VS.INSIGHTS_MODE_HOURS
+        local other_modes = {}
+        for _, m in ipairs({ VS.INSIGHTS_MODE_HOURS, VS.INSIGHTS_MODE_DAYS, VS.INSIGHTS_MODE_BOOKS }) do
+            if m ~= current_mode then table.insert(other_modes, m) end
+        end
+        Data.withBatchConnection(function(conn)
+            for _, m in ipairs(other_modes) do
+                if self._closed then break end
+                pcall(fetchMonthlyForYearMode, year, m, conn)
+            end
+        end)
+        if self._closed then return end
+        Cache.saveDiskCache()
+    end)
+end
+
+-- Set self._yearly/_monthly for the current selected_year+mode ahead of a
+-- _buildUI, so that first build already has the right data - and therefore
+-- the bar-chart auto-fit sizes correctly on the first pass, with no
+-- stale-then-real reflow. reset_yearly is false on a mode switch (same year,
+-- only the monthly chart changes) so the mode-independent yearly numbers on
+-- screen don't flicker.
+--
+-- Fast path first: a past year from its frozen cache, the current year from
+-- its last stale values - both instant. Whatever the fast path can't supply
+-- (a year/mode not seen yet today) is then fetched synchronously, so the
+-- monthly chart is on the page for that very first build instead of appearing
+-- a beat later and reflowing the charts. That synchronous fill is the fix for
+-- "it still jumps once, only when not cached yet": the first switch into
+-- days- or books-per-month, or paging to a year not opened yet today.
+function ReadingInsightsPopup:_primeYearSpecific(reset_yearly)
+    local year = self.selected_year
+    local mode = self.mode or VS.INSIGHTS_MODE_HOURS
+
+    local fast_yearly, fast_monthly
+    if isCompletedYear(year) then
+        fast_yearly  = Cache.getCompletedYearly(year)
+        fast_monthly = Cache.getCompletedMonthly(year, mode)
+    else
+        fast_yearly  = Cache.findStaleByPrefix(Cache._stale_yearly, year .. ":v3:")
+        fast_monthly = Cache.findStaleByPrefix(Cache._stale_monthly,
+            VS.monthKeyPrefixForMode(mode) .. year .. ":")
+    end
+
+    if reset_yearly then
+        -- Year changed (paging or a direct open): take the fast values, but
+        -- don't null out anything already served (e.g. init's stale) just
+        -- because the fast source has a gap - the sync fill below covers it.
+        self._yearly  = fast_yearly  or self._yearly
+        self._monthly = fast_monthly or self._monthly
+    else
+        -- Only the mode changed: replace the monthly chart outright (the
+        -- prior value is a *different* mode's chart, so it must not be kept);
+        -- yearly is mode-independent and stays as it is.
+        self._monthly = fast_monthly
+    end
+
+    -- Fetch any genuine gap synchronously. _fetchYearSpecific also freezes a
+    -- past year's result; for the current year it's a one-off bootstrap that
+    -- _loadAndRebuild refreshes right after. Only assign what actually came
+    -- back, so a failed one-off (e.g. a locked DB) keeps whatever was served
+    -- rather than nulling a section into a reflow.
+    local need_yearly  = (reset_yearly and self._yearly == nil)
+    local need_monthly = (self._monthly == nil)
+    if need_yearly or need_monthly then
+        local got = Data.withBatchConnection(function(conn)
+            local y, m = self:_fetchYearSpecific(conn)
+            return { yearly = y, monthly = m }
+        end) or {}
+        if need_yearly  and got.yearly  ~= nil then self._yearly  = got.yearly  end
+        if need_monthly and got.monthly ~= nil then self._monthly = got.monthly end
+    end
+end
+
+function ReadingInsightsPopup:_loadAndRebuild()
+    -- Re-fetch everything over one shared DB connection (seven open/close
+    -- cycles become one). Each getter still manages its own cache and works
+    -- without a connection, so this only saves the redundant opens; the
+    -- connection is opened and closed by the data module (see
+    -- Data.withBatchConnection), leaving this file with no DB knowledge.
+    local batch = Data.withBatchConnection(function(conn)
+        -- Year-specific parts; a cache hit (no DB) for an already-frozen
+        -- past year, so paging back to it never re-queries.
+        local yearly, monthly = self:_fetchYearSpecific(conn)
+        local last_week, last_week_daily = Data.getLastWeekAll(conn)
+        return {
+            streaks    = Data.calculateStreaks(conn),
+            year_range = Data.getYearRange(conn),
+            yearly     = yearly,
+            all_time   = Data.getAllTimeStats(conn),
+            -- Only worth querying when the section that displays it is on.
+            goal_finished = VS.Opt.readShowReadingGoal()
+                and Data.getFinishedBookCountForYear(self.selected_year, conn)
+                or nil,
+            last_week       = last_week,
+            last_week_daily = last_week_daily,
+            monthly         = monthly,
+        }
+    end) or {}
+
+    -- Achievements are re-evaluated *after* this rebuild has painted, not
+    -- here, so the day's fresh reading numbers appear first and aren't held
+    -- back by the (occasionally expensive) achievement recompute - see
+    -- _scheduleAchievementsRefresh(), scheduled at the end of this function.
+    -- For now we reuse whatever count is already known, so the goal/
+    -- achievements cell keeps its current value until that deferred pass
+    -- (a beat later) updates it if anything was unlocked.
+    local new_ach_count = Achievements and Achievements.earnedCount() or 0
+
+    local new_streaks         = batch.streaks
+    local new_year_range      = batch.year_range
+    local new_yearly          = batch.yearly
+    local new_all_time        = batch.all_time
+    local new_goal_finished   = batch.goal_finished
+    local new_last_week       = batch.last_week
+    local new_last_week_daily = batch.last_week_daily
+    local new_monthly         = batch.monthly
+
+    -- Skip rebuild if nothing actually displayed would change - compared by
+    -- value, not by table reference (see valuesEqual() for why reference
+    -- equality isn't enough now that all_time/yearly refresh every minute).
+    -- Exception: coming out of the cold-start "Loading data..." placeholder
+    -- always needs a rebuild, even if the freshly-loaded values happen to
+    -- be all-zero (e.g. a brand new, still-empty statistics.sqlite3).
+    local was_initial_loading = self._initial_loading
+    if not was_initial_loading and
+       new_ach_count == self._ach_count                        and
+       valuesEqual(new_streaks,         self._streaks)         and
+       valuesEqual(new_year_range,      self._year_range)      and
+       valuesEqual(new_yearly,          self._yearly)          and
+       valuesEqual(new_all_time,        self._all_time)        and
+       valuesEqual(new_goal_finished,   self._goal_finished)   and
+       valuesEqual(new_last_week,       self._last_week)       and
+       valuesEqual(new_last_week_daily, self._last_week_daily) and
+       valuesEqual(new_monthly,         self._monthly)         then
+        -- Still adopt the new table references so future comparisons are
+        -- against the freshest cache entries, but skip the rebuild/redraw.
+        self._streaks         = new_streaks
+        self._year_range      = new_year_range
+        self._yearly          = new_yearly
+        self._all_time        = new_all_time
+        self._goal_finished   = new_goal_finished
+        self._last_week       = new_last_week
+        self._last_week_daily = new_last_week_daily
+        self._monthly         = new_monthly
+        self._ach_count       = new_ach_count
+        Cache.saveDiskCache()
+        self:_scheduleAchievementsRefresh()
+        self:_schedulePrefetchOtherModes()
+        return
+    end
+
+    self._streaks          = new_streaks
+    self._year_range       = new_year_range
+    self._yearly           = new_yearly
+    self._all_time         = new_all_time
+    self._goal_finished    = new_goal_finished
+    self._last_week        = new_last_week
+    self._last_week_daily = new_last_week_daily
+    self._monthly         = new_monthly
+    self._ach_count       = new_ach_count
+    self._initial_loading = false
+
+    self:_buildUI()
+    UIManager:setDirty(self, function()
+        return "ui", self.popup_frame.dimen
+    end)
+    Cache.saveDiskCache()
+    self:_scheduleAchievementsRefresh()
+    self:_schedulePrefetchOtherModes()
+end
+
+-- Deferred, one-shot achievement re-evaluation. Scheduled at the end of
+-- _loadAndRebuild(), i.e. only once the reading data has been loaded and
+-- painted, so opening the popup shows the day's fresh numbers straight away
+-- and the (sometimes costly) achievement recompute runs a beat later. If it
+-- unlocks anything, the goal/achievements cell is repainted then; otherwise
+-- nothing visible changes. refreshIfChanged() is cheap when nothing changed -
+-- one fingerprint query, or nothing at all more than once a day - so it is
+-- fine to schedule this on every rebuild; the flag only stops overlapping
+-- passes from stacking up, and the pass never reschedules itself, so it can't
+-- loop.
+function ReadingInsightsPopup:_scheduleAchievementsRefresh()
+    if not Achievements then return end
+    -- Only worth doing when the popup actually shows the achievements count,
+    -- i.e. the goal section is in "both" mode. In "goal_only"/"off" the count
+    -- isn't drawn, so skip even the cheap fingerprint query here - the list
+    -- (reachable via "Show Achievements") recomputes on its own force-reload,
+    -- and a full popup title-bar reload still re-scans regardless (see the
+    -- Achievements.recompute call in the reload path).
+    if VS.Opt.readGoalSectionMode() ~= VS.Opt.GOAL_MODE_BOTH then return end
+    if self._ach_refresh_scheduled then return end
+    self._ach_refresh_scheduled = true
+    UIManager:scheduleIn(0.1, function()
+        self._ach_refresh_scheduled = false
+        if self._closed then return end
+        local before = self._ach_count or 0
+        pcall(Achievements.refreshIfChanged, VS.Opt.readAchievementRefresh())
+        local after = Achievements and Achievements.earnedCount() or 0
+        if after == before then return end
+        self._ach_count = after
+        if self._closed then return end
+        self:_buildUI()
+        UIManager:setDirty(self, function()
+            return "ui", self.popup_frame.dimen
+        end)
+    end)
+end
+
+-- init() shows cached/stale data immediately, then _loadAndRebuild() refreshes in the background.
+function ReadingInsightsPopup:init()
+    local screen_w = Screen:getWidth()
+    local screen_h = Screen:getHeight()
+
+    -- Write the current (in-memory, not yet saved) reading session into
+    -- statistics.sqlite3, then invalidate the "Last week" cache so it is
+    -- always re-queried from the DB on every open of this popup - not just
+    -- once per minute. Older cached/stale values are still shown instantly
+    -- below (stale-while-revalidate); _loadAndRebuild() then replaces them
+    -- with the freshly-flushed numbers a moment later.
+    Data.flushStatsToDB(self.ui)
+    Cache._cache.last_week              = nil
+    Cache._cache.last_week_minute       = nil
+    Cache._cache.last_week_daily        = nil
+    Cache._cache.last_week_daily_minute = nil
+
+    -- Use fresh cache if available.
+    if Cache.ENABLE_CACHE then
+        self._streaks    = self._streaks    or Cache._cache.streaks
+        local minute = Cache.currentMinute()
+        self._year_range = self._year_range or Cache._cache.year_range
+        self._all_time   = self._all_time   or Cache._cache.all_time
+        local year_key = (self.selected_year or tonumber(os.date("%Y"))) .. ":v3:" .. Cache.todayDateStr()
+        self._yearly  = self._yearly  or Cache._yearly_cache[year_key]
+        local mode = VS.normalizeInsightsMode(self.mode or VS.readInsightsMode())
+        local month_key = VS.monthKeyPrefixForMode(mode) .. (self.selected_year or tonumber(os.date("%Y"))) .. ":" .. Cache.todayDateStr()
+        self._monthly = self._monthly or Cache._monthly_cache[month_key]
+        if not self._last_week or not self._last_week_daily then
+            local lw_cached    = Cache.getMinuteCache(Cache._cache, "last_week", "last_week_minute", minute)
+            local daily_cached = Cache.getMinuteCache(Cache._cache, "last_week_daily", "last_week_daily_minute", minute)
+            self._last_week       = self._last_week       or lw_cached
+            self._last_week_daily = self._last_week_daily or daily_cached
+        end
+    end
+
+    -- Fall back to stale cache for anything still missing (e.g. after a restart or day rollover).
+    if Cache.ENABLE_CACHE then
+        local year_key_any   = (self.selected_year or tonumber(os.date("%Y"))) .. ":v3:"
+        local mode_fb = VS.normalizeInsightsMode(self.mode or VS.readInsightsMode())
+        local month_key_fb = VS.monthKeyPrefixForMode(mode_fb) .. (self.selected_year or tonumber(os.date("%Y"))) .. ":"
+
+        if not self._streaks then
+            self._streaks = Cache._stale_cache.streaks
+        end
+
+        if not self._year_range then
+            self._year_range = Cache._stale_cache.year_range
+            -- Ensure selected_year stays within the stale range if we got one.
+            if self._year_range and self.selected_year then
+                if self.selected_year < self._year_range.min_year then
+                    self.selected_year = self._year_range.min_year
+                elseif self.selected_year > self._year_range.max_year then
+                    self.selected_year = self._year_range.max_year
+                end
+            end
+        end
+
+        if not self._all_time then
+            self._all_time = Cache._stale_cache.all_time
+        end
+
+        if not self._last_week then
+            self._last_week = Cache._stale_cache.last_week
+        end
+
+        if not self._last_week_daily then
+            self._last_week_daily = Cache._stale_cache.last_week_daily
+        end
+        -- Find any stale yearly entry for the current year.
+        if not self._yearly then
+            self._yearly = Cache.findStaleByPrefix(Cache._stale_yearly, year_key_any)
+        end
+        -- Find any stale monthly entry for the current year + mode.
+        if not self._monthly then
+            self._monthly = Cache.findStaleByPrefix(Cache._stale_monthly, month_key_fb)
+        end
+        -- The finished-book count for the reading-goal section: seeded
+        -- straight from the persisted, disk-backed finished-books list
+        -- (see getFinishedBookCountForYear) rather than left nil, so the
+        -- popup doesn't open showing "0 books finished" for a moment
+        -- before _loadAndRebuild() replaces it with the real count a beat
+        -- later.
+        if not self._goal_finished then
+            local goal_year_key = tostring(self.selected_year or tonumber(os.date("%Y")))
+            local known = Cache._goal_finished_books[goal_year_key]
+            if type(known) == "table" then
+                local c = 0
+                for _ in pairs(known) do c = c + 1 end
+                self._goal_finished = Data.applyFinishedOverrides(goal_year_key, c)
+            end
+        end
+    end
+
+    self.mode = VS.normalizeInsightsMode(self.mode or VS.readInsightsMode())
+    self.weekly_chart_mode = VS.normalizeWeeklyChartMode(self.weekly_chart_mode or VS.readWeeklyChartMode())
+
+    -- selected_year needs a value before we can prime year-specific data or
+    -- run _loadAndRebuild.
+    if not self.selected_year then
+        self.selected_year = tonumber(os.date("%Y"))
+    end
+
+    -- Direct-open on a past year (a caller passing selected_year, rather than
+    -- the usual open-on-the-current-year then page): serve that year's
+    -- immutable year-specific data straight from the completed-year cache
+    -- before the first build - fetched synchronously once if it isn't frozen
+    -- yet - exactly as _goToYear does, so the bar-chart auto-fit lands right
+    -- the first time instead of reflowing when the async refresh arrives. The
+    -- current year keeps the stale-then-refresh path handled above.
+    if isCompletedYear(self.selected_year) then
+        self:_primeYearSpecific(true)
+    end
+
+    -- True only on a genuine cold start (e.g. right after a KOReader restart):
+    -- no fresh cache and no stale fallback for any of the core stats. In that
+    -- case _buildUI() shows a "Loading data..." placeholder instead of a
+    -- flash of zeroed-out sections; cleared as soon as _loadAndRebuild()
+    -- brings in real data.
+    self._initial_loading = not (self._streaks or self._yearly or self._monthly
+        or self._all_time or self._last_week or self._goal_finished)
+
+    self.dimen = Geom:new{ w = screen_w, h = screen_h }
+
+    if Device:isTouchDevice() then
+        -- Hold handled at popup level to avoid ScrollableContainer eating inner Hold events.
+        self.ges_events.Swipe = { GestureRange:new{ ges = "swipe", range = self.dimen } }
+        self.ges_events.Hold  = { GestureRange:new{ ges = "hold",  range = self.dimen } }
+    end
+    if Device:hasKeys() then
+        self.key_events.AnyKeyPressed = { { Device.input.group.Any } }
+    end
+
+    -- Build UI immediately with available data; refresh in background.
+    -- Small delay (not 0) so the initial paint actually lands on screen
+    -- before _loadAndRebuild() (which now recomputes all_time/yearly on
+    -- almost every open, not just once a day) can trigger a second redraw.
+    self:_buildUI()
+    UIManager:scheduleIn(0.1, function()
+        if self._closed then return end
+        self:_loadAndRebuild()
+    end)
+end
+
+function ReadingInsightsPopup:onSwipe(arg, ges_ev)
+    if not ges_ev then return false end
+    local dir = ges_ev.direction
+    if dir == "west" or dir == "left"  then return self:onGoToNextYear() end
+    if dir == "east" or dir == "right" then return self:onGoToPrevYear() end
+    if dir == "south" or dir == "down" then
+        if self.readonly then return true end
+        UIManager:close(self)
+        return true
+    end
+    return false
+end
+
+-- Hold dispatch by touch position:
+--   title bar      → cache reload
+--   chart header   → CalendarView for current month
+--   goal value     → edit the reading goal for the currently shown year
+function ReadingInsightsPopup:onHold(arg, ges_ev)
+    if not ges_ev or not ges_ev.pos then return true end
+    local pos = ges_ev.pos
+
+    local title_h = self._title_bar_height
+    if title_h and pos.y <= title_h then
+        local msg = InfoMessage:new{ text = _("Reloading data...") }
+        UIManager:show(msg)
+        UIManager:scheduleIn(0.5, function()
+            UIManager:close(msg)
+            Cache.clearAllCache()
+            -- A full reload is the one place achievements are re-evaluated
+            -- against the (now uncached) database - see lib/achievements.lua.
+            -- Newly earned ones get persisted; the rebuilt goal section then
+            -- reads the updated count from the file.
+            if Achievements then pcall(Achievements.recompute) end
+            self._streaks         = nil
+            self._yearly          = nil
+            self._monthly         = nil
+            self._all_time        = nil
+            self._last_week       = nil
+            self._last_week_daily = nil
+            self:_loadAndRebuild()
+        end)
+        return true
+    end
+
+    if self._current_month_bar_widget then
+        local d = self._current_month_bar_widget.dimen
+        if d and pos.x >= d.x and pos.x <= d.x + d.w
+              and pos.y >= d.y and pos.y <= d.y + d.h then
+            self:openCalendarForCurrentMonth()
+            return true
+        end
+    end
+
+    -- Reading-goal section: a hold on any of its headers/cells runs that
+    -- widget's registered action (see buildInsightsSections' addHold).
+    for _idx, t in ipairs(self._goal_hold_targets or {}) do
+        local d = t.w and t.w.dimen
+        if d and pos.x >= d.x and pos.x <= d.x + d.w
+              and pos.y >= d.y and pos.y <= d.y + d.h then
+            t.fn()
+            return true
+        end
+    end
+
+    return true
+end
+
+-- Opens a numeric picker (long press on the goal value in the reading-goal
+-- section) to set/change that year's target. Saved immediately on "Save";
+-- the popup is rebuilt in place so the new value shows without a full
+-- close/reopen.
+function ReadingInsightsPopup:editReadingGoal(year)
+    local InputDialog = require("ui/widget/inputdialog")
+    local popup_self = self
+    local dialog
+    dialog = InputDialog:new{
+        -- ReadingInsightsPopup is modal, and UIManager stacks a *non*-modal
+        -- window shown over it *underneath* it. A SpinWidget's own inline
+        -- number entry is non-modal, so it landed behind this popup - you
+        -- couldn't see what you typed (only the committed value on Enter),
+        -- and the keyboard covered it. A modal InputDialog instead sits on
+        -- top of the popup and lifts itself above the keyboard like every
+        -- other text field (same pattern as the manual-books add dialog).
+        modal      = true,
+        title      = buildGoalEditTitle(year),
+        input      = tostring(VS.readReadingGoal(year)),
+        input_type = "number",
+        input_hint = "1 - 999",
+        buttons = {
+            {
+                {
+                    text = _("Cancel"),
+                    id   = "close",
+                    callback = function() UIManager:close(dialog) end,
+                },
+                {
+                    text = _("Save"),
+                    is_enter_default = true,
+                    callback = function()
+                        local n = tonumber(dialog:getInputText())
+                        if n then
+                            n = math.floor(n)
+                            if n < 1 then n = 1 elseif n > 999 then n = 999 end
+                            VS.saveReadingGoal(year, n)
+                        end
+                        UIManager:close(dialog)
+                        popup_self:_buildUI()
+                        UIManager:setDirty(popup_self, function()
+                            return "ui", popup_self.popup_frame.dimen
+                        end)
+                    end,
+                },
+            },
+        },
+    }
+    UIManager:show(dialog)
+    dialog:onShowKeyboard()
+end
+
+-- Cycles the insights mode (hours -> days -> books -> hours) and reloads
+-- the monthly chart for it. Bound to both the "Press" key handler
+-- (toggleInsightsMode) and tapping the monthly chart header
+-- (cycleInsightsMode) - kept as two names since that's what the gesture/key
+-- wiring elsewhere calls, but there's only one implementation.
+function ReadingInsightsPopup:cycleInsightsMode()
+    local new_mode
+    if self.mode == VS.INSIGHTS_MODE_HOURS then
+        new_mode = VS.INSIGHTS_MODE_DAYS
+    elseif self.mode == VS.INSIGHTS_MODE_DAYS then
+        new_mode = VS.INSIGHTS_MODE_BOOKS
+    else
+        new_mode = VS.INSIGHTS_MODE_HOURS
+    end
+
+    VS.saveInsightsMode(new_mode)
+    self.mode = new_mode
+
+    -- Only the monthly chart changes with the mode; a past year serves it
+    -- from the frozen cache, the current year from stale + background
+    -- refresh. reset_yearly = false so the (mode-independent) yearly numbers
+    -- on screen don't flicker.
+    self:_primeYearSpecific(false)
+
+    self:_buildUI()
+    UIManager:setDirty(self, function()
+        return "ui", self.popup_frame.dimen
+    end)
+    UIManager:scheduleIn(0, function()
+        if self._closed then return end
+        self:_loadAndRebuild()
+    end)
+    return true
+end
+
+function ReadingInsightsPopup:toggleInsightsMode()
+    return self:cycleInsightsMode()
+end
+
+-- Toggles the "Last week" bar chart between reading time and pages read per
+-- day. No DB re-query is needed: both values are already fetched together
+-- by getLastWeekAll(), so this just flips the persisted display mode and
+-- rebuilds the UI.
+function ReadingInsightsPopup:toggleWeeklyChartMode()
+    local new_mode = (self.weekly_chart_mode == VS.WEEKLY_CHART_MODE_PAGES)
+        and VS.WEEKLY_CHART_MODE_TIME or VS.WEEKLY_CHART_MODE_PAGES
+
+    self.weekly_chart_mode = new_mode
+    VS.saveWeeklyChartMode(new_mode)
+
+    self:_buildUI()
+    UIManager:setDirty(self, function()
+        return "ui", self.popup_frame.dimen
+    end)
+    return true
+end
+
+-- Shared implementation for year navigation: moves selected_year by `delta`
+-- (-1 or +1), staying within the known year range, serves stale yearly/
+-- monthly data for the new year immediately, then reloads for real.
+function ReadingInsightsPopup:_goToYear(delta)
+    local yr = self._year_range or self.year_range
+    if not yr then return true end
+    local new_year = self.selected_year + delta
+    if new_year < yr.min_year or new_year > yr.max_year then return true end
+
+    self.selected_year = new_year
+    self._monthly = nil
+    self._yearly  = nil
+    -- Serve the target year's year-specific data before building: a past
+    -- year exactly, from its frozen cache (so the auto-fit is right on the
+    -- first pass, no reflow); the current year from stale, refreshed by the
+    -- background _loadAndRebuild below.
+    self:_primeYearSpecific(true)
+
+    self:_buildUI()
+    UIManager:setDirty(self, function()
+        return "ui", self.popup_frame.dimen
+    end)
+    UIManager:scheduleIn(0, function()
+        if self._closed then return end
+        self:_loadAndRebuild()
+    end)
+    return true
+end
+
+function ReadingInsightsPopup:onGoToPrevYear()
+    return self:_goToYear(-1)
+end
+
+function ReadingInsightsPopup:onAnyKeyPressed(_, key)
+    if key and key:match({ { "RPgBack", "LPgBack", "Left"  } }) then return self:onGoToPrevYear() end
+    if key and key:match({ { "RPgFwd",  "LPgFwd",  "Right" } }) then return self:onGoToNextYear() end
+    if key and key:match({ { "Press" } }) then return self:toggleInsightsMode() end
+    if self.readonly then return true end
+    UIManager:close(self)
+    return true
+end
+
+function ReadingInsightsPopup:onGoToNextYear()
+    return self:_goToYear(1)
+end
+
+function ReadingInsightsPopup:onShow()
+    if VS.readFullRefreshSetting() then
+        UIManager:setDirty(self, function()
+            return "full", self.popup_frame.dimen
+        end)
+    else
+        UIManager:setDirty(self, function()
+            return "ui", self.popup_frame.dimen
+        end)
+    end
+    return true
+end
+
+function ReadingInsightsPopup:onTapClose()
+    if self.readonly then return true end
+    UIManager:close(self)
+    return true
+end
+
+function ReadingInsightsPopup:onCloseWidget()
+    self._closed = true
+    if self.scroll_container then
+        self.scroll_container:free()
+    end
+    if VS.readFullRefreshSetting() then
+        UIManager:setDirty(nil, "full")
+    else
+        UIManager:setDirty(nil, "ui")
+    end
+end
+
+-- The book-list popups replace this popup and reopen it when they close, so
+-- they need the class and a few of the helpers defined above. Registering
+-- them here (rather than having booklist_view.lua require this file back)
+-- keeps the dependency one-way.
+Heatmap.bind{
+    getCachedFonts = getCachedFonts,
+    parseDateYMD   = Data.parseDateYMD,
+}
+
+BookList.bind{
+    popup_class             = ReadingInsightsPopup,
+    getFinishedBooksForYear = Data.getFinishedBooksForYear,
+    formatHHMMSS            = formatHHMMSS,
+}
+
+-- Module export.
+--
+-- Just the Popup class main.lua instantiates on demand. The setting
+-- accessors that used to be re-exported from here now live in
+-- lib/insights_settings.lua, which main.lua loads itself and hands to this
+-- file - so the Tools-menu entries read and write exactly the same
+-- functions this view does, without the view having to pass them through.
+return {
+    Popup = ReadingInsightsPopup,
+    -- Open the combined current/best streak popup straight from the menu.
+    showStreaks = function()
+        Streak.show(Data.calculateStreaks())
+    end,
+}

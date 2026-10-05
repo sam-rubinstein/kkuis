@@ -1,0 +1,429 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: page_scrubber\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: zh_CN\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Library"
+msgstr "书库"
+
+msgid "Page"
+msgstr "页"
+
+msgid "Pages"
+msgstr "页"
+
+msgid "Added on"
+msgstr "添加于"
+
+msgid "Bookmarked"
+msgstr "已加书签"
+
+msgid "Delete"
+msgstr "删除"
+
+msgid "Jan"
+msgstr "1月"
+
+msgid "Feb"
+msgstr "2月"
+
+msgid "Mar"
+msgstr "3月"
+
+msgid "Apr"
+msgstr "4月"
+
+msgid "May"
+msgstr "5月"
+
+msgid "Jun"
+msgstr "6月"
+
+msgid "Jul"
+msgstr "7月"
+
+msgid "Aug"
+msgstr "8月"
+
+msgid "Sep"
+msgstr "9月"
+
+msgid "Oct"
+msgstr "10月"
+
+msgid "Nov"
+msgstr "11月"
+
+msgid "Dec"
+msgstr "12月"
+
+msgid "No chapters found"
+msgstr "未找到章节"
+
+msgid "Updating highlight…"
+msgstr "正在更新高亮…"
+
+msgid "Edit note"
+msgstr "编辑笔记"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Configuration"
+msgstr "设置"
+
+msgid "UI Scale:"
+msgstr "界面缩放比例:"
+
+msgid "UI Scale (%)"
+msgstr "界面缩放比例 (%)"
+
+msgid "3-Page Grid: Show full pages"
+msgstr "3页网格: 显示整页"
+
+msgid "Page Scrubber: Grid"
+msgstr "Page Scrubber: 网格"
+
+msgid "Page Scrubber: Simple Grid"
+msgstr "Page Scrubber: 简单网格"
+
+msgid "Page Scrubber: Multi-Grid"
+msgstr "Page Scrubber: 多网格"
+
+msgid "Page Scrubber: Menu (Bookmarks)"
+msgstr "Page Scrubber: 菜单 (书签)"
+
+msgid "Page Scrubber: Menu (Highlights)"
+msgstr "Page Scrubber: 菜单 (高亮)"
+
+msgid "Page Scrubber: Index"
+msgstr "Page Scrubber: 目录"
+
+msgid "Export notes of this document"
+msgstr "导出此文档的笔记"
+
+msgid "Notes"
+msgstr "笔记"
+
+msgid "Export as..."
+msgstr "导出为..."
+
+msgid "Exporting..."
+msgstr "正在导出..."
+
+msgid "Saved successfully in:"
+msgstr "成功保存至："
+
+msgid "Failed to export notes"
+msgstr "导出笔记失败"
+
+msgid "Untitled"
+msgstr "无标题"
+
+msgid "Chapter"
+msgstr "章节"
+
+msgid "Reading Pop-Ups"
+msgstr "阅读弹窗"
+
+msgid "Scrubber Dictionary"
+msgstr "Scrubber 字典"
+
+msgid "Standard Buttons in dictionary"
+msgstr "字典中的标准按钮"
+
+msgid "Show external plugin buttons in dictionary"
+msgstr "在字典中显示外部插件按钮"
+
+msgid "Scrubber Selection Menu"
+msgstr "Scrubber 选择菜单"
+
+msgid "Buttons in selection menu"
+msgstr "选择菜单中的按钮"
+
+msgid "Wikipedia"
+msgstr "维基百科"
+
+msgid "Translate"
+msgstr "翻译"
+
+msgid "Highlight"
+msgstr "高亮"
+
+msgid "Search"
+msgstr "搜索"
+
+msgid "Note"
+msgstr "笔记"
+
+msgid "Strikethrough"
+msgstr "删除线"
+
+msgid "Underline"
+msgstr "下划线"
+
+msgid "Invert"
+msgstr "反转"
+
+msgid "AI Assistant"
+msgstr "AI 助手"
+
+msgid "X-Ray"
+msgstr "X-Ray"
+
+msgid "Text size"
+msgstr "文本大小"
+
+msgid "Small"
+msgstr "小"
+
+msgid "Medium"
+msgstr "中"
+
+msgid "Large"
+msgstr "大"
+
+msgid "Adjust Selection"
+msgstr "调整选择"
+
+msgid "Adj"
+msgstr "调整"
+
+msgid "Show chapter marks in slider"
+msgstr "在进度条上显示章节标记"
+
+msgid "Buttons in dictionary"
+msgstr "词典按钮"
+
+msgid "Plugin buttons in dictionary"
+msgstr "词典中的插件按钮"
+
+msgid "Position of selection menu"
+msgstr "选中文本菜单位置"
+
+msgid "Right (Vertical)"
+msgstr "右侧（纵向）"
+
+msgid "Left (Vertical)"
+msgstr "左侧（纵向）"
+
+msgid "Bottom (Horizontal)"
+msgstr "底部（横向）"
+
+msgid "Center (Horizontal)"
+msgstr "居中（横向）"
+
+msgid "Buttons in selection menu"
+msgstr "选中文本菜单按钮"
+
+msgid "Scrubber Selection Menu"
+msgstr "Scrubber 选中文本菜单"
+
+msgid "Scrubber Dictionary"
+msgstr "Scrubber 词典"
+
+msgid "Reverse selection buttons"
+msgstr "反转选择菜单按钮顺序"
+
+msgid "Scrubber Actions"
+msgstr "Scrubber 动作"
+
+msgid "+ Add action"
+msgstr "+ 添加动作"
+
+msgid "Add Scrubber Action"
+msgstr "添加 Scrubber 动作"
+
+msgid "Remove \"%s\" from Scrubber Actions?"
+msgstr "是否从 Scrubber 动作中移除“%s”？"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "OK"
+msgstr "确定"
+
+msgid "Maximum of 8 actions reached. Remove one first."
+msgstr "已达到最多 8 个动作的限制。请先移除一个。"
+
+msgid "No system actions available."
+msgstr "没有可用的系统动作。"
+
+msgid "Action unavailable in this document or view."
+msgstr "该动作在此文档或视图中不可用。"
+
+# 布局与壁纸
+msgid "Layout"
+msgstr "布局"
+
+msgid "Appearance"
+msgstr "外观"
+
+msgid "Wallpaper"
+msgstr "壁纸"
+
+msgid "Choose wallpaper"
+msgstr "选择壁纸"
+
+msgid "Add wallpaper"
+msgstr "添加壁纸"
+
+msgid "None"
+msgstr "无"
+
+# 书名背景样式
+msgid "Book title background"
+msgstr "书名背景"
+
+msgid "Book title style"
+msgstr "书名样式"
+
+msgid "With border"
+msgstr "带边框"
+
+msgid "No border"
+msgstr "无边框"
+
+msgid "Translucent"
+msgstr "半透明"
+
+msgid "Aura"
+msgstr "光晕"
+
+msgid "Off"
+msgstr "关闭"
+
+msgid "Top bar separator line"
+msgstr "顶部顶栏分割线"
+
+# 快捷菜单与字体
+msgid "Quick Menu"
+msgstr "快捷菜单"
+
+msgid "Enable Quick Menu"
+msgstr "启用快捷菜单"
+
+msgid "Start quick menu with..."
+msgstr "启动快捷菜单于..."
+
+msgid "Quick actions"
+msgstr "快捷动作"
+
+msgid "Typography (Aa)"
+msgstr "排版字体 (Aa)"
+
+msgid "Favorite Fonts"
+msgstr "收藏字体"
+
+msgid "+ Add fonts"
+msgstr "+ 添加字体"
+
+msgid "Remove \"%s\" from Favorite Fonts?"
+msgstr "从收藏字体中移除“%s”？"
+
+# 文件夹说明
+msgid "To add your own wallpapers, copy images (.png, .jpg) to:"
+msgstr "如需添加自定义壁纸，请将图片 (.png, .jpg) 复制到："
+
+msgid "Shared folders also detected:"
+msgstr "同时检测到的共享文件夹："
+
+# 系统
+msgid "System Error exporting notes."
+msgstr "导出笔记时发生系统错误。"
+
+# 手势与动作 / RTL
+msgid "Page Scrubber: Index (Table of Content)"
+msgstr "Page Scrubber: 索引 (目录)"
+
+msgid "Page Scrubber: Toggle RTL"
+msgstr "Page Scrubber: 切换 RTL"
+
+msgid "Page Scrubber: RTL (ON)"
+msgstr "Page Scrubber: RTL (开启)"
+
+msgid "Page Scrubber: RTL (OFF)"
+msgstr "Page Scrubber: RTL (关闭)"
+
+# 词典字体大小
+msgid "Dictionary text size"
+msgstr "词典文本大小"
+
+msgid "Very small"
+msgstr "极小"
+
+msgid "Normal"
+msgstr "正常"
+
+msgid "Very large"
+msgstr "极大"
+
+# System Font
+msgid "System Font"
+msgstr "系统字体"
+
+msgid "System Font (Disabled by ZenOS)"
+msgstr "系统字体（已被 ZenOS 禁用）"
+
+msgid "For the changes to apply, KOReader needs to be restarted."
+msgstr "要使更改生效，需要重新启动 KOReader。"
+
+msgid "Restart"
+msgstr "重新启动"
+
+msgid "Restore default order"
+msgstr "恢复默认顺序"
+
+msgid "More"
+msgstr "更多"
+
+msgid "Quick Actions"
+msgstr "快捷动作"
+
+msgid "System Font (Managed by SimpleUI)"
+msgstr "系统字体（由 SimpleUI 管理）"
+
+msgid "The system font is managed by SimpleUI. Restart KOReader to apply it."
+msgstr "系统字体由 SimpleUI 管理。请重新启动 KOReader 以应用它。"
+
+msgid "The system font is managed by SimpleUI. Change it from SimpleUI's settings."
+msgstr "系统字体由 SimpleUI 管理。请在 SimpleUI 设置中对其进行更改。"
+
+msgid "UI font: %1"
+msgstr "界面字体: %1"
+
+msgid "UI font: [Select a font]"
+msgstr "界面字体: [选择字体]"
+
+msgid "UI font: [Disabled]"
+msgstr "界面字体: [已禁用]"
+
+msgid "UI font: [Managed by SimpleUI]"
+msgstr "界面字体: [由 SimpleUI 管理]"
+
+msgid "UI font: [Disabled by ZenOS]"
+msgstr "界面字体: [已被 ZenOS 禁用]"
+
+msgid "Disable font replacement"
+msgstr "禁用字体替换"
+
+msgid "Enable font replacement"
+msgstr "启用字体替换"
+
+msgid "Restart to apply the change"
+msgstr "重新启动以应用更改"
+
+msgid "Restart to apply the UI font change"
+msgstr "重新启动以应用界面字体更改"
+
+
