@@ -14,6 +14,7 @@
 -- to keep values entered on the device inside a list it rebuilds, and
 -- `login(name)`: the installer's KUI_<name> environment variable, or nil when
 -- empty or unset (logins typed into the installer, never stored on the PC).
+-- `ui_font`: "fsme" with the FS Me option, otherwise "inclusivesans".
 --
 -- KOReader must not be running: it rewrites these files from memory on exit.
 
@@ -105,6 +106,7 @@ local recipe = load_table(recipe_path, true, {
     pairs = pairs, ipairs = ipairs, string = string, table = table, math = math,
     type = type, tostring = tostring,
     current = deep_copy(old),
+    ui_font = os.getenv("KUI_UI_FONT") or "inclusivesans",
     login = function(name)
         local v = os.getenv("KUI_" .. name)
         if v and v ~= "" then return v end

@@ -1,10 +1,11 @@
 -- Reading Insights fonts and Shortcuts Toolbar from the original Reddit setup post.
 -- Both plugins keep their settings in settings.reader.lua.
 
--- Inclusive Sans (free, OFL) stands in for the post's FS Me. It stops at Bold,
--- so FS Me's weights move one step down and headings stay lighter than values.
-local F = "./fonts/inclusivesans/InclusiveSans-"
-local WEIGHT = { Heavy = "Bold", Bold = "SemiBold", Regular = "Regular", Light = "Light" }
+-- Inclusive Sans stops at Bold, so its weights move one step down from FS Me.
+local FS_ME = ui_font == "fsme"
+local F = FS_ME and "./fonts/fs_me/FS Me-" or "./fonts/inclusivesans/InclusiveSans-"
+local WEIGHT = FS_ME and { Heavy = "Heavy", Bold = "Bold", Regular = "Regular", Light = "Light" }
+    or { Heavy = "Bold", Bold = "SemiBold", Regular = "Regular", Light = "Light" }
 local ICON15 = "/mnt/us/koreader/icons/hugeicons15/"
 
 local set = {}

@@ -10,6 +10,8 @@ tools/kssh.local
 # Plugins and fonts downloaded but not installed (FS Me: the original setup's
 # commercial UI font, replaced by Inclusive Sans).
 unused/
+# Optional commercial font supplied locally; install only with -UseFsMe / --fs-me.
+kindle/fonts/fs_me/
 # The Reddit post this setup recreates, screenshots, settings mapping notes,
 # other projects and exports.
 reference/

@@ -34,8 +34,8 @@ return {
         lock_rotation = true,
 
         -- UI font (option added by kindle/patches/2--ui-font.lua); crengine family name.
-        -- Inclusive Sans (free, OFL) stands in for the post's FS Me (commercial).
-        ui_font_name = "Inclusive Sans",
+        -- Inclusive Sans is the default; FS Me is installed from local files on request.
+        ui_font_name = ui_font == "fsme" and "FS Me" or "Inclusive Sans",
 
         -- Default book font; static "24pt" cut of Merriweather (text optical size)
         cre_font = "Merriweather 24pt",

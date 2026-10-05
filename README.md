@@ -36,6 +36,10 @@ and opens the next chapter. The home screen's last page has **Clean up**
 
 Options: `-DryRun`, `-Drive G:`, `-Scale 0.85`, `-NoAutostart`,
 `-SkipLogins` (no questions; uses `servers.local` and the Kindle's logins).
+For FS Me instead of Inclusive Sans, put your eight licensed `FS Me-*.otf`
+files in `kindle/fonts/fs_me/` and add `-UseFsMe` (PowerShell) or `--fs-me`
+(bash) on both installer runs. That folder is git-ignored; the font files stay
+local and are copied to the Kindle only when the option is used.
 Settings files are backed up to `Backups/` before every change.
 
 ## Layout
@@ -56,5 +60,5 @@ Settings files are backed up to `Backups/` before every change.
 `tools/kssh.local` (Kindle IP for `tools/kssh.sh`) are git-ignored. No
 addresses or logins are stored in tracked files.
 
-Third-party plugins, fonts and images keep their own licenses. The UI font
-is Inclusive Sans (SIL OFL), a free stand-in for the original setup's FS Me.
+Third-party plugins, fonts and images keep their own licenses. The default UI
+font is Inclusive Sans (SIL OFL); FS Me is available from local font files.

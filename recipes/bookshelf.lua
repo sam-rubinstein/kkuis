@@ -2,7 +2,7 @@
 -- Built for Bookshelf 5.3.1. Font faces are bare file names, resolved through
 -- KOReader's font dirs (koreader/fonts/*, /mnt/us/fonts).
 
-local UI_FONT = "InclusiveSans-Regular.otf" -- free stand-in for the post's FS Me
+local UI_FONT = ui_font == "fsme" and "FS Me-Regular.otf" or "InclusiveSans-Regular.otf"
 local MEM_ICON = "\xee\xa9\x9a"  -- U+EA5A codicon chip, same glyph as Simple UI's status bar
 local HDD_ICON = "\xef\x82\xa0"  -- nf-fa-hdd_o
 

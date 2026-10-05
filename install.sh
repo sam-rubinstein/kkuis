@@ -25,12 +25,14 @@
 # Needs Lua 5.3 or newer (lua5.4 from your package manager, or Homebrew's lua).
 # On Windows the bundled tools/lua/lua55.exe is used. Set LUA=/path/to/lua to pick one.
 #
-# Usage: ./install.sh [--drive PATH] [--dry-run] [--scale N]
+# Usage: ./install.sh [--drive PATH] [--dry-run] [--scale N] [--fs-me]
 #   -d, --drive PATH  Kindle mount point, e.g. /Volumes/Kindle or /media/$USER/Kindle
 #                     (found automatically when only one Kindle is connected)
 #   -n, --dry-run     show what would be changed without writing anything
 #   -s, --scale N     home screen scale between 0.5 and 1.0, instead of the one
 #                     worked out from the screen size (0.85 suits a 6" 1072x1448 screen)
+#   --fs-me           install locally supplied FS Me fonts from kindle/fonts/fs_me
+#                     and use them for the UI, Bookshelf, and Reading Insights
 #   --no-autostart    don't install the KOReader autostart (emergency.sh); without
 #                     this, KOReader starts by itself after the Kindle reboots
 #   --skip-logins     don't ask anything: keep the Kindle's logins and use the
@@ -39,6 +41,7 @@
 ROOT=$(cd "$(dirname "$0")" && pwd)
 KINDLE="$ROOT/kindle"   # everything that goes onto the Kindle
 APPLY="$ROOT/tools/apply_settings.lua"
+FS_ME_DIR="$KINDLE/fonts/fs_me"
 
 # KOReader version this setup was built and tested on.
 TESTED_KOREADER=v2026.07.2
@@ -53,6 +56,7 @@ DRY_RUN=0
 SCALE=
 NO_AUTOSTART=0
 SKIP_LOGINS=0
+USE_FS_ME=0
 
 usage() { sed -n '2,/^$/s/^# \{0,1\}//p' "$0"; exit "${1:-0}"; }
 
@@ -63,6 +67,7 @@ while [ $# -gt 0 ]; do
         -n|--dry-run) DRY_RUN=1; shift ;;
         -s|--scale)   SCALE=$2; shift 2 ;;
         --scale=*)    SCALE=${1#*=}; shift ;;
+        --fs-me)      USE_FS_ME=1; shift ;;
         --no-autostart) NO_AUTOSTART=1; shift ;;
         --skip-logins) SKIP_LOGINS=1; shift ;;
         -h|--help)    usage 0 ;;
@@ -82,6 +87,14 @@ info() { printf '   %s\n' "$1"; }
 warn() { printf '   %s! %s%s\n' "$C_WARN" "$1" "$C_END"; WARNINGS="$WARNINGS    - $1
 "; }
 fail() { printf '\n%s%s%s\n' "$C_FAIL" "$1" "$C_END" >&2; exit 1; }
+
+if [ "$USE_FS_ME" = 1 ]; then
+    for name in 'FS Me-Regular.otf' 'FS Me-Bold.otf' 'FS Me-Heavy.otf' \
+                'FS Me-Light.otf' 'FS Me-Italic.otf' 'FS Me-Bold Italic.otf' \
+                'FS Me-Heavy Italic.otf' 'FS Me-Light Italic.otf'; do
+        [ -f "$FS_ME_DIR/$name" ] || fail "FS Me font missing: $FS_ME_DIR/$name. Place your licensed OTF files there, or omit --fs-me."
+    done
+fi
 
 # ── Lua ─────────────────────────────────────────────────────────────────────
 
@@ -298,6 +311,7 @@ families=
 for family in "$KINDLE"/fonts/*/; do
     [ -d "$family" ] || continue
     name=$(basename "$family")
+    [ "$name" = fs_me ] && [ "$USE_FS_ME" = 0 ] && continue
     found=0
     for f in "$family"*.ttf "$family"*.otf; do
         [ -f "$f" ] || continue
@@ -542,6 +556,8 @@ trap 'rm -rf "$TMP"' EXIT
 sed -E "s/local S = [0-9.]+/local S = $SCALE/" "$ROOT/recipes/profile_1072x1448.lua" > "$TMP/profile.lua"
 
 R="$ROOT/recipes"
+if [ "$USE_FS_ME" = 1 ]; then export KUI_UI_FONT=fsme
+else export KUI_UI_FONT=inclusivesans; fi
 apply_recipe "$KO/settings.reader.lua" "$R/koreader.lua" --merge
 apply_recipe "$KO/settings.reader.lua" "$R/reader_plugins.lua" --merge
 if [ "$FIRST_PASS" = 1 ]; then apply_recipe "$SUI" "$R/simpleui.lua"

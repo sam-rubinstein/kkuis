@@ -33,6 +33,10 @@
     Home screen scale between 0.5 and 1.0, instead of the one worked out from
     the screen size (0.85 suits a 6" 1072x1448 screen).
 
+.PARAMETER UseFsMe
+    Install locally supplied FS Me fonts and use FS Me for the UI, Bookshelf,
+    and Reading Insights. Place the eight OTF files in kindle\fonts\fs_me.
+
 .PARAMETER NoAutostart
     Don't install the KOReader autostart (emergency.sh). Without this, KOReader
     starts by itself after the Kindle reboots; delete emergency.sh from the
@@ -52,6 +56,7 @@ param(
     [string]$Drive,
     [switch]$DryRun,
     [double]$Scale = 0,
+    [switch]$UseFsMe,
     [switch]$NoAutostart,
     [switch]$SkipLogins
 )
@@ -61,6 +66,10 @@ $Root   = $PSScriptRoot
 $Kindle = Join-Path $Root 'kindle'   # everything that goes onto the Kindle
 $Lua    = Join-Path $Root 'tools\lua\lua55.exe'
 $Apply  = Join-Path $Root 'tools\apply_settings.lua'
+$FsMeDir = Join-Path $Kindle 'fonts\fs_me'
+$FsMeFiles = @('FS Me-Regular.otf', 'FS Me-Bold.otf', 'FS Me-Heavy.otf',
+               'FS Me-Light.otf', 'FS Me-Italic.otf', 'FS Me-Bold Italic.otf',
+               'FS Me-Heavy Italic.otf', 'FS Me-Light Italic.otf')
 
 # KOReader version this setup was built and tested on.
 $TestedKOReader = 'v2026.07.2'
@@ -78,6 +87,14 @@ function Fail($text)  {
     exit 1
 }
 $script:Warnings = @()
+
+if ($UseFsMe) {
+    foreach ($name in $FsMeFiles) {
+        if (-not (Test-Path -LiteralPath (Join-Path $FsMeDir $name) -PathType Leaf)) {
+            Fail "FS Me font missing: $FsMeDir\$name. Place your licensed OTF files there, or omit -UseFsMe."
+        }
+    }
+}
 
 # ── Find the Kindle ─────────────────────────────────────────────────────────
 
@@ -216,7 +233,8 @@ Info "$n patches"
 
 Step 'Fonts'
 # Each folder in kindle\fonts becomes koreader\fonts\<folder>.
-$families = @(Get-ChildItem "$Kindle\fonts" -Directory | Sort-Object Name)
+$families = @(Get-ChildItem "$Kindle\fonts" -Directory |
+    Where-Object { $UseFsMe -or $_.Name -ne 'fs_me' } | Sort-Object Name)
 foreach ($family in $families) {
     $fonts = @(Get-ChildItem $family.FullName -File | Where-Object { $_.Extension -match '^\.(ttf|otf)$' })
     if ($fonts.Count -eq 0) { Warn "No fonts in $($family.FullName)"; continue }
@@ -420,6 +438,7 @@ $scaleText = $Scale.ToString('0.00', [System.Globalization.CultureInfo]::Invaria
     Set-Content $profile -Encoding UTF8
 
 $R = "$Root\recipes"
+$env:KUI_UI_FONT = if ($UseFsMe) { 'fsme' } else { 'inclusivesans' }
 Apply-Recipe "$KO\settings.reader.lua" "$R\koreader.lua" -Merge
 Apply-Recipe "$KO\settings.reader.lua" "$R\reader_plugins.lua" -Merge
 Apply-Recipe $SUI "$R\simpleui.lua" -Merge:(-not $firstPass)
@@ -432,6 +451,7 @@ New-Item -ItemType Directory -Force "$KO\settings\bookshelf" | Out-Null
 Apply-Recipe "$KO\settings\bookshelf\settings.lua" "$R\bookshelf.lua" -Merge
 Apply-Recipe "$KO\settings\bookends.lua" "$R\bookends.lua" -Merge
 
+Remove-Item env:KUI_UI_FONT -ErrorAction SilentlyContinue
 foreach ($v in $LoginVars) { Remove-Item "env:$v" -ErrorAction SilentlyContinue }
 Remove-Item $tmp -Recurse -Force
 
