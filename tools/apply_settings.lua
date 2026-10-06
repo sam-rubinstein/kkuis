@@ -38,6 +38,7 @@ local function load_table(path, must_exist, env)
     end
     local src = f:read("a")
     f:close()
+    src = src:gsub("^\239\187\191", "") -- UTF-8 BOM (Notepad, PowerShell 5.1)
     local chunk, err = load(src, "@" .. path, "t", env or {})
     if not chunk then error(err) end
     local ok, t = pcall(chunk)

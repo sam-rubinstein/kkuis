@@ -434,8 +434,11 @@ New-Item -ItemType Directory -Force $tmp | Out-Null
 # Screen profile: the 1072x1448 profile with this Kindle's scale.
 $profile = Join-Path $tmp 'profile.lua'
 $scaleText = $Scale.ToString('0.00', [System.Globalization.CultureInfo]::InvariantCulture)
-(Get-Content "$Root\recipes\profile_1072x1448.lua" -Raw) -replace 'local S = [0-9.]+', "local S = $scaleText" |
-    Set-Content $profile -Encoding UTF8
+# .NET I/O, not Get/Set-Content: Windows PowerShell 5.1 reads BOM-less files
+# as ANSI and writes UTF8 with a BOM, which Lua can't parse.
+$utf8 = New-Object System.Text.UTF8Encoding $false
+$src = [System.IO.File]::ReadAllText("$Root\recipes\profile_1072x1448.lua", $utf8)
+[System.IO.File]::WriteAllText($profile, ($src -replace 'local S = [0-9.]+', "local S = $scaleText"), $utf8)
 
 $R = "$Root\recipes"
 $env:KUI_UI_FONT = if ($UseFsMe) { 'fsme' } else { 'inclusivesans' }
