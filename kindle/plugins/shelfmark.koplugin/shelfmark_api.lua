@@ -3,9 +3,11 @@ Small client for the Shelfmark web API.
 
 TLS: KOReader's LuaSec defaults to verify = "none" and ships no CA bundle, so
 HTTPS requests made the usual way accept any certificate. This client
-verifies the server against the root certificates bundled next to it
-(shelfmark_roots.pem) and checks that the certificate is for the server's
-host name, which LuaSec does not do by itself.
+verifies the server against Mozilla's root certificates (KOReader's own
+data/ca-bundle.crt, or the copy bundled next to it in shelfmark_roots.pem)
+and checks that the certificate is for the server's host name, which LuaSec
+does not do by itself. Only roots are trusted, never one CA: behind
+Cloudflare the issuer changes between networks and renewals.
 
 Auth: Shelfmark's session cookie, from /api/auth/login (local account).
 ]]
@@ -113,6 +115,21 @@ local function secureCreate(host, cafile)
         end
         return conn
     end
+end
+
+-- KOReader ships Mozilla's roots as data/ca-bundle.crt (relative to its
+-- install dir, the working directory) and refreshes them every release.
+-- Use that when present, else `fallback` (the plugin's own copy).
+Api.KOREADER_CA_BUNDLE = "data/ca-bundle.crt"
+
+function Api.pickCafile(fallback)
+    local fh = io.open(Api.KOREADER_CA_BUNDLE, "rb")
+    if fh then
+        local size = fh:seek("end")
+        fh:close()
+        if size and size > 0 then return Api.KOREADER_CA_BUNDLE end
+    end
+    return fallback
 end
 
 -- ── Client ──────────────────────────────────────────────────────────────────

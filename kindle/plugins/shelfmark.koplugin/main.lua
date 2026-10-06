@@ -199,7 +199,7 @@ end
 
 function Shelfmark:api()
     local s = settings()
-    local cafile = (self.path or ".") .. "/shelfmark_roots.pem"
+    local cafile = Api.pickCafile((self.path or ".") .. "/shelfmark_roots.pem")
     return Api.new{
         base_url = s.server_url,
         cafile = cafile,

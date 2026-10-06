@@ -162,7 +162,7 @@ function Manga:api()
     local s = settings()
     return Api.new{
         base_url = s.server_url,
-        cafile = (self.path or ".") .. "/roots.pem",
+        cafile = Api.pickCafile((self.path or ".") .. "/roots.pem"),
         username = s.username,
         password = s.password,
     }
