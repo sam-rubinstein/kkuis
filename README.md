@@ -2,12 +2,13 @@
 
 Sets up KOReader on a jailbroken Kindle in one go: the look (Simple UI home
 screen, fonts, icons, screensavers, plugins, reader defaults) and the hookup to
-a self-hosted library, so books and manga are requested from the Kindle,
-downloaded by the home server, and read from one catalog.
+a self-hosted library, so books and manga are requested from the Kindle and
+downloaded by the home server. Books come straight to the Kindle; manga is
+read from the Grimmory catalog.
 
 | On the Kindle | Talks to | Does |
 |---|---|---|
-| **Shelfmark** tab | Shelfmark | Search a book, the server downloads it into Grimmory |
+| **Shelfmark** tab | Shelfmark | Search a book; when the server has it, the Kindle saves it to `.books` and offers to open it |
 | **Suwayomi** tab (`kindle/plugins/manga.koplugin`) | Suwayomi-Server (+ Byparr) | Search manga across sources, the server downloads chapters into Grimmory |
 | **Catalog** tab | Grimmory (OPDS) | Browse and download anything in the library |
 | Progress sync | Grimmory | Reading position, matched by file |

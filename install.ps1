@@ -530,8 +530,8 @@ if ($DryRun) {
 } else {
     Write-Host @"
    Eject the Kindle and start KOReader.
-   Nav bar: Shelfmark asks for books, Suwayomi for manga; both land in
-   Grimmory. Catalog (Grimmory) downloads them to read.
+   Nav bar: Shelfmark saves books to the Kindle, ready to open.
+   Suwayomi sends manga to Grimmory; Catalog (Grimmory) downloads it.
    Settings backup: $Backup
 "@ -ForegroundColor Green
 }
