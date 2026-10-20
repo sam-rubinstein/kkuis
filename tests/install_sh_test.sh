@@ -19,6 +19,19 @@ test_first_run_copies_files_and_asks_to_start_koreader() {
     assert_missing "$KINDLE/koreader/settings/kindle_ui_installed.txt"
 }
 
+test_reports_warm_light_on_models_that_have_it() {
+    make_kindle "$KINDLE" KindlePaperWhite6
+    run_install --drive "$KINDLE" --skip-logins --dry-run
+    assert_status 0 &&
+    assert_output 'Warm light: yes'
+}
+
+test_reports_no_warm_light_on_older_models() {
+    run_install --drive "$KINDLE" --skip-logins --dry-run
+    assert_status 0 &&
+    assert_output 'Warm light: no'
+}
+
 test_second_run_applies_settings() {
     simpleui_started "$KINDLE"
     run_install --drive "$KINDLE" --skip-logins

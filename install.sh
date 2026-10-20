@@ -208,6 +208,13 @@ if [ -f "$KO/git-rev" ]; then KO_VERSION=$(tr -d ' \r\n' < "$KO/git-rev"); else 
 info "Model:    $MODEL"
 info "Screen:   ${WIDTH}x${HEIGHT} @ $DPI dpi"
 info "KOReader: $KO_VERSION ($FLOAT_NAME)"
+# Models KOReader drives a warm light on (hasNaturalLight in its Kindle device
+# list); Simple UI's quick settings then show a Warmth row under Frontlight.
+case "$MODEL" in
+    KindleOasis3|KindlePaperWhite5|KindlePaperWhite5SE|KindlePaperWhite6|KindleScribe|\
+    KindleScribe3|KindleColorSoft|KindleScribeColorSoft) info 'Warm light: yes' ;;
+    *) info 'Warm light: no' ;;
+esac
 if [ "$KO_VERSION" != "$TESTED_KOREADER" ]; then
     warn "This setup was tested on KOReader $TESTED_KOREADER. Update KOReader if plugins misbehave."
 fi
