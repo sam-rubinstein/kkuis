@@ -32,7 +32,8 @@
 #                     (found automatically when only one Kindle is connected)
 #   -n, --dry-run     show what would be changed without writing anything
 #   -s, --scale N     home screen scale between 0.5 and 1.0, instead of the one
-#                     worked out from the screen size (0.85 suits a 6" 1072x1448 screen)
+#                     worked out from the screen size (0.85, or less on a screen
+#                     smaller than 6" 1072x1448)
 #   --fs-me           install locally supplied FS Me fonts from kindle/fonts/fs_me
 #                     and use them for the UI, Bookshelf, and Reading Insights
 #   --no-autostart    don't install the KOReader autostart (emergency.sh); without
@@ -282,13 +283,15 @@ if [ "$KO_VERSION" != "$TESTED_KOREADER" ]; then
     warn "This setup was tested on KOReader $TESTED_KOREADER. Update KOReader if plugins misbehave."
 fi
 
-# Home screen scale: the design screen (1264x1680 @ 300 dpi) at 1.0, smaller
-# screens shrink to fit, rounded to 0.05.
+# Home screen scale: the screen's size in inches against the original design
+# screen (1264x1680 @ 300 dpi). Smaller screens shrink to fit, but the scale is
+# never above 0.85, which suits both a 6" 1072x1448 and a 7" 1272x1696 Kindle.
+# Rounded to 0.05. Same as tools/HomeScale.ps1 for install.ps1.
 if [ -z "$SCALE" ]; then
     SCALE=$(awk -v h="$HEIGHT" -v w="$WIDTH" -v dpi="$DPI" 'BEGIN {
         r = (h / dpi) / (1680 / 300); rw = (w / dpi) / (1264 / 300)
         if (rw < r) r = rw
-        if (r > 1) r = 1; if (r < 0.5) r = 0.5
+        if (r > 0.85) r = 0.85; if (r < 0.5) r = 0.5
         printf "%.2f", int(r * 20 + 0.5) / 20 }')
 else
     awk -v s="$SCALE" 'BEGIN { exit !(s + 0 >= 0.5 && s + 0 <= 1.0) }' || fail "--scale must be between 0.5 and 1.0."

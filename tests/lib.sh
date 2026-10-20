@@ -32,8 +32,10 @@ teardown() { rm -rf "$WORK"; }
 
 # make_kindle DIR MODEL [no-dpi]: a Kindle where KOReader has started once.
 # no-dpi: the log has no "Screen density" line, as on a Paperwhite 6.
+# SCREEN_W and SCREEN_H set the logged screen size (default 1072x1448).
 make_kindle() {
     local dir=$1 model=$2 dpi_line='10/20/26-10:00:02 INFO  Screen density set to 300 dpi'
+    local w=${SCREEN_W:-1072} h=${SCREEN_H:-1448}
     [ "$3" != no-dpi ] || dpi_line=''
     mkdir -p "$dir/documents" "$dir/koreader/plugins" "$dir/koreader/settings"
     : > "$dir/koreader/reader.lua"
@@ -42,8 +44,8 @@ make_kindle() {
     cat > "$dir/koreader/crash.log" <<EOF
 10/20/26-10:00:00 INFO  initializing for device $model
 10/20/26-10:00:01 INFO  framebuffer resolution: {
-    h = 1448,
-    w = 1072
+    h = $h,
+    w = $w
 }
 $dpi_line
 EOF

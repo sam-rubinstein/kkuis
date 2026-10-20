@@ -39,6 +39,26 @@ test_dpi_comes_from_the_model_when_the_log_has_none() {
     assert_output 'Screen:   1072x1448 @ 300 dpi'
 }
 
+test_6_inch_screen_gets_home_scale_0_85() {
+    run_install --drive "$KINDLE" --skip-logins --dry-run
+    assert_status 0 &&
+    assert_output 'Home screen scale: 0.85'
+}
+
+test_7_inch_screen_gets_home_scale_0_85() {
+    SCREEN_W=1272 SCREEN_H=1696 make_kindle "$KINDLE" KindlePaperWhite6
+    run_install --drive "$KINDLE" --skip-logins --dry-run
+    assert_status 0 &&
+    assert_output 'Home screen scale: 0.85'
+}
+
+test_scale_option_overrides_the_home_scale() {
+    SCREEN_W=1272 SCREEN_H=1696 make_kindle "$KINDLE" KindlePaperWhite6
+    run_install --drive "$KINDLE" --skip-logins --dry-run --scale 1.0
+    assert_status 0 &&
+    assert_output 'Home screen scale: 1.00'
+}
+
 test_unknown_model_without_dpi_fails() {
     make_kindle "$KINDLE" KindleFuture9 no-dpi
     run_install --drive "$KINDLE" --skip-logins --dry-run
