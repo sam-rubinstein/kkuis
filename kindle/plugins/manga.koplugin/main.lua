@@ -34,6 +34,7 @@ local T = require("ffi/util").template
 
 local Api = require("suwayomi_api")
 local Saver = require("manga_saver")
+local Next = require("manga_next")
 
 local SETTINGS_KEY = "manga"
 local LANGS = { en = true }       -- source languages offered
@@ -315,6 +316,36 @@ local function saver()
     end
     return Shared.saver
 end
+
+-- What "Read next" in kindle/patches/2-manga-cleanup.lua uses to get the
+-- next chapter from the server (package.loaded.kindle_ui_manga).
+local Bridge = {}
+
+-- See manga_next.lua: the chapter after `number`, false, or nil, error.
+function Bridge.findNext(file, series, number)
+    if not Shared.instance then return nil, _("Suwayomi isn't ready yet.") end
+    return Next.find(Shared.instance:api(), settings().saved, file, series, number)
+end
+
+-- Fetch a chapter the server has to `path`. Blocks: run it in a subprocess.
+function Bridge.download(chapter_id, path)
+    return Shared.instance:api():downloadChapter(chapter_id, path)
+end
+
+-- Count a fetched chapter as on this device.
+function Bridge.remember(chapter_id, path)
+    settings().saved[tostring(chapter_id)] = path
+    saveSettings()
+end
+
+-- Queue a chapter on the server; it's saved here (and offered) when ready.
+function Bridge.queue(chapter)
+    local res = Shared.instance:api():gql(Q_ENQUEUE, { ids = { chapter.id } })
+    if res.ok then saver():watch(chapter.title, { chapter }) end
+    return res
+end
+
+package.loaded["kindle_ui_manga"] = Bridge
 
 -- ── Menu window with back navigation (as in shelfmark.koplugin) ─────────────
 

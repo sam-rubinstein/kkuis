@@ -113,6 +113,16 @@ function http.request(reqt)
         if payload.query:find("enqueueChapterDownloads", 1, true) then
             for _i, cid in ipairs(payload.variables.ids) do server.enqueued[#server.enqueued + 1] = cid end
             body = reply({ data = { enqueueChapterDownloads = { downloadStatus = { state = "STARTED" } } } })
+        elseif payload.query:find("chapter(id:", 1, true) then -- read next: which manga
+            local known = server.chapters[payload.variables.id]
+            body = reply({ data = { chapter = known and { id = payload.variables.id, mangaId = 1 } } })
+        elseif payload.query:find("manga(id:", 1, true) then -- read next: its chapters
+            local nodes = {}
+            for cid, c in pairs(server.chapters) do
+                nodes[#nodes + 1] = { id = cid, name = "Ch. " .. c.number, chapterNumber = c.number,
+                    isDownloaded = c.downloaded or false, sourceOrder = cid }
+            end
+            body = reply({ data = { manga = { id = 1, title = "Medalist", chapters = { nodes = nodes } } } })
         else -- the saver's status check
             local nodes = {}
             for _i, cid in ipairs(payload.variables.ids) do
@@ -174,8 +184,8 @@ end
 local tests = {}
 
 function tests.asked_chapters_are_saved_here_and_offered_to_open()
-    server.chapters[10] = { downloaded = true, file = "Medalist - Ch. 1.cbz" }
-    server.chapters[11] = { downloaded = false, file = "Medalist - Ch. 2.cbz" }
+    server.chapters[10] = { downloaded = true, number = 1, file = "Medalist - Ch. 1.cbz" }
+    server.chapters[11] = { downloaded = false, number = 2, file = "Medalist - Ch. 2.cbz" }
     local chapters = {
         { id = 10, name = "Ch. 1", chapterNumber = 1, isDownloaded = true },
         { id = 11, name = "Ch. 2", chapterNumber = 2, isDownloaded = false },
@@ -221,6 +231,32 @@ function tests.chapters_on_this_device_are_not_asked_for_again()
     assert(subtitle:find("2 on this device", 1, true), subtitle)
     local items = plugin:mangaItems(state)
     assert(items[2].mandatory == "1 new", tostring(items[2].mandatory))
+end
+
+function tests.read_next_gets_the_following_chapter_from_suwayomi()
+    local bridge = package.loaded["kindle_ui_manga"]
+    assert(bridge, "no bridge for the manga patch")
+    server.chapters[12] = { downloaded = false, number = 3, file = "Medalist - Ch. 3.cbz" }
+    server.chapters[13] = { downloaded = true, number = 4, file = "Medalist - Ch. 4.cbz" }
+    local ch2 = settings_store.manga.saved["11"]
+
+    local nxt, err = bridge.findNext(ch2, "Medalist", 2)
+    assert(nxt and nxt.id == 12 and not nxt.isDownloaded, tostring(err or (nxt and nxt.id)))
+    local res = bridge.queue(nxt)
+    assert(res.ok, tostring(res.error))
+    assert(server.enqueued[#server.enqueued] == 12, "not queued on the server")
+    server.chapters[12].downloaded = true
+    run_scheduled()
+    assert(exists(dir .. "/books/Medalist - Ch. 3.cbz"), "queued chapter not saved")
+    assert(last_shown().text:find("Saved a chapter of “Medalist”", 1, true), tostring(last_shown().text))
+
+    -- One the server already has: downloaded right away by the patch.
+    nxt = bridge.findNext(settings_store.manga.saved["12"], "Medalist", 3)
+    assert(nxt and nxt.id == 13 and nxt.isDownloaded, "next after 3: " .. tostring(nxt and nxt.id))
+    local part = dir .. "/books/.kui-next.cbz"
+    assert(bridge.download(nxt.id, part).ok, "download failed")
+    bridge.remember(nxt.id, part)
+    assert(settings_store.manga.saved["13"] == part, "not remembered")
 end
 
 -- ── Runner ──────────────────────────────────────────────────────────────────
