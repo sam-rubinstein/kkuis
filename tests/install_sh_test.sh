@@ -99,6 +99,51 @@ EOF
     assert_equal "$(setting "$file" shelfmark download_dir)" /mnt/us/.books 'Shelfmark download_dir'
 }
 
+test_grimmory_and_the_catalog_tab_are_removed() {
+    simpleui_started "$KINDLE"
+    local settings="$KINDLE/koreader/settings"
+    # What earlier installs left: Grimmory's catalog and sync, a Catalog tab.
+    : > "$settings/kindle_ui_installed.txt"
+    cat > "$settings/opds.lua" <<'EOF'
+return { servers = {
+    { title = "Grimmory", url = "https://grimmory.example.com/api/v1/opds", username = "u", password = "p" },
+    { title = "Gutenberg", url = "https://m.gutenberg.org/ebooks.opds/" },
+} }
+EOF
+    cat > "$settings/kosync.lua" <<'EOF'
+return { settings = { custom_server = "https://grimmory.example.com/api/koreader",
+    username = "u", userkey = "k", sync_forward = 1 } }
+EOF
+    cat > "$settings/simpleui/sui_settings.lua" <<'EOF'
+return { simpleui_layout = "x",
+    simpleui_bar_tabs = { "custom_qa_1", "custom_qa_3", "homescreen", "custom_qa_4", "custom_qa_2", "power" },
+    simpleui_qa_list = { "custom_qa_1", "custom_qa_2", "custom_qa_3", "custom_qa_4" },
+    simpleui_qa_custom_qa_2 = { label = "Catalog", dispatcher_action = "opds_show_catalog" } }
+EOF
+    run_install --drive "$KINDLE" --skip-logins
+    local sui="$settings/simpleui/sui_settings.lua"
+    assert_status 0 &&
+    assert_no_output 'Grimmory' &&
+    assert_equal "$(setting "$settings/opds.lua" servers)" 'https://m.gutenberg.org/ebooks.opds/' 'OPDS catalogs' &&
+    assert_equal "$(setting "$settings/kosync.lua" settings custom_server)" nil 'sync server' &&
+    assert_equal "$(setting "$settings/kosync.lua" settings userkey)" nil 'sync login' &&
+    assert_equal "$(setting "$sui" simpleui_bar_tabs)" 'custom_qa_1,custom_qa_3,homescreen,custom_qa_4,power' 'tabs' &&
+    assert_equal "$(setting "$sui" simpleui_qa_list)" 'custom_qa_1,custom_qa_3,custom_qa_4' 'quick actions' &&
+    assert_equal "$(setting "$sui" simpleui_qa_custom_qa_2)" nil 'Catalog action'
+}
+
+test_someone_elses_sync_server_is_kept() {
+    simpleui_started "$KINDLE"
+    cat > "$KINDLE/koreader/settings/kosync.lua" <<'EOF'
+return { settings = { custom_server = "https://sync.example.org", username = "me", userkey = "k" } }
+EOF
+    run_install --drive "$KINDLE" --skip-logins
+    local file="$KINDLE/koreader/settings/kosync.lua"
+    assert_status 0 &&
+    assert_equal "$(setting "$file" settings custom_server)" https://sync.example.org 'sync server' &&
+    assert_equal "$(setting "$file" settings username)" me 'sync login'
+}
+
 test_dry_run_writes_nothing() {
     simpleui_started "$KINDLE"
     run_install --drive "$KINDLE" --skip-logins --dry-run

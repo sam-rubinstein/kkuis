@@ -371,7 +371,8 @@ function M.cleanupFinished()
     end
     if #files > 6 then names[#names + 1] = T(_("…and %1 more"), #files - 6) end
     UIManager:show(ConfirmBox:new{
-        text = T(_("Delete %1 finished books and chapters (%2) from this Kindle?\n\n%3\n\nThey stay in Grimmory: download them again from Catalog any time."),
+        text = T(_("Delete %1 finished books and chapters (%2) from this Kindle?\n\n%3\n\n" ..
+                "The servers keep their copies: get them again from Shelfmark or Suwayomi any time."),
             #files, util.getFriendlySize(bytes), table.concat(names, "\n")),
         ok_text = _("Delete"),
         ok_callback = function()

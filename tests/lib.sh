@@ -78,7 +78,8 @@ start_koreader() {
 }
 
 # setting FILE KEY...: prints the value at KEY.KEY... in a KOReader settings
-# file (a Lua file that returns a table), or "nil" when it isn't there.
+# file (a Lua file that returns a table), or "nil" when it isn't there. A
+# list prints as its items joined by commas (tables in it by their "url").
 setting() {
     "$(find_lua)" - "$@" <<'EOF'
 local file = arg[1]
@@ -86,6 +87,11 @@ local value = dofile(file)
 for i = 2, #arg do
     if type(value) ~= "table" then value = nil break end
     value = value[arg[i]]
+end
+if type(value) == "table" and #value > 0 then
+    local items = {}
+    for i, v in ipairs(value) do items[i] = type(v) == "table" and tostring(v.url) or tostring(v) end
+    value = table.concat(items, ",")
 end
 print(tostring(value))
 EOF

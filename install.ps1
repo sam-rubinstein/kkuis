@@ -17,10 +17,9 @@
 
     The model, screen size and dpi come from KOReader's own log (crash.log).
 
-    The settings step asks for the server addresses (Shelfmark, Suwayomi,
-    Grimmory; remembered in servers.local) and for this Kindle's logins:
-    Shelfmark, Suwayomi, Grimmory's OPDS catalog and Grimmory's progress
-    sync. Logins go straight onto the Kindle and are not stored on this PC.
+    The settings step asks for the server addresses (Shelfmark and Suwayomi;
+    remembered in servers.local) and for this Kindle's logins to them.
+    Logins go straight onto the Kindle and are not stored on this PC.
     Leave a username empty to keep the login the Kindle already has.
 
 .PARAMETER Drive
@@ -430,15 +429,16 @@ function Set-LoginVar($name, $value) {
 $Interactive = -not ($SkipLogins -or $DryRun -or [Console]::IsInputRedirected)
 
 # ── Server addresses ────────────────────────────────────────────────────────
-# Shelfmark, Suwayomi and Grimmory are asked for here so they never live in
-# the repo. They're remembered (addresses only, no logins) in servers.local
-# next to this script, which git ignores, so later runs just confirm them.
+# Shelfmark and Suwayomi are asked for here so they never live in the repo.
+# They're remembered (addresses only, no logins) in servers.local next to
+# this script, which git ignores, so later runs just confirm them. (A
+# GRIMMORY_URL line left by older versions is ignored and dropped.)
 $ServersFile = Join-Path $Root 'servers.local'
-$Servers = [ordered]@{ SHELFMARK = ''; SUWAYOMI = ''; GRIMMORY = '' }
-$ServerNames = @{ SHELFMARK = 'Shelfmark'; SUWAYOMI = 'Suwayomi'; GRIMMORY = 'Grimmory' }
+$Servers = [ordered]@{ SHELFMARK = ''; SUWAYOMI = '' }
+$ServerNames = @{ SHELFMARK = 'Shelfmark'; SUWAYOMI = 'Suwayomi' }
 if (Test-Path $ServersFile) {
     foreach ($line in Get-Content $ServersFile) {
-        if ($line -match '^\s*(SHELFMARK|SUWAYOMI|GRIMMORY)_URL\s*=\s*(\S*)\s*$') { $Servers[$Matches[1]] = $Matches[2] }
+        if ($line -match '^\s*(SHELFMARK|SUWAYOMI)_URL\s*=\s*(\S*)\s*$') { $Servers[$Matches[1]] = $Matches[2] }
     }
 }
 if ($Interactive) {
@@ -465,15 +465,6 @@ if (-not $Interactive) {
     if ($p) { Set-LoginVar 'KUI_SHELFMARK_PASS' $p }
     $p = Read-Login 'SUWAYOMI' 'Suwayomi'
     if ($p) { Set-LoginVar 'KUI_SUWAYOMI_PASS' $p }
-    $p = Read-Login 'OPDS' 'Grimmory OPDS'
-    if ($p) { Set-LoginVar 'KUI_OPDS_PASS' $p }
-    $p = Read-Login 'SYNC' 'Grimmory progress sync'
-    if ($p) {
-        # KOReader stores the MD5 of the sync password, not the password.
-        $md5 = [System.Security.Cryptography.MD5]::Create()
-        $key = -join ($md5.ComputeHash([Text.Encoding]::UTF8.GetBytes($p)) | ForEach-Object { $_.ToString('x2') })
-        Set-LoginVar 'KUI_SYNC_KEY' $key
-    }
     $p = $null
 }
 
