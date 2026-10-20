@@ -34,6 +34,15 @@ and opens the next chapter. The home screen's last page has **Clean up**
    in `servers.local`) and this Kindle's **logins** (Shelfmark, Suwayomi,
    Grimmory OPDS, Grimmory progress sync). Enter keeps what's already there.
 
+**Kindles that connect over MTP** (2024 Paperwhite, Colorsoft and basic
+Kindle; the Scribe) don't show up as a drive. On Linux, `./install.sh` finds
+them through `gio` (GVfs, which file managers like GNOME Files use). It reads
+what it needs from the Kindle, installs into a local copy, then sends back
+only what changed. These Kindles stay usable while connected, so close
+KOReader on the Kindle before running the installer. If it isn't found, pass
+its storage location: `./install.sh --drive 'mtp://…/Internal%20Storage'`
+(`gio mount -li` lists the device).
+
 Options: `-DryRun`, `-Drive G:`, `-Scale 0.85`, `-NoAutostart`,
 `-SkipLogins` (no questions; uses `servers.local` and the Kindle's logins).
 For FS Me instead of Inclusive Sans, put your eight licensed `FS Me-*.otf`

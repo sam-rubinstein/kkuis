@@ -70,6 +70,8 @@ assert_grep() {
     local pattern=$1; shift
     grep -q -- "$pattern" "$@" 2>/dev/null || fail_test "no '$pattern' in: $*"
 }
+assert_same_file() { cmp -s "$1" "$2" || fail_test "files differ: $1 $2"; }
+assert_equal() { [ "$1" = "$2" ] || fail_test "$3" "expected: $2" "got:      $1"; }
 assert_output() {
     case "$OUT" in *"$1"*) ;; *) fail_test "output lacks: $1" "$OUT" ;; esac
 }
