@@ -174,12 +174,21 @@ function Last-Match($pattern) {
 $mModel = Last-Match 'initializing for device (\S+)'
 $mRes   = Last-Match 'framebuffer resolution: \{\s*h = (\d+),\s*w = (\d+)'
 $mDpi   = Last-Match 'Screen density set to (\d+) dpi'
-if (-not $mRes -or -not $mDpi) { Fail "Couldn't read the screen size from $log. Start KOReader once, close it, then run this again." }
-
 $Model  = if ($mModel) { $mModel.Groups[1].Value } else { 'Kindle' }
+# KOReader logs the density only in some cases (not on a Paperwhite 6), so
+# otherwise take the model's display_dpi from KOReader's Kindle device list.
+$ModelDpi = @{
+    'KindlePaperWhite' = 212; 'KindlePaperWhite2' = 212
+    'KindleVoyage' = 300; 'KindlePaperWhite3' = 300; 'KindleOasis' = 300; 'KindleOasis2' = 300
+    'KindleOasis3' = 300; 'KindlePaperWhite4' = 300; 'KindlePaperWhite5' = 300
+    'KindlePaperWhite5SE' = 300; 'KindlePaperWhite6' = 300; 'KindleBasic4' = 300; 'KindleBasic5' = 300
+    'KindleScribe' = 300; 'KindleScribe3' = 300; 'KindleColorSoft' = 300; 'KindleScribeColorSoft' = 300
+}
+$Dpi = if ($mDpi) { [int]$mDpi.Groups[1].Value } elseif ($ModelDpi.ContainsKey($Model)) { $ModelDpi[$Model] } else { 0 }
+if (-not $mRes -or -not $Dpi) { Fail "Couldn't read the screen size from $log. Start KOReader once, close it, then run this again." }
+
 $Height = [int]$mRes.Groups[1].Value
 $Width  = [int]$mRes.Groups[2].Value
-$Dpi    = [int]$mDpi.Groups[1].Value
 # Portrait sizes
 if ($Width -gt $Height) { $Width, $Height = $Height, $Width }
 
