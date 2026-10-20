@@ -41,7 +41,9 @@ what it needs from the Kindle, installs into a local copy, then sends back
 only what changed. These Kindles stay usable while connected, so close
 KOReader on the Kindle before running the installer. If it isn't found, pass
 its storage location: `./install.sh --drive 'mtp://…/Internal%20Storage'`
-(`gio mount -li` lists the device).
+(`gio mount -li` lists the device). On a Mac, install libmtp
+(`brew install libmtp`), quit Android File Transfer and OpenMTP, and run
+`./install-mac-mtp.sh` instead of `./install.sh` (same options, same two runs).
 
 Options: `-DryRun`, `-Drive G:`, `-Scale 0.85`, `-NoAutostart`,
 `-SkipLogins` (no questions; uses `servers.local` and the Kindle's logins).
@@ -54,6 +56,8 @@ Settings files are backed up to `Backups/` before every change.
 ## Layout
 
 - `install.ps1`, `install.sh`: the installers (same steps).
+  `install-mac-mtp.sh` runs `install.sh` for MTP Kindles on a Mac.
+  `tools/mtp_*.sh`: how `install.sh` reaches MTP Kindles.
 - `recipes/`: settings merged into the Kindle's files by `tools/apply_settings.lua`.
 - `kindle/plugins/`: bundled KOReader plugins, including Shelfmark and manga.
 - `kindle/patches/`: KOReader user patches (Simple UI actions, manga filing and

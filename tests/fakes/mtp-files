@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Stand-in for libmtp's mtp-files (output format of examples/files.c).
+# shellcheck source=tests/fakes/libmtp_device.sh
+. "$(dirname "$0")/libmtp_device.sh"
+
+echo 'libmtp version: 1.1.23'
+echo
+echo 'mtp-files: Successfully connected'
+echo 'Listing File Information on Device with name: Kindle [SN:FAKE]'
+find "$FAKE_LIBMTP_DIR" -type f | while IFS= read -r f; do
+    size=$(wc -c < "$f" | tr -d ' ')
+    printf 'File ID: %s\n' "$(object_id "$f")"
+    printf '   Filename: %s\n' "${f##*/}"
+    printf '   File size %s (0x%016X) bytes\n' "$size" "$size"
+    printf '   Parent ID: %s\n' "$(parent_id "$f")"
+    printf '   Storage ID: 0x00010001\n'
+    printf '   Filetype: RIFF WAVE file\n'
+done
+echo 'OK.'

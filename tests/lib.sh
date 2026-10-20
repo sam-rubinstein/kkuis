@@ -12,7 +12,7 @@ setup() {
     KINDLE="$WORK/kindle"
     mkdir -p "$REPO"
     # Only what the installers use; the screensavers are left out to keep tests fast.
-    cp -R "$PROJECT/install.sh" "$PROJECT/recipes" "$PROJECT/tools" "$REPO/"
+    cp -R "$PROJECT/install.sh" "$PROJECT/install-mac-mtp.sh" "$PROJECT/recipes" "$PROJECT/tools" "$REPO/"
     rm -f "$REPO"/tools/*.local
     mkdir -p "$REPO/kindle"
     for d in "$PROJECT"/kindle/*; do

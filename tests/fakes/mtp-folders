@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Stand-in for libmtp's mtp-folders (output format of examples/folders.c).
+# shellcheck source=tests/fakes/libmtp_device.sh
+. "$(dirname "$0")/libmtp_device.sh"
+
+walk() {
+    local dir=$1 depth=$2 d i pad=''
+    for ((i = 0; i < depth; i++)); do pad="$pad  "; done
+    for d in "$dir"/* "$dir"/.*; do
+        case "${d##*/}" in .|..) continue ;; esac
+        [ -d "$d" ] || continue
+        printf '%s\t%s%s\n' "$(object_id "$d")" "$pad" "${d##*/}"
+        walk "$d" $((depth + 1))
+    done
+}
+
+echo 'Attempting to connect device(s)'
+echo 'mtp-folders: Successfully connected'
+echo 'Friendly name: Kindle'
+echo 'Storage: Internal Storage'
+walk "$FAKE_LIBMTP_DIR" 0
+echo 'OK.'

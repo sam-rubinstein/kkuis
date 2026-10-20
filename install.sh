@@ -173,21 +173,32 @@ trap cleanup EXIT
 # Kindles that connect over MTP (the 2024 models, the Scribe) don't mount as
 # a drive. The installer then works on a local copy of what it needs from the
 # Kindle and sends the changes back at the end (tools/mtp_stage.sh).
+# install-mac-mtp.sh sets KUI_MTP=libmtp; Linux uses gio.
 case "$DRIVE" in *://*) MTP_ROOT=$DRIVE ;; esac
-if [ -z "$MTP_ROOT" ]; then
+if [ "${KUI_MTP:-}" = libmtp ] && [ -z "$DRIVE" ]; then
+    LOOK_MTP=1
+elif [ -z "$MTP_ROOT" ]; then
     K=$(find_kindle)
     case $? in 0) ;; 2) LOOK_MTP=1 ;; *) exit 1 ;; esac
 fi
 if [ -n "$MTP_ROOT" ] || [ "$LOOK_MTP" = 1 ]; then
     # shellcheck source=tools/mtp_stage.sh
     . "$ROOT/tools/mtp_stage.sh"
-    # shellcheck source=tools/mtp_gio.sh
-    . "$ROOT/tools/mtp_gio.sh"
-    [ -n "$MTP_ROOT" ] || MTP_ROOT=$(mtp_find) ||
-        fail "No Kindle with KOReader found. Connect it over USB (close KOReader first) or pass --drive /path/to/Kindle"
+    if [ "${KUI_MTP:-}" = libmtp ]; then
+        # shellcheck source=tools/mtp_libmtp.sh
+        . "$ROOT/tools/mtp_libmtp.sh"
+        not_found="No Kindle with KOReader found over MTP. Connect it over USB, quit other apps that use it (Android File Transfer, OpenMTP), and try again."
+    else
+        # shellcheck source=tools/mtp_gio.sh
+        . "$ROOT/tools/mtp_gio.sh"
+        not_found="No Kindle with KOReader found. Connect it over USB (close KOReader first) or pass --drive /path/to/Kindle"
+        [ "$(uname -s)" != Darwin ] || not_found="$not_found
+A Kindle that connects over MTP (2024 models, Scribe)? Run ./install-mac-mtp.sh instead."
+    fi
+    MTP_WORK=$(mktemp -d "${TMPDIR:-/tmp}/kindle_ui_mtp.XXXXXX") || fail "Couldn't create a temp folder."
+    [ -n "$MTP_ROOT" ] || MTP_ROOT=$(mtp_find) || fail "$not_found"
     step "Kindle on $MTP_ROOT (over MTP)"
     info 'Close KOReader on the Kindle first: it saves its settings when it closes.'
-    MTP_WORK=$(mktemp -d "${TMPDIR:-/tmp}/kindle_ui_mtp.XXXXXX") || fail "Couldn't create a temp folder."
     STAGE="$MTP_WORK/kindle"
     info 'Reading the Kindle...'
     stage_pull || fail "Couldn't read the Kindle over MTP. Nothing was changed on it."
@@ -487,14 +498,15 @@ if [ ! -f "$SUI" ]; then
     send_to_kindle
     step 'Next step'
     printf '%s' "$C_OK"
-    cat <<'EOF'
+    if [ "${KUI_MTP:-}" = libmtp ]; then rerun=./install-mac-mtp.sh; else rerun=./install.sh; fi
+    cat <<EOF
    Files are in place. Simple UI hasn't run on this Kindle yet, so its
    settings can't be applied safely yet.
 
      1. Eject the Kindle and start KOReader.
      2. Wait for the Simple UI home screen (finish or skip its welcome screens).
      3. Close KOReader (Exit), connect the Kindle again and run:
-          ./install.sh
+          $rerun
 EOF
     printf '%s' "$C_END"
     exit 0
