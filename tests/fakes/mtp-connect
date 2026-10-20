@@ -3,7 +3,7 @@
 # --sendfile, --newfolder and --delete in order in one "connection". Like the
 # real tool it looks folders up in the list read when connecting, skips
 # silently when a path isn't found, and its exit code is the last operation's.
-#   FAKE_MTP_DROP=TEXT   sends into a folder containing TEXT do nothing
+#   FAKE_MTP_DROP=FOLDER sends into FOLDER (e.g. /koreader) do nothing
 # shellcheck source=tests/fakes/libmtp_device.sh
 . "$(dirname "$0")/libmtp_device.sh"
 
@@ -28,7 +28,7 @@ while [ $# -gt 0 ]; do
             rc=0
             if ! had_folder "$dir"; then
                 echo 'Parent folder could not be found, skipping'
-            elif [ -n "$FAKE_MTP_DROP" ] && case "$dir" in *"$FAKE_MTP_DROP"*) true ;; *) false ;; esac; then
+            elif [ -n "$FAKE_MTP_DROP" ] && [ "$dir" = "$FAKE_MTP_DROP" ]; then
                 :
             elif [ -e "$FAKE_LIBMTP_DIR$dir/${src##*/}" ]; then
                 anomaly "second file with the same name: $dir/${src##*/}"

@@ -61,6 +61,16 @@ run_install() {
     STATUS=$?
 }
 
+# start_koreader TOP: what starting KOReader does with an installer update:
+# runs the Kindle's own kindle/patches/1-kui-unpack.lua (tests/fakes).
+start_koreader() {
+    local lua
+    for lua in ${LUA:-} lua5.5 lua55 lua5.4 lua54 lua5.3 lua53 lua; do
+        command -v "$lua" >/dev/null 2>&1 && break
+    done
+    "$lua" "$PROJECT/tests/fakes/start_koreader.lua" "$1" > /dev/null
+}
+
 fail_test() { printf '    %s\n' "$@" >&2; return 1; }
 
 assert_status() { [ "$STATUS" = "$1" ] || fail_test "exit code $STATUS, expected $1" "$OUT"; }

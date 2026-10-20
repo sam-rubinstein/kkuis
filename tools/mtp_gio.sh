@@ -66,32 +66,16 @@ mtp_get() { gio copy "$(_gio_uri "$1")" "$2" < /dev/null; }
 mtp_get_done() { :; }
 mtp_refresh() { :; }
 
-# _gio_rm REL TYPE: delete REL; gio can't delete a folder that isn't empty.
-_gio_rm() {
-    local entries type name
-    if [ "$2" = d ]; then
-        entries=$(mtp_list "$1") || return 1
-        while IFS=$TAB read -r type _ _ name; do
-            [ -n "$name" ] || continue
-            _gio_rm "$1/$name" "$type" < /dev/null || return 1
-        done <<EOF
-$entries
-EOF
-    fi
-    gio remove -f "$(_gio_uri "$1")" < /dev/null
-}
-
-# mtp_apply PLAN: deletions, then folders, then files a folder at a time
-# (old copies removed first: overwriting isn't reliable over MTP).
+# mtp_apply PLAN: folders, then files a folder at a time (old copies removed
+# first: overwriting isn't reliable over MTP).
 mtp_apply() {
-    local op a b dir last='' n=0 total
+    local op a dir last='' n=0 total
     total=$(grep -c '^put' "$1")
-    while IFS=$TAB read -r op a b; do
-        case "$op" in
-            rm)    _gio_rm "$b" "$a" || { printf '   ! could not delete %s\n' "$b" >&2; return 1; } ;;
-            mkdir) gio mkdir -p "$(_gio_uri "$a")" < /dev/null ||
-                       { printf '   ! could not create %s\n' "$a" >&2; return 1; } ;;
-        esac
+    while IFS=$TAB read -r op a; do
+        if [ "$op" = mkdir ]; then
+            gio mkdir -p "$(_gio_uri "$a")" < /dev/null ||
+                { printf '   ! could not create %s\n' "$a" >&2; return 1; }
+        fi
     done < "$1"
     # One remove and one copy per folder: far fewer round trips. The top
     # folder is "." here, as read with IFS=<TAB> drops an empty first field.

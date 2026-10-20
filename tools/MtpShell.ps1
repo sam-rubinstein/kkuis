@@ -7,13 +7,9 @@
 #     every copy is waited for until the file is there at its full size;
 #   - FolderItem.Size is always 0: sizes come from System.Size, dates from
 #     System.DateModified (ModifyDate is empty);
-#   - copying over an existing file or folder asks Replace or Skip, whatever
-#     the flags say, and deleting asks to confirm. Moving an item to the PC
-#     asks nothing, so old copies are moved to a local trash folder first;
-#   - one copy of a whole folder is far faster than its files one by one, so
-#     plugin and font folders are replaced whole: the old folder is moved
-#     off, any files of it the project doesn't have are kept by merging them
-#     into the new one, and the new one is copied over.
+#   - copying over an existing file asks Replace or Skip, whatever the flags
+#     say, and deleting asks to confirm. Moving an item to the PC asks
+#     nothing, so an old copy is moved to a local trash folder first.
 
 $ShellCopyFlags = 0x614   # no progress window, no confirmations, no error UI
 $ShellHidden = 0xE0       # FolderItems filter: folders, files and hidden items
@@ -35,34 +31,6 @@ function Find-ShellMtpKindle($Shell = (Get-ShellApplication)) {
     }
 }
 
-# Splits a Get-StagePlan plan into what the Shell does in bulk:
-#   Remove      items to take off the Kindle,
-#   Units       folders on the Kindle whose contents were never read (plugin
-#               and font folders) that get new files: replaced whole,
-#   NewFolders  folders new on the Kindle: copied whole,
-#   Files       the remaining files, sent one by one.
-function Split-ShellPlan($Plan) {
-    $units = @($Plan | Where-Object { $_.Unit } | ForEach-Object Unit | Sort-Object -Unique)
-    $newTops = New-Object System.Collections.Generic.List[string]
-    foreach ($s in @($Plan | Where-Object { $_.Op -eq 'mkdir' -and -not $_.Unit })) {
-        $under = $false
-        foreach ($t in $newTops) { if ($s.Path.StartsWith("$t/")) { $under = $true; break } }
-        if (-not $under) { $newTops.Add($s.Path) }
-    }
-    $isUnderNew = {
-        param($path)
-        foreach ($t in $newTops) { if ($path.StartsWith("$t/")) { return $true } }
-        $false
-    }
-    [pscustomobject]@{
-        Remove     = @($Plan | Where-Object Op -eq 'rm' | ForEach-Object Path)
-        Units      = $units
-        NewFolders = @($newTops)
-        Files      = @($Plan | Where-Object { $_.Op -eq 'put' -and -not $_.Unit -and -not (& $isUnderNew $_.Path) } |
-                       ForEach-Object Path)
-    }
-}
-
 # A transport (see tools/MtpStage.ps1) over the Kindle storage folder
 # $Storage. $Work is a local scratch folder (for the trash). -Shell: for tests.
 function Get-ShellMtpTransport($Storage, [string]$Work, $Shell = (Get-ShellApplication)) {
@@ -73,7 +41,6 @@ function Get-ShellMtpTransport($Storage, [string]$Work, $Shell = (Get-ShellAppli
     # variables, not the script that dot-sourced this file.
     $copyFlags = $ShellCopyFlags
     $hidden = $ShellHidden
-    $splitPlan = ${function:Split-ShellPlan}
     $stageLocal = ${function:Get-StageLocal}
 
     # The Shell folder for REL, or $null.
@@ -89,11 +56,17 @@ function Get-ShellMtpTransport($Storage, [string]$Work, $Shell = (Get-ShellAppli
         }
         $f
     }.GetNewClosure()
-    $itemOf = {
+    # The parent folder's REL and the name, for REL.
+    $split = {
         param([string]$Rel)
         $i = $Rel.LastIndexOf('/')
-        $parent = & $folderOf $(if ($i -ge 0) { $Rel.Substring(0, $i) } else { '' })
-        if ($parent) { $parent.ParseName($Rel.Substring($i + 1)) }
+        if ($i -ge 0) { $Rel.Substring(0, $i), $Rel.Substring($i + 1) } else { '', $Rel }
+    }
+    $itemOf = {
+        param([string]$Rel)
+        $parentRel, $name = & $split $Rel
+        $parent = & $folderOf $parentRel
+        if ($parent) { $parent.ParseName($name) }
     }.GetNewClosure()
     $sizeOf = {
         param($item)
@@ -111,33 +84,15 @@ function Get-ShellMtpTransport($Storage, [string]$Work, $Shell = (Get-ShellAppli
         }
     }
     # Moves REL off the Kindle into the trash (deleting would ask to confirm).
-    # Returns where it went on the PC, or $null if REL wasn't there.
     $moveOff = {
         param([string]$Rel)
         $item = & $itemOf $Rel
-        if (-not $item) { return $null }
+        if (-not $item) { return }
         $slot = Join-Path $trash ([guid]::NewGuid())
         New-Item -ItemType Directory -Path $slot | Out-Null
         $Shell.NameSpace($slot).MoveHere($item, $copyFlags)
         # A move deletes the original only once the copy is complete.
         & $waitFor { -not (& $itemOf $Rel) } "removing $Rel from the Kindle"
-        Join-Path $slot $item.Name
-    }.GetNewClosure()
-    # Waits until every file and folder of the local folder ROOT is on the
-    # Kindle at REL, files at full size.
-    $waitTree = {
-        param([string]$Root, [string]$Rel)
-        # The same spelling as the entries' FullName (TEMP can be an 8.3 path).
-        $Root = (Get-Item -Force -LiteralPath $Root).FullName.TrimEnd('\', '/')
-        foreach ($entry in @(Get-ChildItem -LiteralPath $Root -Recurse -Force)) {
-            $entryRel = $Rel + '/' + ($entry.FullName.Substring($Root.Length + 1) -replace '\\', '/')
-            if ($entry.PSIsContainer) {
-                & $waitFor { & $folderOf $entryRel } "creating $entryRel on the Kindle"
-            } else {
-                $size = $entry.Length
-                & $waitFor { $x = & $itemOf $entryRel; $x -and (& $sizeOf $x) -eq $size } "copying $entryRel to the Kindle" $size
-            }
-        }
     }.GetNewClosure()
 
     @{
@@ -179,62 +134,25 @@ function Get-ShellMtpTransport($Storage, [string]$Work, $Shell = (Get-ShellAppli
         Refresh = {}
 
         Apply = {
-            param($Plan, [string]$Stage)
-            $split = & $splitPlan $Plan
-            foreach ($rel in $split.Remove) { $null = & $moveOff $rel }
-
-            $sent = 0
-            $total = $split.Units.Count + $split.Files.Count + $split.NewFolders.Count
-            $progress = {
-                param([string]$Rel, [int]$Done)
-                Write-Progress -Activity 'Copying to the Kindle' -Status $Rel -PercentComplete (100 * $Done / [Math]::Max(1, $total))
-            }
-            $send = {
-                param([string]$Rel)
-                $i = $Rel.LastIndexOf('/')
-                $parentRel = $(if ($i -ge 0) { $Rel.Substring(0, $i) } else { '' })
+            param($Steps, [string]$Stage)
+            foreach ($s in @($Steps | Where-Object Op -eq 'mkdir')) {
+                if (& $folderOf $s.Path) { continue }
+                $parentRel, $name = & $split $s.Path
                 $parent = & $folderOf $parentRel
                 if (-not $parent) { throw "No folder $parentRel on the Kindle" }
-                $local = & $stageLocal $Stage $Rel
+                $parent.NewFolder($name)
+                & $waitFor { & $folderOf $s.Path } "creating $($s.Path) on the Kindle"
+            }
+            foreach ($s in @($Steps | Where-Object Op -eq 'put')) {
+                $parentRel, $name = & $split $s.Path
+                $parent = & $folderOf $parentRel
+                if (-not $parent) { throw "No folder $parentRel on the Kindle" }
+                & $moveOff $s.Path
+                $local = & $stageLocal $Stage $s.Path
+                $size = (Get-Item -Force -LiteralPath $local).Length
+                Write-Progress -Activity 'Copying to the Kindle' -Status $s.Path
                 $parent.CopyHere($local, $copyFlags)
-            }
-
-            # Plugin and font folders: old one off, its extra files merged into
-            # the new one (the installer only adds and replaces), new one over.
-            foreach ($rel in $split.Units) {
-                $root = & $stageLocal $Stage $rel
-                $old = & $moveOff $rel
-                if ($old -and (Test-Path -LiteralPath $old -PathType Container)) {
-                    $old = (Get-Item -Force -LiteralPath $old).FullName.TrimEnd('\', '/')
-                    foreach ($f in @(Get-ChildItem -LiteralPath $old -Recurse -File -Force)) {
-                        $keep = Join-Path $root $f.FullName.Substring($old.Length + 1)
-                        if (-not (Test-Path -LiteralPath $keep)) {
-                            New-Item -ItemType Directory -Force -Path (Split-Path $keep) | Out-Null
-                            Copy-Item -LiteralPath $f.FullName -Destination $keep
-                        }
-                    }
-                }
-                & $send $rel
-                & $waitFor { & $folderOf $rel } "creating $rel on the Kindle"
-                & $waitTree $root $rel
-                $sent++; & $progress $rel $sent
-            }
-
-            # New folders whole.
-            foreach ($rel in $split.NewFolders) {
-                & $send $rel
-                & $waitFor { & $folderOf $rel } "creating $rel on the Kindle"
-                & $waitTree (& $stageLocal $Stage $rel) $rel
-                $sent++; & $progress $rel $sent
-            }
-
-            # Other files one by one: old copy off first, then the new one.
-            foreach ($rel in $split.Files) {
-                $null = & $moveOff $rel
-                & $send $rel
-                $size = (Get-Item -Force -LiteralPath (& $stageLocal $Stage $rel)).Length
-                & $waitFor { $x = & $itemOf $rel; $x -and (& $sizeOf $x) -eq $size } "copying $rel to the Kindle" $size
-                $sent++; & $progress $rel $sent
+                & $waitFor { $x = & $itemOf $s.Path; $x -and (& $sizeOf $x) -eq $size } "copying $($s.Path) to the Kindle" $size
             }
             Write-Progress -Activity 'Copying to the Kindle' -Completed
         }.GetNewClosure()

@@ -6,6 +6,7 @@
 BeforeAll {
     . (Join-Path $PSScriptRoot '..\tools\MtpStage.ps1')
     . (Join-Path $PSScriptRoot '..\tools\MtpShell.ps1')
+    . (Join-Path $PSScriptRoot 'fakes\StartKoreader.ps1')
 
     function Get-FakeShellItem([string]$Path) {
         $item = [pscustomobject]@{
@@ -49,6 +50,10 @@ BeforeAll {
         $folder | Add-Member ScriptMethod MoveHere {
             param($source, $flags)
             Move-Item -LiteralPath $source.Path -Destination (Join-Path $this.Path $source.Name)
+        }
+        $folder | Add-Member ScriptMethod NewFolder {
+            param($name)
+            New-Item -ItemType Directory -Path (Join-Path $this.Path $name) | Out-Null
         }
         $folder
     }
@@ -106,36 +111,30 @@ Describe 'Windows Shell MTP transport' {
         Get-Content -LiteralPath (Join-Path $stage 'koreader/settings/history.lua') -Raw | Should -Be 'history'
     }
 
-    It 'replaces files, adds new folders whole and moves retired ones off' {
+    It 'sends the archive and the unpack patch without a Replace prompt' {
+        Write-TestFile (Join-Path $device 'koreader/patches/1-kui-unpack.lua') 'old unpacker'
+        Write-TestFile (Join-Path $device 'koreader/kindle_ui_update.archive') 'update KOReader never unpacked'
         $state = Invoke-StagePull -Transport $transport -Stage $stage
-        Write-TestFile (Join-Path $stage 'koreader/patches/2-sui-frontlight-min.lua') 'new patch'
-        Write-TestFile (Join-Path $stage 'koreader/plugins/simpleui.koplugin/screens/bar.lua') 'bar'
+        Write-TestFile (Join-Path $stage 'koreader/patches/1-kui-unpack.lua') 'new unpacker'
         Write-TestFile (Join-Path $stage 'koreader/plugins/simpleui.koplugin/main.lua') 'main'
-        New-Item -ItemType Directory -Force -Path (Join-Path $stage '.books') | Out-Null
-        Remove-Item -LiteralPath (Join-Path $stage 'koreader/plugins/rakuyomi.koplugin') -Recurse -Force
-
-        $result = Invoke-StagePush -Transport $transport -State $state
-
-        $result.Sent | Should -Be 3
-        Get-Content -LiteralPath (Join-Path $device 'koreader/patches/2-sui-frontlight-min.lua') -Raw | Should -Be 'new patch'
-        Get-Content -LiteralPath (Join-Path $device 'koreader/plugins/simpleui.koplugin/screens/bar.lua') -Raw | Should -Be 'bar'
-        Test-Path -LiteralPath (Join-Path $device '.books') -PathType Container | Should -BeTrue
-        Test-Path -LiteralPath (Join-Path $device 'koreader/plugins/rakuyomi.koplugin') | Should -BeFalse
-        Get-Content -LiteralPath (Join-Path $device 'documents/book.epub') -Raw | Should -Be 'book'
-    }
-
-    It 'replaces a plugin folder whole and keeps its files the project lacks' {
-        Write-TestFile (Join-Path $device 'koreader/plugins/simpleui.koplugin/main.lua') 'old main'
-        Write-TestFile (Join-Path $device 'koreader/plugins/simpleui.koplugin/data/cache.lua') 'plugin data'
-        $state = Invoke-StagePull -Transport $transport -Stage $stage
-        Write-TestFile (Join-Path $stage 'koreader/plugins/simpleui.koplugin/main.lua') 'new main'
-        Write-TestFile (Join-Path $stage 'koreader/plugins/simpleui.koplugin/screens/bar.lua') 'bar'
 
         $null = Invoke-StagePush -Transport $transport -State $state
 
-        Get-Content -LiteralPath (Join-Path $device 'koreader/plugins/simpleui.koplugin/main.lua') -Raw | Should -Be 'new main'
-        Get-Content -LiteralPath (Join-Path $device 'koreader/plugins/simpleui.koplugin/screens/bar.lua') -Raw | Should -Be 'bar'
-        Get-Content -LiteralPath (Join-Path $device 'koreader/plugins/simpleui.koplugin/data/cache.lua') -Raw | Should -Be 'plugin data'
+        Get-Content -LiteralPath (Join-Path $device 'koreader/patches/1-kui-unpack.lua') -Raw | Should -Be 'new unpacker'
+        Get-Content -LiteralPath (Join-Path $device 'koreader/kindle_ui_update.archive') -Raw |
+            Should -Not -Be 'update KOReader never unpacked'
+        Start-FakeKoreader $device
+        Get-Content -LiteralPath (Join-Path $device 'koreader/plugins/simpleui.koplugin/main.lua') -Raw | Should -Be 'main'
+    }
+
+    It 'creates the patches folder when the Kindle has none' {
+        Remove-Item -LiteralPath (Join-Path $device 'koreader/patches') -Recurse -Force
+        $state = Invoke-StagePull -Transport $transport -Stage $stage
+        Write-TestFile (Join-Path $stage 'koreader/patches/1-kui-unpack.lua') 'unpacker'
+
+        $null = Invoke-StagePush -Transport $transport -State $state
+
+        Get-Content -LiteralPath (Join-Path $device 'koreader/patches/1-kui-unpack.lua') -Raw | Should -Be 'unpacker'
     }
 
     It 'returns only the counts from a push' {
@@ -144,23 +143,5 @@ Describe 'Windows Shell MTP transport' {
         $out = @(Invoke-StagePush -Transport $transport -State $state)
         $out.Count | Should -Be 1
         $out[0].Deleted | Should -Be 1
-    }
-
-    It 'groups a plan into removals, replaced folders, new folders and single files' {
-        $plan = @(
-            [pscustomobject]@{ Op = 'rm';    Type = 'd'; Path = 'koreader/plugins/old.koplugin'; Unit = $null }
-            [pscustomobject]@{ Op = 'mkdir'; Type = 'd'; Path = 'koreader/plugins/new.koplugin'; Unit = $null }
-            [pscustomobject]@{ Op = 'mkdir'; Type = 'd'; Path = 'koreader/plugins/new.koplugin/sub'; Unit = $null }
-            [pscustomobject]@{ Op = 'put';   Type = 'f'; Path = 'koreader/plugins/new.koplugin/sub/a.lua'; Unit = $null }
-            [pscustomobject]@{ Op = 'mkdir'; Type = 'd'; Path = 'koreader/plugins/ui.koplugin/sub'; Unit = 'koreader/plugins/ui.koplugin' }
-            [pscustomobject]@{ Op = 'put';   Type = 'f'; Path = 'koreader/plugins/ui.koplugin/sub/b.lua'; Unit = 'koreader/plugins/ui.koplugin' }
-            [pscustomobject]@{ Op = 'put';   Type = 'f'; Path = 'koreader/plugins/ui.koplugin/main.lua'; Unit = 'koreader/plugins/ui.koplugin' }
-            [pscustomobject]@{ Op = 'put';   Type = 'f'; Path = 'koreader/patches/p.lua'; Unit = $null }
-        )
-        $split = Split-ShellPlan $plan
-        $split.Remove | Should -Be @('koreader/plugins/old.koplugin')
-        $split.Units | Should -Be @('koreader/plugins/ui.koplugin')
-        $split.NewFolders | Should -Be @('koreader/plugins/new.koplugin')
-        $split.Files | Should -Be @('koreader/patches/p.lua')
     }
 }

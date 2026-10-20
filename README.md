@@ -38,9 +38,11 @@ and opens the next chapter. The home screen's last page has **Clean up**
 Kindle; the Scribe) don't show up as a drive. `.\install.ps1` finds them
 through Windows itself; on Linux, `./install.sh` finds them through `gio`
 (GVfs, which file managers like GNOME Files use). The installer reads
-what it needs from the Kindle, installs into a local copy, then sends back
-only what changed. These Kindles stay usable while connected, so close
-KOReader on the Kindle before running the installer. If it isn't found, pass
+what it needs from the Kindle, installs into a local copy, and sends what
+changed as one archive (MTP is unreliable with thousands of small files).
+KOReader unpacks it the next time it starts, so start KOReader after each
+run. These Kindles stay usable while connected; close KOReader on the
+Kindle before running the installer. If it isn't found, pass
 its storage location: `./install.sh --drive 'mtp://…/Internal%20Storage'`
 (`gio mount -li` lists the device). On a Mac, install libmtp
 (`brew install libmtp`), quit Android File Transfer and OpenMTP, and run
@@ -61,9 +63,9 @@ Settings files are backed up to `Backups/` before every change.
   `tools/mtp_*.sh`: how `install.sh` reaches MTP Kindles.
 - `recipes/`: settings merged into the Kindle's files by `tools/apply_settings.lua`.
 - `kindle/plugins/`: bundled KOReader plugins, including Shelfmark and manga.
-- `kindle/patches/`: KOReader user patches (Simple UI actions, manga filing and
-  next chapter, clean up, frontlight and warm light Min buttons, top swipe
-  always opens quick settings…). The warm light row shows on Kindles that have
+- `kindle/patches/`: KOReader user patches (MTP update unpacker, Simple UI
+  actions, manga filing and next chapter, clean up, frontlight and warm light
+  Min buttons, top swipe always opens quick settings…). The warm light row shows on Kindles that have
   one; the installer prints `Warm light: yes` for them.
 - `kindle/fonts/`, `kindle/icons/`, `kindle/screensavers/`: UI assets.
 - `kindle/autostart/`: optional KOReader start on boot.

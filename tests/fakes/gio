@@ -3,7 +3,7 @@
 # folder $FAKE_MTP_DIR (its storage, "Internal Storage", a folder in it).
 # Everything else is passed to the real gio ($REAL_GIO).
 #   FAKE_MTP_HIDDEN=1    the device isn't listed by "gio mount -li"
-#   FAKE_GIO_DROP=TEXT   copies to a destination containing TEXT report
+#   FAKE_GIO_DROP=TEXT   copies to a destination ending in TEXT report
 #                        success but copy nothing (a flaky MTP transfer)
 DEVICE=mtp://Fake_Kindle
 LOCAL="file://$FAKE_MTP_DIR"
@@ -16,7 +16,7 @@ if [ "$1" = mount ]; then
 fi
 
 if [ "$1" = copy ] && [ -n "$FAKE_GIO_DROP" ]; then
-    case "${*: -1}" in *"$FAKE_GIO_DROP"*) exit 0 ;; esac
+    case "${*: -1}" in *"$FAKE_GIO_DROP") exit 0 ;; esac
 fi
 
 args=()

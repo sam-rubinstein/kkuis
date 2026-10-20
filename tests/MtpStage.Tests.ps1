@@ -1,9 +1,11 @@
 # tools/MtpStage.ps1 (install.ps1's MTP staging) against a folder that stands
 # in for the Kindle, reached through a transport with the same interface as
-# tools/MtpShell.ps1's Windows Shell one.
+# tools/MtpShell.ps1's Windows Shell one. Over MTP the installer sends one zip
+# that KOReader unpacks when it next starts; Start-FakeKoreader does that.
 
 BeforeAll {
     . (Join-Path $PSScriptRoot '..\tools\MtpStage.ps1')
+    . (Join-Path $PSScriptRoot 'fakes\StartKoreader.ps1')
 
     # A transport over a plain folder. -Drop: sends to paths matching it are
     # "lost" (reported done, nothing copied), like a flaky MTP transfer.
@@ -27,17 +29,12 @@ BeforeAll {
             GetDone = {}
             Refresh = {}
             Apply   = {
-                param($Plan, $Stage)
-                foreach ($s in $Plan) {
+                param($Steps, $Stage)
+                foreach ($s in $Steps) {
                     $target = & $full $s.Path
-                    switch ($s.Op) {
-                        'rm'    { Remove-Item -LiteralPath $target -Recurse -Force }
-                        'mkdir' { New-Item -ItemType Directory -Force -Path $target | Out-Null }
-                        'put'   {
-                            if (-not ($Drop -and $s.Path -like "*$Drop*")) {
-                                Copy-Item -LiteralPath (Join-Path $Stage $s.Path) -Destination $target -Force
-                            }
-                        }
+                    if ($s.Op -eq 'mkdir') { New-Item -ItemType Directory -Force -Path $target | Out-Null }
+                    elseif (-not ($Drop -and $s.Path -like "*$Drop*")) {
+                        Copy-Item -LiteralPath (Join-Path $Stage $s.Path) -Destination $target -Force
                     }
                 }
             }.GetNewClosure()
@@ -86,16 +83,30 @@ Describe 'MTP staging' {
         $standin.LastWriteTimeUtc | Should -Be ([datetime]'2021-03-04T05:06:07Z')
     }
 
-    It 'sends back only what changed' {
+    It 'sends one archive and the patch that unpacks it' {
+        $state = Invoke-StagePull -Transport $transport -Stage $stage
+        Write-TestFile (Join-Path $stage 'koreader/patches/1-kui-unpack.lua') 'unpacker'
+        Write-TestFile (Join-Path $stage 'koreader/plugins/simpleui.koplugin/main.lua') 'simple ui'
+
+        $result = Invoke-StagePush -Transport $transport -State $state
+
+        $result.Sent | Should -Be 2
+        Get-Content -LiteralPath (Join-Path $device 'koreader/patches/1-kui-unpack.lua') -Raw | Should -Be 'unpacker'
+        Test-Path -LiteralPath (Join-Path $device 'koreader/kindle_ui_update.archive') -PathType Leaf | Should -BeTrue
+        Test-Path -LiteralPath (Join-Path $device 'koreader/plugins/simpleui.koplugin') | Should -BeFalse
+    }
+
+    It 'puts only what changed in place when KOReader starts' {
         $state = Invoke-StagePull -Transport $transport -Stage $stage
         Write-TestFile (Join-Path $stage 'koreader/settings/history.lua') 'history, merged'
         Write-TestFile (Join-Path $stage 'koreader/plugins/simpleui.koplugin/main.lua') 'simple ui'
         New-Item -ItemType Directory -Force -Path (Join-Path $stage '.books') | Out-Null
         Remove-Item -LiteralPath (Join-Path $stage 'koreader/plugins/rakuyomi.koplugin') -Recurse -Force
 
-        $result = Invoke-StagePush -Transport $transport -State $state
+        $null = Invoke-StagePush -Transport $transport -State $state
+        Start-FakeKoreader $device
 
-        $result.Sent | Should -Be 2
+        Test-Path -LiteralPath (Join-Path $device 'koreader/kindle_ui_update.archive') | Should -BeFalse
         Get-Content -LiteralPath (Join-Path $device 'koreader/settings/history.lua') -Raw | Should -Be 'history, merged'
         Get-Content -LiteralPath (Join-Path $device 'koreader/plugins/simpleui.koplugin/main.lua') -Raw | Should -Be 'simple ui'
         Test-Path -LiteralPath (Join-Path $device '.books') -PathType Container | Should -BeTrue
@@ -106,16 +117,47 @@ Describe 'MTP staging' {
         Get-Content -LiteralPath (Join-Path $device '.screensavers/mine.png') -Raw | Should -Be 'png'
     }
 
+    It 'writes a zip that the real unpack patch unpacks with libarchive' {
+        $lua = Get-Command lua5.5, lua5.4, lua5.3, lua -ErrorAction SilentlyContinue | Select-Object -First 1
+        if (-not (Get-Command bsdtar -ErrorAction SilentlyContinue) -or -not $lua) {
+            Set-ItResult -Skipped -Because 'needs lua and bsdtar (libarchive, as in KOReader)'
+            return
+        }
+        $state = Invoke-StagePull -Transport $transport -Stage $stage
+        New-Item -ItemType Directory -Force -Path (Join-Path $stage 'koreader/patches') | Out-Null
+        Copy-Item (Join-Path $PSScriptRoot '../kindle/patches/1-kui-unpack.lua') (Join-Path $stage 'koreader/patches/')
+        Write-TestFile (Join-Path $stage 'koreader/plugins/simpleui.koplugin/screens/bar.lua') 'bar'
+        New-Item -ItemType Directory -Force -Path (Join-Path $stage '.books') | Out-Null
+        Remove-Item -LiteralPath (Join-Path $stage 'koreader/plugins/rakuyomi.koplugin') -Recurse -Force
+        $null = Invoke-StagePush -Transport $transport -State $state
+
+        $env:KUI_TAR = 'bsdtar'
+        try { & $lua.Source (Join-Path $PSScriptRoot 'fakes/start_koreader.lua') $device | Out-Null }
+        finally { Remove-Item env:KUI_TAR }
+
+        Test-Path -LiteralPath (Join-Path $device 'koreader/kindle_ui_update.archive') | Should -BeFalse
+        Get-Content -LiteralPath (Join-Path $device 'koreader/plugins/simpleui.koplugin/screens/bar.lua') -Raw | Should -Be 'bar'
+        Test-Path -LiteralPath (Join-Path $device '.books') -PathType Container | Should -BeTrue
+        Test-Path -LiteralPath (Join-Path $device 'koreader/plugins/rakuyomi.koplugin') | Should -BeFalse
+    }
+
     It 'sends nothing when nothing changed' {
         $state = Invoke-StagePull -Transport $transport -Stage $stage
         @(Get-StagePlan -State $state).Count | Should -Be 0
+        $null = Invoke-StagePush -Transport $transport -State $state
+        Test-Path -LiteralPath (Join-Path $device 'koreader/kindle_ui_update.archive') | Should -BeFalse
     }
 
-    It 'fails when a file never reaches the Kindle' {
-        $transport = Get-FolderTransport $device -Drop 'patches'
+    It 'notices an archive KOReader has not unpacked yet' {
+        Write-TestFile (Join-Path $device 'koreader/kindle_ui_update.archive') 'old update'
+        (Invoke-StagePull -Transport $transport -Stage $stage).Pending | Should -BeTrue
+    }
+
+    It 'fails when the archive never reaches the Kindle' {
+        $transport = Get-FolderTransport $device -Drop 'kindle_ui_update'
         $state = Invoke-StagePull -Transport $transport -Stage $stage
         Write-TestFile (Join-Path $stage 'koreader/patches/2-sui-frontlight-min.lua') 'patch'
-        { Invoke-StagePush -Transport $transport -State $state } | Should -Throw '*not copied: koreader/patches/2-sui-frontlight-min.lua*'
+        { Invoke-StagePush -Transport $transport -State $state } | Should -Throw '*not copied: koreader/kindle_ui_update.archive*'
     }
 
     It 'fails when a file from the Kindle arrives incomplete' {
