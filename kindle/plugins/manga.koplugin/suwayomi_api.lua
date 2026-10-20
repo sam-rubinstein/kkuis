@@ -164,6 +164,77 @@ local function resetTimeouts()
     end
 end
 
+-- Send `reqt` (url relative to the server) with the login and TLS checks.
+-- Returns { ok = bool, status, headers, error, need_login = true on 401 };
+-- ok means a 2xx answer.
+function Api:send(reqt, timeout)
+    if not self:isConfigured() then
+        return { ok = false, error = "Server address is not set" }
+    end
+    reqt.url = self.base_url .. reqt.url
+    reqt.headers = reqt.headers or {}
+    reqt.redirect = false
+    if self.username and self.username ~= "" then
+        reqt.headers["Authorization"] = "Basic " .. mime.b64(self.username .. ":" .. (self.password or ""))
+    end
+    if self.scheme == "https" then
+        if not self.cafile then
+            return { ok = false, error = "Missing certificate bundle" }
+        end
+        reqt.create = secureCreate(self.host, self.cafile)
+    end
+
+    setTimeouts(timeout or 30, -1)
+    local ok, res, status, headers = pcall(http.request, reqt)
+    resetTimeouts()
+
+    if not ok then return { ok = false, error = tostring(res) } end
+    if not res then return { ok = false, error = tostring(status) } end
+    status = tonumber(status)
+    if status == 401 then
+        return { ok = false, status = status, need_login = true, error = "Login required" }
+    end
+    if not (status and status >= 200 and status < 300) then
+        return { ok = false, status = status, error = "HTTP " .. tostring(status) }
+    end
+    return { ok = true, status = status, headers = headers }
+end
+
+-- File name from a Content-Disposition header, or nil.
+local function filenameFromHeaders(headers)
+    local cd = headers and headers["content-disposition"]
+    if not cd then return nil end
+    local star = cd:match("filename%*%s*=%s*[^']*'[^']*'([^;]+)")
+    if star then
+        return (star:gsub("%%(%x%x)", function(h) return string.char(tonumber(h, 16)) end))
+    end
+    local quoted = cd:match('filename%s*=%s*"([^"]+)"')
+    if quoted then return quoted end
+    return cd:match("filename%s*=%s*([^;]+)")
+end
+
+--[[
+Save a downloaded chapter's CBZ (the server zips it on request) to `path`.
+Returns { ok = bool, name = the server's file name|nil, error, need_login }.
+Nothing is left at `path` when it fails.
+]]
+function Api:downloadChapter(chapter_id, path)
+    os.remove(path)
+    local fh, err = io.open(path, "wb")
+    if not fh then return { ok = false, error = "Cannot write " .. path .. ": " .. tostring(err) } end
+    local res = self:send({
+        url = "/api/v1/chapter/" .. tostring(chapter_id) .. "/download",
+        method = "GET",
+        sink = ltn12.sink.file(fh),
+    }, 60)
+    if io.type(fh) == "file" then fh:close() end -- the sink closes it when the body ends
+    if not res.ok then
+        os.remove(path)
+        return { ok = false, error = res.error, need_login = res.need_login }
+    end
+    return { ok = true, name = filenameFromHeaders(res.headers) }
+end
+
 --[[
 Run a GraphQL query or mutation. Returns
   { ok = bool, status = number|nil, data = the response's "data"|nil,
@@ -173,48 +244,22 @@ lists go out to the manga site (and Cloudflare solving), so callers give
 those more.
 ]]
 function Api:gql(query, variables, timeout)
-    if not self:isConfigured() then
-        return { ok = false, error = "Server address is not set" }
-    end
     local payload = rapidjson.encode({ query = query, variables = variables or {} })
     local body_parts = {}
-    local headers = {
-        ["Accept"] = "application/json",
-        ["Content-Type"] = "application/json",
-        ["Content-Length"] = tostring(#payload),
-    }
-    if self.username and self.username ~= "" then
-        headers["Authorization"] = "Basic " .. mime.b64(self.username .. ":" .. (self.password or ""))
-    end
-    local reqt = {
-        url = self.base_url .. "/api/graphql",
+    local res = self:send({
+        url = "/api/graphql",
         method = "POST",
-        headers = headers,
+        headers = {
+            ["Accept"] = "application/json",
+            ["Content-Type"] = "application/json",
+            ["Content-Length"] = tostring(#payload),
+        },
         source = ltn12.source.string(payload),
         sink = ltn12.sink.table(body_parts),
-        redirect = false,
-    }
-    if self.scheme == "https" then
-        if not self.cafile then
-            return { ok = false, error = "Missing certificate bundle" }
-        end
-        reqt.create = secureCreate(self.host, self.cafile)
-    end
-
-    setTimeouts(timeout or 30, -1)
-    local ok, res, status = pcall(http.request, reqt)
-    resetTimeouts()
-
-    if not ok then return { ok = false, error = tostring(res) } end
-    if not res then return { ok = false, error = tostring(status) } end
-    status = tonumber(status)
-    if status == 401 then
-        return { ok = false, status = status, need_login = true, error = "Login required" }
-    end
+    }, timeout)
+    if not res.ok then return res end
+    local status = res.status
     local decoded = Api.decode(table.concat(body_parts))
-    if not (status and status >= 200 and status < 300) then
-        return { ok = false, status = status, error = "HTTP " .. tostring(status) }
-    end
     if not decoded then
         return { ok = false, status = status, error = "Unexpected reply from the server" }
     end

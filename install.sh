@@ -661,8 +661,8 @@ if [ "$DRY_RUN" = 1 ]; then
     printf '   %sDry run finished; nothing was written.%s\n' "$C_DRY" "$C_END"
 else
     printf '%s   Eject the Kindle and start KOReader.\n' "$C_OK"
-    printf '   Nav bar: Shelfmark saves books to the Kindle, ready to open.\n'
-    printf '   Suwayomi sends manga to Grimmory; Catalog (Grimmory) downloads it.\n'
+    printf '   Nav bar: Shelfmark (books) and Suwayomi (manga) save what you ask\n'
+    printf '   for to the Kindle, ready to open.\n'
     printf '   Settings backup: %s%s\n' "$BACKUP" "$C_END"
     # Flush writes before the Kindle is unplugged.
     sync 2>/dev/null

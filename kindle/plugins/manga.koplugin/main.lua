@@ -2,9 +2,11 @@
 Suwayomi for KOReader (manga.koplugin).
 
 Search the manga sources of a Suwayomi-Server and have the *server* download
-chapters, the way shelfmark.koplugin does for books. Nothing is saved to this
-device: the server writes the chapters (CBZ) into the library that the
-e-reader reads through its OPDS catalog.
+chapters, the way shelfmark.koplugin does for books. Once the server has a
+chapter, it is saved to this device as a CBZ (manga_saver.lua) and filed by
+series when the kindle_ui manga patch is installed; when a batch is done the
+plugin offers to open its first chapter. "Save chapters to this device" in
+the menu turns that off.
 
 Sources are the server's installed English sources. Talking to the manga
 sites (and solving Cloudflare) happens on the server, so searches and
@@ -24,12 +26,14 @@ local TextViewer = require("ui/widget/textviewer")
 local Trapper = require("ui/trapper")
 local UIManager = require("ui/uimanager")
 local WidgetContainer = require("ui/widget/container/widgetcontainer")
+local lfs = require("libs/libkoreader-lfs")
 local logger = require("logger")
 local util = require("util")
 local _ = require("gettext")
 local T = require("ffi/util").template
 
 local Api = require("suwayomi_api")
+local Saver = require("manga_saver")
 
 local SETTINGS_KEY = "manga"
 local LANGS = { en = true }       -- source languages offered
@@ -73,7 +77,9 @@ local Q_FOLLOWING = [[{ mangas(condition: { inLibrary: true }) {
 
 -- Shared by the file manager's and the reader's plugin instances.
 local Shared = {
-    sources = nil, -- the server's sources in LANGS, see loadSources()
+    sources = nil,  -- the server's sources in LANGS, see loadSources()
+    saver = nil,    -- saves finished chapters to this device, see saver()
+    instance = nil, -- the plugin instance that started last (owns the menu)
 }
 
 local Manga = WidgetContainer:extend{
@@ -88,6 +94,8 @@ local function settings()
         G_reader_settings:saveSetting(SETTINGS_KEY, s)
     end
     s.source_off = s.source_off or {}
+    s.saved = s.saved or {} -- chapter id -> path on this device
+    if s.auto_save == nil then s.auto_save = true end
     return s
 end
 
@@ -129,6 +137,7 @@ end
 -- ── Plugin setup ────────────────────────────────────────────────────────────
 
 function Manga:init()
+    Shared.instance = self
     self:onDispatcherRegisterActions()
     self.ui.menu:registerToMainMenu(self)
 end
@@ -211,6 +220,100 @@ function Manga:showError(res, retry)
     UIManager:show(InfoMessage:new{
         text = T(_("Suwayomi: %1"), res and res.error or _("unknown error")),
     })
+end
+
+-- ── Saving chapters to this device ──────────────────────────────────────────
+
+-- KOReader's download folder (the OPDS one), where the manga patch files
+-- chapters by series.
+local function downloadDir()
+    local dir = G_reader_settings:readSetting("download_dir")
+        or require("apps/filemanager/filemanagerutil").getHomeFolder()
+        or lfs.currentdir()
+    dir = dir:gsub("/+$", "")
+    if lfs.attributes(dir, "mode") ~= "directory" then util.makePath(dir) end
+    return dir
+end
+
+-- Run `task` in a subprocess so a long download doesn't freeze the screen;
+-- `done(result)` runs here once it ends. `result` must be JSON-friendly.
+local function runInSubprocess(task, done)
+    local ffiutil = require("ffi/util")
+    local rapidjson = require("rapidjson")
+    local pid, read_fd = ffiutil.runInSubProcess(function(_pid, write_fd)
+        local ok, res = pcall(task)
+        if not ok then res = { ok = false, error = tostring(res) } end
+        ffiutil.writeToFD(write_fd, rapidjson.encode(res), true)
+    end, true)
+    if not pid then
+        done({ ok = false, error = tostring(read_fd) })
+        return
+    end
+    local function check()
+        if not ffiutil.isSubProcessDone(pid) then
+            UIManager:scheduleIn(1, check)
+            return
+        end
+        done(Api.decode(ffiutil.readAllFromFD(read_fd)) or { ok = false, error = "no answer" })
+    end
+    UIManager:scheduleIn(1, check)
+end
+
+-- Move a saved chapter into Manga/<Series>/ when the manga patch
+-- (kindle/patches/2-manga-cleanup.lua) is installed.
+local function fileChapter(path)
+    local patch = package.loaded["kindle_ui_cleanup"]
+    if patch and patch.fileComic then
+        local ok, filed = pcall(patch.fileComic, path)
+        if ok and filed then path = filed else logger.warn("Suwayomi: filing failed:", filed) end
+    end
+    local FileManager = require("apps/filemanager/filemanager")
+    if FileManager.instance then FileManager.instance:onRefresh() end
+    return path
+end
+
+local function openChapter(path)
+    if Shared.instance then Shared.instance:closeMenu() end
+    local ReaderUI = require("apps/reader/readerui")
+    if ReaderUI.instance then
+        ReaderUI.instance:switchDocument(path)
+    else
+        ReaderUI:showReader(path)
+    end
+end
+
+local function offerOpen(title, paths, failed)
+    local text = #paths == 1
+        and T(_("Saved a chapter of “%1” to this device."), title or "")
+        or T(_("Saved %1 chapters of “%2” to this device."), #paths, title or "")
+    if failed > 0 then
+        text = text .. "\n" .. T(_("%1 couldn't be saved."), failed)
+    end
+    UIManager:show(ConfirmBox:new{
+        text = text .. "\n\n" .. (#paths == 1 and _("Open it now?") or _("Open the first one now?")),
+        ok_text = _("Open"),
+        cancel_text = _("Later"),
+        ok_callback = function() openChapter(paths[1]) end,
+    })
+end
+
+-- One saver for the file manager's and the reader's plugin instances.
+local function saver()
+    if not Shared.saver then
+        Shared.saver = Saver.new{
+            api = function() return Shared.instance:api() end,
+            dir = downloadDir,
+            file = fileChapter,
+            saved = settings().saved,
+            save_settings = saveSettings,
+            schedule = function(seconds, fn) UIManager:scheduleIn(seconds, fn) end,
+            run = runInSubprocess,
+            notify = notify,
+            offer = offerOpen,
+            now = os.time,
+        }
+    end
+    return Shared.saver
 end
 
 -- ── Menu window with back navigation (as in shelfmark.koplugin) ─────────────
@@ -464,11 +567,19 @@ end
 
 -- ── Manga ───────────────────────────────────────────────────────────────────
 
--- Chapters not on the server and not queued from here.
+-- Whether a chapter counts as already got: on this device when chapters are
+-- saved here, else on the server. Chapters queued from here count too.
+local function have(state, c)
+    if state.queued[c.id] then return true end
+    if settings().auto_save then return saver():isSaved(c.id) ~= nil end
+    return c.isDownloaded
+end
+
+-- Chapters not got yet (see have()).
 local function missing(state, chapters)
     local out = {}
     for _i, c in ipairs(chapters or state.chapters) do
-        if not c.isDownloaded and not state.queued[c.id] then out[#out + 1] = c end
+        if not have(state, c) then out[#out + 1] = c end
     end
     return out
 end
@@ -493,8 +604,10 @@ local function aboutText(state)
 end
 
 function Manga:mangaSubtitle(state)
-    local on_server = #state.chapters - #missing(state)
-    return T(_("%1 chapters · %2 on the server · %3"), #state.chapters, on_server, sourceName(state.src))
+    local got = #state.chapters - #missing(state)
+    local text = settings().auto_save and _("%1 chapters · %2 on this device · %3")
+        or _("%1 chapters · %2 on the server · %3")
+    return T(text, #state.chapters, got, sourceName(state.src))
 end
 
 function Manga:mangaItems(state)
@@ -600,12 +713,17 @@ function Manga:chooseChapters(state)
         }
         for i = #state.chapters, 1, -1 do -- newest first
             local c = state.chapters[i]
-            local on_server = c.isDownloaded or state.queued[c.id]
+            local got = have(state, c)
+            local where
+            if state.queued[c.id] then where = _("queued")
+            elseif got and settings().auto_save then where = _("on this device")
+            elseif c.isDownloaded then where = _("on server")
+            end
             items[#items + 1] = {
                 text = chapterLabel(c),
-                mandatory = on_server and _("on server") or (sel[c.id] and "✓" or nil),
+                mandatory = sel[c.id] and "✓" or where,
                 callback = function()
-                    if on_server then return end
+                    if got then return end
                     sel[c.id] = not sel[c.id] or nil
                     self:replace(build())
                 end,
@@ -617,16 +735,21 @@ function Manga:chooseChapters(state)
 end
 
 function Manga:confirmDownload(state, chapters, label)
+    local save_here = settings().auto_save
     if #chapters == 0 then
-        notify(_("Those chapters are already on the server."))
+        notify(save_here and _("Those chapters are already on this device.")
+            or _("Those chapters are already on the server."))
         return
     end
     local function go(follow)
+        -- Chapters the server already has are only saved here, not queued.
         local ids = {}
-        for i, c in ipairs(chapters) do ids[i] = c.id end
+        for _i, c in ipairs(chapters) do
+            if not c.isDownloaded then ids[#ids + 1] = c.id end
+        end
         local api = self:api()
         local res = busy(_("Sending to Suwayomi…"), function()
-            local r = api:gql(Q_ENQUEUE, { ids = ids })
+            local r = #ids > 0 and api:gql(Q_ENQUEUE, { ids = ids }) or { ok = true }
             if r.ok and follow then
                 r.followed = api:gql(Q_FOLLOW, { id = state.manga.id, on = true }).ok
             end
@@ -638,11 +761,19 @@ function Manga:confirmDownload(state, chapters, label)
         end
         for _i, c in ipairs(chapters) do state.queued[c.id] = true end
         if res.followed then state.manga.inLibrary = true end
-        notify(T(_("Queued %1 chapters on the server."), #chapters))
+        if save_here then
+            saver():watch(state.manga.title, chapters)
+            notify(T(_("Getting %1 chapters. They're saved to this device when ready."), #chapters))
+        else
+            notify(T(_("Queued %1 chapters on the server."), #chapters))
+        end
         self:refreshManga(state)
     end
-    local text = T(_("Download %1 of “%2” on the server?\n\n%3 chapters from %4. They appear in your library when done."),
-        label, state.manga.title or "", #chapters, sourceName(state.src))
+    local text = save_here
+        and T(_("Download %1 of “%2”?\n\n%3 chapters from %4. They're saved to this device when ready."),
+            label, state.manga.title or "", #chapters, sourceName(state.src))
+        or T(_("Download %1 of “%2” on the server?\n\n%3 chapters from %4. They appear in your library when done."),
+            label, state.manga.title or "", #chapters, sourceName(state.src))
     if state.manga.inLibrary then
         UIManager:show(ConfirmBox:new{
             text = text,
@@ -806,6 +937,17 @@ function Manga:addToMainMenu(menu_items)
                     self:open(function() self:showFollowing() end)
                 end,
                 separator = true,
+            },
+            {
+                text = _("Save chapters to this device"),
+                help_text = _("Once the server has a chapter you asked for, save it here and offer to open it."),
+                checked_func = function() return settings().auto_save end,
+                keep_menu_open = true,
+                callback = function()
+                    local s = settings()
+                    s.auto_save = not s.auto_save
+                    saveSettings()
+                end,
             },
             {
                 text_func = function()

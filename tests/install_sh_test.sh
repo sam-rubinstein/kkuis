@@ -10,6 +10,7 @@ test_first_run_copies_files_and_asks_to_start_koreader() {
     assert_output 'Screen:   1072x1448 @ 300 dpi' &&
     assert_output "Simple UI hasn't run on this Kindle yet" &&
     assert_file "$KINDLE/koreader/plugins/simpleui.koplugin/main.lua" &&
+    assert_file "$KINDLE/koreader/plugins/manga.koplugin/manga_saver.lua" &&
     assert_file "$KINDLE/koreader/patches/2-sui-frontlight-min.lua" &&
     assert_file "$KINDLE/koreader/fonts/inclusivesans/InclusiveSans-Regular.otf" &&
     assert_file "$KINDLE/koreader/icons/home.svg" &&
