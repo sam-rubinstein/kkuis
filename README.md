@@ -3,17 +3,16 @@
 Sets up KOReader on a jailbroken Kindle in one go: the look (Simple UI home
 screen, fonts, icons, screensavers, plugins, reader defaults) and the hookup to
 a self-hosted library, so books and manga are requested from the Kindle and
-downloaded by the home server. Books come straight to the Kindle; manga is
-read from the Grimmory catalog.
+downloaded by the home server, then saved straight to the Kindle.
 
 | On the Kindle | Talks to | Does |
 |---|---|---|
 | **Shelfmark** tab | Shelfmark | Search a book; when the server has it, the Kindle saves it to `.books` and offers to open it |
-| **Suwayomi** tab (`kindle/plugins/manga.koplugin`) | Suwayomi-Server (+ Byparr) | Search manga across sources, the server downloads chapters into Grimmory |
+| **Suwayomi** tab (`kindle/plugins/manga.koplugin`) | Suwayomi-Server (+ Byparr) | Search manga across sources; when the server has the chapters, the Kindle saves them and offers to open the first |
 | **Catalog** tab | Grimmory (OPDS) | Browse and download anything in the library |
 | Progress sync | Grimmory | Reading position, matched by file |
 
-Manga chapters downloaded from Catalog are filed by series
+Manga chapters saved from Suwayomi or Catalog are filed by series
 (`.books/Manga/<Series>/`); at the end of one, **Delete & read next** fetches
 and opens the next chapter. The home screen's last page has **Clean up**
 (deletes finished books and chapters; they stay in Grimmory).
