@@ -104,11 +104,12 @@ set.floatingdictionary_popup_border_thickness = 2
 set.floatingdictionary_popup_border_darkness = 1
 
 -- ── Shelfmark, Suwayomi (manga.koplugin), OPDS downloads ────────────────
--- Books are requested in Shelfmark, manga in Suwayomi; the home server puts
--- both into Grimmory, and the Kindle downloads them from Grimmory's OPDS
--- catalog. Shelfmark doesn't save its own copy: it may differ from
--- Grimmory's file, which breaks progress sync (Grimmory matches by file
--- hash) and leaves duplicates.
+-- Books are requested in Shelfmark, which saves each finished book straight
+-- to .books on the Kindle and offers to open it. Manga is requested in
+-- Suwayomi; the home server puts it into Grimmory, and the Kindle downloads
+-- it from Grimmory's OPDS catalog.
+-- Shelfmark's copy can differ from the file Grimmory keeps, so Grimmory's
+-- progress sync (it matches by file hash) may not find these books.
 -- Server addresses and logins come from the installer (KUI_*); without them
 -- the device's are kept.
 set.download_dir = "/mnt/us/.books" -- OPDS downloads (one folder for all catalogs)
@@ -116,7 +117,7 @@ set.download_dir = "/mnt/us/.books" -- OPDS downloads (one folder for all catalo
 local shelfmark = {
     server_url = login("SHELFMARK_URL"),
     download_dir = "/mnt/us/.books",
-    auto_save = false,
+    auto_save = true,
 }
 if login("SHELFMARK_USER") and login("SHELFMARK_PASS") then
     shelfmark.username = login("SHELFMARK_USER")

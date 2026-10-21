@@ -63,14 +63,32 @@ run_install() {
     STATUS=$?
 }
 
+# find_lua: prints the first Lua 5.3+ found.
+find_lua() {
+    local lua
+    for lua in ${LUA:-} lua5.5 lua55 lua5.4 lua54 lua5.3 lua53 lua; do
+        command -v "$lua" >/dev/null 2>&1 && { echo "$lua"; return; }
+    done
+}
+
 # start_koreader TOP: what starting KOReader does with an installer update:
 # runs the Kindle's own kindle/patches/1-kui-unpack.lua (tests/fakes).
 start_koreader() {
-    local lua
-    for lua in ${LUA:-} lua5.5 lua55 lua5.4 lua54 lua5.3 lua53 lua; do
-        command -v "$lua" >/dev/null 2>&1 && break
-    done
-    "$lua" "$PROJECT/tests/fakes/start_koreader.lua" "$1" > /dev/null
+    "$(find_lua)" "$PROJECT/tests/fakes/start_koreader.lua" "$1" > /dev/null
+}
+
+# setting FILE KEY...: prints the value at KEY.KEY... in a KOReader settings
+# file (a Lua file that returns a table), or "nil" when it isn't there.
+setting() {
+    "$(find_lua)" - "$@" <<'EOF'
+local file = arg[1]
+local value = dofile(file)
+for i = 2, #arg do
+    if type(value) ~= "table" then value = nil break end
+    value = value[arg[i]]
+end
+print(tostring(value))
+EOF
 }
 
 fail_test() { printf '    %s\n' "$@" >&2; return 1; }

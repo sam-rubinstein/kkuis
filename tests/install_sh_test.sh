@@ -85,6 +85,19 @@ test_settings_are_backed_up_before_changes() {
     assert_grep 'mine = true' "$REPO"/Backups/KindlePaperWhite4_*/settings.reader.lua
 }
 
+test_shelfmark_saves_books_to_the_kindle() {
+    simpleui_started "$KINDLE"
+    # What earlier installs left: Shelfmark set not to save its own copy.
+    cat > "$KINDLE/koreader/settings.reader.lua" <<'EOF'
+return { shelfmark = { auto_save = false, download_dir = "/mnt/us/.books" } }
+EOF
+    run_install --drive "$KINDLE" --skip-logins
+    local file="$KINDLE/koreader/settings.reader.lua"
+    assert_status 0 &&
+    assert_equal "$(setting "$file" shelfmark auto_save)" true 'Shelfmark auto_save' &&
+    assert_equal "$(setting "$file" shelfmark download_dir)" /mnt/us/.books 'Shelfmark download_dir'
+}
+
 test_dry_run_writes_nothing() {
     simpleui_started "$KINDLE"
     run_install --drive "$KINDLE" --skip-logins --dry-run
