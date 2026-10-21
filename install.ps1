@@ -66,6 +66,8 @@ $Root   = $PSScriptRoot
 $Kindle = Join-Path $Root 'kindle'   # everything that goes onto the Kindle
 $Lua    = Join-Path $Root 'tools\lua\lua55.exe'
 $Apply  = Join-Path $Root 'tools\apply_settings.lua'
+$MtpStageLib = Join-Path $Root 'tools\MtpStage.ps1'
+$MtpShellLib = Join-Path $Root 'tools\MtpShell.ps1'
 $FsMeDir = Join-Path $Kindle 'fonts\fs_me'
 $FsMeFiles = @('FS Me-Regular.otf', 'FS Me-Bold.otf', 'FS Me-Heavy.otf',
                'FS Me-Light.otf', 'FS Me-Italic.otf', 'FS Me-Bold Italic.otf',
@@ -108,21 +110,58 @@ function Find-Kindle {
     $found = @(Get-PSDrive -PSProvider FileSystem | Where-Object {
         $_.Root -and (Test-Path (Join-Path $_.Root 'koreader\reader.lua')) -and (Test-Path (Join-Path $_.Root 'documents'))
     } | ForEach-Object { $_.Root.TrimEnd('\') })
-    if ($found.Count -eq 0) { Fail "No Kindle with KOReader found. Connect it over USB (close KOReader first) or pass -Drive G:" }
+    # None with a drive letter: the caller looks for a Kindle over MTP.
+    if ($found.Count -eq 0) { return $null }
     if ($found.Count -gt 1) { Fail "Several Kindles connected ($($found -join ', ')). Pick one with -Drive." }
     return $found[0]
 }
 
-foreach ($tool in @($Lua, $Apply)) {
+foreach ($tool in @($Lua, $Apply, $MtpStageLib, $MtpShellLib)) {
     if (-not (Test-Path $tool)) { Fail "Missing $tool" }
 }
+. $MtpStageLib
+. $MtpShellLib
 
-$K  = Find-Kindle
+# Kindles that connect over MTP (the 2024 models, the Scribe) get no drive
+# letter. The installer then works on a local copy of what it needs from the
+# Kindle and sends the changes back at the end (tools\MtpStage.ps1).
+$MtpState = $null
+$K = Find-Kindle
+if (-not $K) {
+    $kindles = @(Find-ShellMtpKindle)
+    if ($kindles.Count -eq 0) { Fail "No Kindle with KOReader found. Connect it over USB (close KOReader first) or pass -Drive G:" }
+    if ($kindles.Count -gt 1) { Fail "Several Kindles connected over MTP ($(($kindles | ForEach-Object Name) -join ', ')). Connect only one." }
+    Step "Kindle $($kindles[0].Name) (over MTP)"
+    Info 'Close KOReader on the Kindle first: it saves its settings when it closes.'
+    $MtpWork = Join-Path ([IO.Path]::GetTempPath()) "kindle_ui_mtp_$(Get-Date -Format 'yyyyMMdd_HHmmss')"
+    $MtpTransport = Get-ShellMtpTransport -Storage $kindles[0].Storage -Work $MtpWork
+    Info 'Reading the Kindle...'
+    try { $MtpState = Invoke-StagePull -Transport $MtpTransport -Stage (Join-Path $MtpWork 'kindle') }
+    catch {
+        Remove-Item -LiteralPath $MtpWork -Recurse -Force -ErrorAction SilentlyContinue
+        Fail "Couldn't read the Kindle over MTP. Nothing was changed on it.`n$_"
+    }
+    $K = $MtpState.Stage
+}
 $KO = "$K\koreader"
+
+# Over MTP: sends what changed in the local copy to the Kindle.
+function Send-ToKindle {
+    if (-not $MtpState) { return }
+    if (-not $DryRun) {
+        Step 'Copying to the Kindle over MTP'
+        try { $sent = Invoke-StagePush -Transport $MtpTransport -State $MtpState }
+        catch {
+            Fail "Not everything reached the Kindle. Run the installer again.`n$_`nAnything moved off the Kindle is in $MtpWork\trash"
+        }
+        Info "$($sent.Sent) files sent, $($sent.Created) folders created, $($sent.Deleted) removed"
+    }
+    Remove-Item -LiteralPath $MtpWork -Recurse -Force -ErrorAction SilentlyContinue
+}
 
 # ── Identify the device ─────────────────────────────────────────────────────
 
-Step "Kindle on $K"
+if (-not $MtpState) { Step "Kindle on $K" }
 $log = Join-Path $KO 'crash.log'
 if (-not (Test-Path $log)) { Fail "No $log yet. Start KOReader on this Kindle once, close it, then run this again." }
 $logText = Get-Content $log -Raw
@@ -337,6 +376,7 @@ $SUI    = "$KO\settings\simpleui\sui_settings.lua"
 $Marker = "$KO\settings\kindle_ui_installed.txt"
 
 if (-not (Test-Path $SUI)) {
+    Send-ToKindle
     Step 'Next step'
     Write-Host @"
    Files are in place. Simple UI hasn't run on this Kindle yet, so its
@@ -466,6 +506,8 @@ Remove-Item $tmp -Recurse -Force
 if (-not $DryRun) {
     "kindle_ui installed $stamp on $Model (${Width}x${Height} @ $Dpi dpi, scale $scaleText)" | Set-Content $Marker
 }
+
+Send-ToKindle
 
 # ── Done ────────────────────────────────────────────────────────────────────
 

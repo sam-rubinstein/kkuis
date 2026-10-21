@@ -35,8 +35,9 @@ and opens the next chapter. The home screen's last page has **Clean up**
    Grimmory OPDS, Grimmory progress sync). Enter keeps what's already there.
 
 **Kindles that connect over MTP** (2024 Paperwhite, Colorsoft and basic
-Kindle; the Scribe) don't show up as a drive. On Linux, `./install.sh` finds
-them through `gio` (GVfs, which file managers like GNOME Files use). It reads
+Kindle; the Scribe) don't show up as a drive. `.\install.ps1` finds them
+through Windows itself; on Linux, `./install.sh` finds them through `gio`
+(GVfs, which file managers like GNOME Files use). The installer reads
 what it needs from the Kindle, installs into a local copy, then sends back
 only what changed. These Kindles stay usable while connected, so close
 KOReader on the Kindle before running the installer. If it isn't found, pass
