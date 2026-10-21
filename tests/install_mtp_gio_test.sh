@@ -129,6 +129,33 @@ test_screensavers_already_on_the_kindle_are_skipped() {
     assert_grep 'on the kindle' "$DEVICE/.screensavers/f-01.png"
 }
 
+test_files_dated_in_the_future_are_not_emptied() {
+    mtp_setup
+    simpleui_started "$DEVICE"
+    mkdir -p "$DEVICE/.screensavers" "$DEVICE/koreader/icons" "$DEVICE/koreader/cache"
+    echo 'on the kindle' > "$DEVICE/.screensavers/f-01.png"
+    echo '<svg/>' > "$DEVICE/koreader/icons/simpleui_settings.svg"
+    echo 'return {}' > "$DEVICE/koreader/defaults.custom.lua"
+    echo 'cached' > "$DEVICE/koreader/cache/0123abcd"
+    echo 'marker' > "$DEVICE/privesc_marker.txt"
+    # The Kindle stamps files in UTC and the PC reads them as local time, so
+    # files changed on it in the last hours look like they're from the future.
+    local future
+    future=$(date -d '+4 hours' +%Y%m%d%H%M.%S 2>/dev/null || date -v+4H +%Y%m%d%H%M.%S)
+    touch -t "$future" "$DEVICE/.screensavers/f-01.png" "$DEVICE/koreader/icons/simpleui_settings.svg" \
+        "$DEVICE/koreader/defaults.custom.lua" "$DEVICE/koreader/cache/0123abcd" "$DEVICE/privesc_marker.txt"
+    # The project's image is older than the Kindle's copy: skipped.
+    touch -t 202001010000 "$REPO/kindle/screensavers/f-01.png"
+    run_install --skip-logins
+    assert_status 0 &&
+    start_koreader "$DEVICE" &&
+    assert_grep 'on the kindle' "$DEVICE/.screensavers/f-01.png" &&
+    assert_grep '<svg/>' "$DEVICE/koreader/icons/simpleui_settings.svg" &&
+    assert_grep 'return {}' "$DEVICE/koreader/defaults.custom.lua" &&
+    assert_grep 'cached' "$DEVICE/koreader/cache/0123abcd" &&
+    assert_grep 'marker' "$DEVICE/privesc_marker.txt"
+}
+
 test_retired_files_are_deleted_when_koreader_starts() {
     mtp_setup
     mkdir -p "$DEVICE/koreader/plugins/rakuyomi.koplugin/sub" "$DEVICE/koreader/patches" \

@@ -68,6 +68,10 @@ function Invoke-StagePull {
     $seen = @{}                    # path -> entry, for everything listed
     $expected = @{}                # path -> size, for every real copy
     $standinFiles = @{}            # empty stand-ins (not real copies)
+    # Stand-ins never get a date later than a moment ago: the Kindle stamps
+    # files in UTC and Windows reads that as local time, hours ahead, and a
+    # stand-in newer than the pull is sent back to the Kindle (empty).
+    $latest = [datetime]::UtcNow.AddSeconds(-2)
     $list = {
         param($Rel)
         foreach ($e in @(& $Transport.List $Rel)) {
@@ -84,7 +88,13 @@ function Invoke-StagePull {
                 New-Item -ItemType Directory -Force -Path $local | Out-Null
             } else {
                 [IO.File]::WriteAllBytes($local, [byte[]]@())
-                if ($x.Entry.Modified) { (Get-Item -Force -LiteralPath $local).LastWriteTimeUtc = $x.Entry.Modified }
+                if ($x.Entry.Modified) {
+                    $item = Get-Item -Force -LiteralPath $local
+                    $item.LastWriteTimeUtc = $x.Entry.Modified
+                    # Checked on the file itself, whatever kind of date the Shell gave.
+                    $item.Refresh()
+                    if ($item.LastWriteTimeUtc -gt $latest) { $item.LastWriteTimeUtc = $latest }
+                }
                 $standinFiles[$x.Path] = $true
             }
         }

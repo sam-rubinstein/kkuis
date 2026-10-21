@@ -43,11 +43,16 @@ emergency.sh'
 # cover cache is left out, as in the backup: it is large and never changed.
 STAGE_TREES='koreader/settings'
 
-# stage_touch FILE EPOCH: set FILE's modification time (GNU or BSD touch).
+# stage_touch FILE EPOCH: set a stand-in's modification time (GNU or BSD
+# touch). Never later than a moment ago: the Kindle stamps files in UTC and
+# the PC can read that as local time, hours ahead, and a stand-in that looks
+# newer than the pull is sent back to the Kindle (empty).
 stage_touch() {
     case "$2" in ''|-) return 0 ;; esac
-    touch -d "@$2" "$1" 2>/dev/null ||
-        touch -t "$(date -r "$2" +%Y%m%d%H%M.%S)" "$1" 2>/dev/null || true
+    local when=$2 latest=$(($(date +%s) - 2))
+    [ "$when" -gt "$latest" ] && when=$latest
+    touch -d "@$when" "$1" 2>/dev/null ||
+        touch -t "$(date -r "$when" +%Y%m%d%H%M.%S)" "$1" 2>/dev/null || true
 }
 
 # stage_size FILE: size in bytes.
