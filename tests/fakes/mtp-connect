@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# Stand-in for libmtp's mtp-connect (examples/connect.c): runs --getfile,
+# --sendfile, --newfolder and --delete in order in one "connection". Like the
+# real tool it looks folders up in the list read when connecting, skips
+# silently when a path isn't found, and its exit code is the last operation's.
+#   FAKE_MTP_DROP=TEXT   sends into a folder containing TEXT do nothing
+# shellcheck source=tests/fakes/libmtp_device.sh
+. "$(dirname "$0")/libmtp_device.sh"
+
+# Folders as they were when the connection opened.
+FOLDERS=$(cd "$FAKE_LIBMTP_DIR" && find . -type d | sed 's|^\.||')
+had_folder() { printf '%s\n' "$FOLDERS" | grep -qxF "$1"; }
+
+rc=0
+while [ $# -gt 0 ]; do
+    op=$1 arg=$2
+    shift 2
+    case "$op" in
+        --getfile)
+            src=${arg%%,*} dst=${arg#*,}
+            echo "Get file $arg"
+            rc=0
+            [ -f "$FAKE_LIBMTP_DIR$src" ] && { cp "$FAKE_LIBMTP_DIR$src" "$dst" || rc=1; } ;;
+        --sendfile)
+            src=${arg%%,*} dir=${arg#*,}
+            dir=${dir%/}
+            echo "Send file $arg"
+            rc=0
+            if ! had_folder "$dir"; then
+                echo 'Parent folder could not be found, skipping'
+            elif [ -n "$FAKE_MTP_DROP" ] && case "$dir" in *"$FAKE_MTP_DROP"*) true ;; *) false ;; esac; then
+                :
+            elif [ -e "$FAKE_LIBMTP_DIR$dir/${src##*/}" ]; then
+                anomaly "second file with the same name: $dir/${src##*/}"
+            else
+                cp "$src" "$FAKE_LIBMTP_DIR$dir/" || rc=1
+            fi ;;
+        --newfolder)
+            echo "New folder $arg"
+            rc=0
+            if ! had_folder "$(dirname "$arg" | sed 's|^/$||')"; then
+                anomaly "folder made in a parent created in the same connection: $arg"
+            elif [ -e "$FAKE_LIBMTP_DIR$arg" ]; then
+                anomaly "second folder with the same name: $arg"
+            else
+                mkdir "$FAKE_LIBMTP_DIR$arg" || rc=1
+            fi ;;
+        --delete)
+            echo "Delete $arg"
+            rc=0
+            if [ -d "$FAKE_LIBMTP_DIR$arg" ]; then
+                rmdir "$FAKE_LIBMTP_DIR$arg" 2>/dev/null || anomaly "deleted a folder that isn't empty: $arg"
+            elif [ -f "$FAKE_LIBMTP_DIR$arg" ]; then
+                rm "$FAKE_LIBMTP_DIR$arg" || rc=1
+            fi ;;
+        *)  echo "Unknown option $op" >&2; exit 1 ;;
+    esac
+done
+exit $rc
