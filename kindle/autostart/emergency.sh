@@ -15,16 +15,27 @@ LOG=/mnt/us/koreader/autostart.log
 FLAG=/tmp/koreader_autostart.done   # /tmp is in RAM: cleared on reboot
 NO_AUTOSTART=/mnt/us/koreader/noautostart
 KPM=/var/local/kmc/bin/kpm
+POWER_SUPPLY=${KUI_POWER_SUPPLY:-/sys/class/power_supply}   # tests use a fake one
 
 log() { echo "$(date '+%Y-%m-%d %H:%M:%S') $*" >> "$LOG"; }
 
 usb_connected() {
-    # Any charger/USB supply online (sysfs), or powerd reporting USB.
-    for d in /sys/class/power_supply/*; do
-        [ "$(cat "$d/type" 2>/dev/null)" = Battery ] && continue
+    # The Kindle's power daemon knows best: its battStateInfo says "usb":true/false.
+    case "$(lipc-get-prop com.lab126.powerd battStateInfo 2>/dev/null)" in
+        *'"usb":true'*|*'"usb": true'*) return 0 ;;
+        *'"usb":false'*|*'"usb": false'*) return 1 ;;
+    esac
+    # Firmware without it: a charger-type power supply that's online. Only
+    # charger types count: the Paperwhite 12th gen has max20342_moisture
+    # (type USB_WET), a moisture sensor on the port that always reads online.
+    for d in "$POWER_SUPPLY"/*; do
+        case "$(cat "$d/type" 2>/dev/null)" in
+            Mains|USB|USB_DCP|USB_CDP|USB_ACA|USB_C|USB_PD|USB_PD_DRP) ;;
+            *) continue ;;
+        esac
         [ "$(cat "$d/online" 2>/dev/null)" = 1 ] && return 0
     done
-    lipc-get-prop com.lab126.powerd battStateInfo 2>/dev/null | grep -q '"usb":true'
+    return 1
 }
 
 koreader_running() { pgrep -f 'luajit ./reader.lua' >/dev/null 2>&1; }
