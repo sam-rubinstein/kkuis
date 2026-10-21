@@ -1,34 +1,30 @@
 -- 2-manga-cleanup.lua
--- Reading manga and freeing space, for files downloaded from the OPDS catalog
--- (Grimmory keeps every original, so deleting here only frees space):
+-- Reading manga and freeing space, for chapters saved from Suwayomi (or
+-- downloaded from an OPDS catalog). The server keeps every chapter, so
+-- deleting here only frees space:
 --
 --   * Files each downloaded CBZ by series, from the ComicInfo.xml Suwayomi
 --     writes into it: <download folder>/Manga/<Series>/<Series> 0058 - <title>.cbz.
 --     A series' chapters then sit together, in reading order.
 --   * At the end of a CBZ: "Delete & read next", "Read next", or "More…" for
 --     KOReader's usual end-of-book choices. The next chapter is the next
---     number in the series on Grimmory (its OPDS series feed, with the
---     Grimmory catalog's login); when it isn't on the Kindle it's downloaded,
---     filed and opened. The chapter is marked finished either way.
+--     number of the manga on the Suwayomi server, asked through the manga
+--     plugin (package.loaded.kindle_ui_manga, see manga.koplugin/main.lua).
+--     When the server has it, it's downloaded, filed and opened; when not,
+--     the server is asked to download it and the plugin offers it once it's
+--     on the Kindle. The chapter is marked finished either way.
 --   * cleanupFinished(): deletes finished books and chapters in the download
 --     folder after one confirmation. Used by the "Clean up" quick action in
 --     2-sui-extra-actions.lua, reached through package.loaded.kindle_ui_cleanup.
 
 local ButtonDialog = require("ui/widget/buttondialog")
 local ConfirmBox = require("ui/widget/confirmbox")
-local DataStorage = require("datastorage")
 local InfoMessage = require("ui/widget/infomessage")
-local LuaSettings = require("luasettings")
 local NetworkMgr = require("ui/network/manager")
 local Trapper = require("ui/trapper")
 local UIManager = require("ui/uimanager")
-local http = require("socket.http")
 local lfs = require("libs/libkoreader-lfs")
 local logger = require("logger")
-local ltn12 = require("ltn12")
-local socket = require("socket")
-local socketutil = require("socketutil")
-local url = require("socket.url")
 local userpatch = require("userpatch")
 local util = require("util")
 local _ = require("gettext")
@@ -150,77 +146,24 @@ local function nextLocalChapter(file)
     end
 end
 
--- Origin, username and password of the Grimmory catalog in KOReader's OPDS list.
-local function grimmoryLogin()
-    local servers = LuaSettings:open(DataStorage:getSettingsDir() .. "/opds.lua"):readSetting("servers") or {}
-    for _i, s in ipairs(servers) do
-        if type(s.url) == "string" and s.url:match("/api/v1/opds/?$") then
-            return s.url:match("^(https?://[^/]+)"), s.username, s.password
-        end
-    end
-end
+-- The manga plugin's bridge to the Suwayomi server, or nil when the plugin
+-- isn't loaded.
+local function suwayomi() return package.loaded["kindle_ui_manga"] end
 
-local function httpGet(target, user, pass, sink)
-    socketutil:set_timeout(socketutil.FILE_BLOCK_TIMEOUT, socketutil.FILE_TOTAL_TIMEOUT)
-    local code, _headers, status = socket.skip(1, http.request{
-        url = target,
-        headers = { ["Accept-Encoding"] = "identity" },
-        sink = sink,
-        user = user,
-        password = pass,
-    })
-    socketutil:reset_timeout()
-    return code, status
-end
-
--- The chapter after `number` in Grimmory's series feed:
--- { pos, title, url, user, pass }, false when there is none, or nil, error.
-local function nextOnGrimmory(series, number)
-    local origin, user, pass = grimmoryLogin()
-    if not origin then return nil, _("The OPDS catalog has no Grimmory entry.") end
-    local parts = {}
-    local code, status = httpGet(origin .. "/api/v1/opds/catalog?series=" .. url.escape(series) .. "&size=500",
-        user, pass, ltn12.sink.table(parts))
-    if code ~= 200 then
-        return nil, T(_("Grimmory didn't answer (%1)."), status or code or _("no network"))
-    end
-    local best
-    for entry in table.concat(parts):gmatch("<entry>(.-)</entry>") do
-        local pos = tonumber(entry:match('property="group%-position"[^>]*>%s*([%d%.]+)'))
-        local href
-        for link in entry:gmatch("<link[^>]+>") do
-            if link:match('rel="http://opds%-spec%.org/acquisition"') then
-                href = link:match('href="([^"]+)"')
-                break
-            end
-        end
-        if pos and href and pos > number and (not best or pos < best.pos) then
-            best = { pos = pos, href = href, title = entry:match("<title>(.-)</title>") or "" }
-        end
-    end
-    if not best then return false end
-    best.title = util.htmlEntitiesToUtf8(best.title)
-    best.href = util.htmlEntitiesToUtf8(best.href)
-    best.url = best.href:match("^https?://") and best.href or (origin .. best.href)
-    best.user, best.pass = user, pass
-    return best
-end
-
--- Download a chapter next to `file` (tap the message to cancel), file it by
--- series and call done(path).
+-- Download a chapter the server has next to `file` (tap the message to
+-- cancel), file it by series and call done(path).
 local function downloadChapter(chapter, file, done)
+    local bridge = suwayomi()
     local dir = util.splitFilePathName(file):gsub("/+$", "")
     local part = dir .. "/.kui-next.cbz" -- hidden until filed
+    local label = chapter.name or chapter.title or ""
     Trapper:wrap(function()
-        local msg = InfoMessage:new{ text = T(_("Downloading “%1”…\n\nTap to cancel."), chapter.title) }
+        local msg = InfoMessage:new{ text = T(_("Downloading “%1”…\n\nTap to cancel."), label) }
         UIManager:show(msg)
         UIManager:forceRePaint()
         local completed, res = Trapper:dismissableRunInSubprocess(function()
-            local fh = io.open(part, "wb")
-            if not fh then return { error = "can't write to " .. dir } end
-            local code, status = httpGet(chapter.url, chapter.user, chapter.pass, ltn12.sink.file(fh))
-            if code ~= 200 then return { error = tostring(status or code or "network unreachable") } end
-            return { ok = true }
+            local r = bridge.download(chapter.id, part)
+            return { ok = r.ok, error = r.error }
         end, msg)
         if completed then
             msg.dismiss_callback = nil
@@ -236,10 +179,11 @@ local function downloadChapter(chapter, file, done)
             return
         end
         local path = M.fileComic(part)
-        if path == part then -- no ComicInfo.xml: name it after the title
-            path = dir .. "/" .. util.getSafeFilename(chapter.title .. ".cbz", dir)
+        if path == part then -- no ComicInfo.xml: name it after the chapter
+            path = dir .. "/" .. util.getSafeFilename((chapter.title or "") .. " - " .. label .. ".cbz", dir)
             os.rename(part, path)
         end
+        bridge.remember(chapter.id, path)
         done(path)
     end)
 end
@@ -256,7 +200,7 @@ end
 -- No next chapter anywhere: say so, and with `delete` close and delete.
 local function lastChapter(status, file, delete, why)
     UIManager:show(InfoMessage:new{
-        text = why or _("This is the latest chapter in Grimmory. Following the series in Suwayomi downloads new ones when they come out."),
+        text = why or _("This is the latest chapter on Suwayomi. Following the series there downloads new ones when they come out."),
     })
     if delete then
         UIManager:nextTick(function()
@@ -281,16 +225,34 @@ local function readNext(status, delete)
     if not (info.series and number) then
         return lastChapter(status, file, delete, _("This file has no series information, so the next chapter can't be looked up."))
     end
+    local bridge = suwayomi()
+    if not bridge then
+        if local_next then return openNext(status, file, local_next, delete) end
+        UIManager:show(InfoMessage:new{
+            text = _("The Suwayomi plugin is off, so the next chapter can't be looked up."),
+        })
+        return
+    end
     NetworkMgr:runWhenOnline(function()
-        local chapter, err = nextOnGrimmory(info.series, number)
+        local chapter, err = bridge.findNext(file, info.series, number)
         if chapter == nil then
             if local_next then return openNext(status, file, local_next, delete) end
-            UIManager:show(InfoMessage:new{ text = err })
+            UIManager:show(InfoMessage:new{ text = T(_("Suwayomi: %1"), err or "?") })
             return
         end
-        if chapter == false or (local_number and chapter.pos >= local_number) then
+        if chapter == false or (local_number and tonumber(chapter.chapterNumber) >= local_number) then
             if local_next then return openNext(status, file, local_next, delete) end
             return lastChapter(status, file, delete)
+        end
+        if not chapter.isDownloaded then
+            local res = bridge.queue(chapter)
+            if not res.ok then
+                UIManager:show(InfoMessage:new{ text = T(_("Suwayomi: %1"), res.error or "?") })
+                return
+            end
+            return lastChapter(status, file, delete,
+                T(_("“%1” is downloading on the server. You'll be asked to open it once it's on the Kindle."),
+                    chapter.name or ""))
         end
         downloadChapter(chapter, file, function(path)
             openNext(status, file, path, delete)
