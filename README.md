@@ -48,7 +48,8 @@ Settings files are backed up to `Backups/` before every change.
 - `recipes/`: settings merged into the Kindle's files by `tools/apply_settings.lua`.
 - `kindle/plugins/`: bundled KOReader plugins, including Shelfmark and manga.
 - `kindle/patches/`: KOReader user patches (Simple UI actions, manga filing and
-  next chapter, clean up, frontlight Min button…).
+  next chapter, clean up, frontlight Min button, top swipe always opens quick
+  settings…).
 - `kindle/fonts/`, `kindle/icons/`, `kindle/screensavers/`: UI assets.
 - `kindle/autostart/`: optional KOReader start on boot.
 - `server/unraid/`: Suwayomi server template.

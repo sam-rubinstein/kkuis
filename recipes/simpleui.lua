@@ -16,7 +16,9 @@ local set = {
     simpleui_layout = { pages = {
         { id = 1, modules = { "clock", "quote", "coverdeck", "reading_stats" } },
         { id = 2, modules = { "currently", "reading_goals", "recent" } },
-        { id = 3, modules = { "tbr", "new_books", QA_ROW, QA_ROW2 } },
+        -- Page 3 copies the "To Be Read / tiles / New Books" Reddit layout,
+        -- with our second tile row kept below New Books.
+        { id = 3, modules = { "tbr", QA_ROW, "new_books", QA_ROW2 } },
     } },
     simpleui_qa_row_instances = { QA_ROW, QA_ROW2 },
 
@@ -98,33 +100,45 @@ local set = {
     [HS .. "recent_exclude_currently"] = true,
     [HS .. "recent_progress_style"] = "overlay",
 
-    -- To Be Read
+    -- Page 3 height budget (PW4, 1072x1448): two cover rows plus two tile rows
+    -- only just fit above the page dots. Covers at 104% nearly fill the width
+    -- with thin gaps; gap_pct is the space *above* each module (100% = 41px).
+
+    -- To Be Read: bare cover row, no frame or progress, like the picture.
+    -- Hidden while the list is empty (hold a book > Add to To Be Read).
     [HS .. "tbr_enabled"] = true,
-    [HS .. "tbr_thumb_scale"] = 105,
+    [HS .. "tbr_thumb_scale"] = 104,
     [HS .. "tbr_grid_cols"] = 5,
     [HS .. "tbr_grid_rows"] = 1,
     [HS .. "tbr_progress_style"] = "none",
+    [HS .. "tbr_show_frame"] = false,
+    [HS .. "tbr_gap_pct"] = 100,
 
-    -- New Books (in the page 3 screenshot, not in the post's list)
+    -- New Books: same cover size as To Be Read, no frame; bar plus a
+    -- "New" / "X% Read" label under each cover.
     [HS .. "new_books_enabled"] = true,
-    [HS .. "new_books_show_frame"] = true,
+    [HS .. "new_books_show_frame"] = false,
+    [HS .. "new_books_thumb_scale"] = 104,
+    [HS .. "new_books_grid_cols"] = 5,
+    [HS .. "new_books_progress_style"] = "bar_text",
+    [HS .. "new_books_gap_pct"] = 80,
 
-    -- Quick Actions Row 1
+    -- Quick Actions Row 1 (between the two cover rows)
     [HS .. QA_ROW .. "_enabled"] = true,
     -- "open_bookshelf" (Library tile opens Bookshelf) comes from kindle/patches/2-sui-extra-actions.lua
     [HS .. "qa_" .. QA_ROW .. "_items"] = { "collections", "favorites", "history",
                                             "open_bookshelf", "stats_calendar", "browse_tags" },
-    [HS .. QA_ROW .. "_scale"] = 110,
-    [HS .. QA_ROW .. "_gap_pct"] = 160,
+    [HS .. QA_ROW .. "_scale"] = 100,
+    [HS .. QA_ROW .. "_gap_pct"] = 80,
     [HS .. QA_ROW .. "_bg"] = "flat",  -- borderless gray tiles, as in the screenshot
 
-    -- Quick Actions Row 2 (not in the post): Clean up (finished books and
-    -- chapters), Insights (was a nav tab) and DoctorBattery. All three come
-    -- from kindle/patches/2-sui-extra-actions.lua.
+    -- Quick Actions Row 2 (not in the post, under New Books): Clean up
+    -- (finished books and chapters), Insights (was a nav tab) and
+    -- DoctorBattery. All three come from kindle/patches/2-sui-extra-actions.lua.
     [HS .. QA_ROW2 .. "_enabled"] = true,
     [HS .. "qa_" .. QA_ROW2 .. "_items"] = { "kui_cleanup", "kui_insights", "kui_battery" },
-    [HS .. QA_ROW2 .. "_scale"] = 110,
-    [HS .. QA_ROW2 .. "_gap_pct"] = 40,
+    [HS .. QA_ROW2 .. "_scale"] = 100,
+    [HS .. QA_ROW2 .. "_gap_pct"] = 80,
     [HS .. QA_ROW2 .. "_bg"] = "flat",
 
     -- Modules not used
