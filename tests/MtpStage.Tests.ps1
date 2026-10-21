@@ -141,6 +141,20 @@ Describe 'MTP staging' {
         Test-Path -LiteralPath (Join-Path $device 'koreader/plugins/rakuyomi.koplugin') | Should -BeFalse
     }
 
+    It 'does not send back stand-ins for files dated in the future' {
+        # The Kindle stamps files in UTC and Windows reads them as local time,
+        # so files changed on it in the last hours look like they're from later.
+        $future = [datetime]::UtcNow.AddHours(4)
+        Write-TestFile (Join-Path $device '.screensavers/new.png') 'png'
+        Write-TestFile (Join-Path $device 'koreader/defaults.custom.lua') 'return {}'
+        foreach ($f in '.screensavers/new.png', 'koreader/defaults.custom.lua') {
+            (Get-Item -LiteralPath (Join-Path $device $f)).LastWriteTimeUtc = $future
+        }
+        $state = Invoke-StagePull -Transport $transport -Stage $stage
+        @(Get-StagePlan -State $state).Count | Should -Be 0
+        (Get-Item -LiteralPath (Join-Path $stage '.screensavers/new.png')).LastWriteTimeUtc | Should -BeLessThan $state.Pulled
+    }
+
     It 'sends nothing when nothing changed' {
         $state = Invoke-StagePull -Transport $transport -Stage $stage
         @(Get-StagePlan -State $state).Count | Should -Be 0
