@@ -54,6 +54,7 @@ Settings files are backed up to `Backups/` before every change.
 - `kindle/autostart/`: optional KOReader start on boot.
 - `server/unraid/`: Suwayomi server template.
 - `tools/`: settings helper, SSH helper, and bundled Windows Lua.
+- `tests/`: installer tests on a fake Kindle folder. Run `tests/run.sh`.
 
 ## Not in the repo
 

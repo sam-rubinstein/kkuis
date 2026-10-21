@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+# install.sh against a fake Kindle folder (a Kindle that mounts as a drive).
+# shellcheck source=tests/lib.sh
+. "$(dirname "$0")/lib.sh"
+
+test_first_run_copies_files_and_asks_to_start_koreader() {
+    run_install --drive "$KINDLE" --skip-logins
+    assert_status 0 &&
+    assert_output 'Model:    KindlePaperWhite4' &&
+    assert_output 'Screen:   1072x1448 @ 300 dpi' &&
+    assert_output "Simple UI hasn't run on this Kindle yet" &&
+    assert_file "$KINDLE/koreader/plugins/simpleui.koplugin/main.lua" &&
+    assert_file "$KINDLE/koreader/patches/2-sui-frontlight-min.lua" &&
+    assert_file "$KINDLE/koreader/fonts/inclusivesans/InclusiveSans-Regular.otf" &&
+    assert_file "$KINDLE/koreader/icons/home.svg" &&
+    assert_file "$KINDLE/.screensavers/f-01.png" &&
+    assert_dir "$KINDLE/.books" &&
+    assert_file "$KINDLE/emergency.sh" &&
+    assert_missing "$KINDLE/koreader/settings/kindle_ui_installed.txt"
+}
+
+test_second_run_applies_settings() {
+    simpleui_started "$KINDLE"
+    run_install --drive "$KINDLE" --skip-logins
+    assert_status 0 &&
+    assert_output 'Settings (first time)' &&
+    assert_output 'Eject the Kindle and start KOReader.' &&
+    assert_file "$KINDLE/koreader/settings.reader.lua" &&
+    assert_file "$KINDLE/koreader/settings/kindle_ui_installed.txt" &&
+    assert_grep simpleui_layout "$KINDLE/koreader/settings/simpleui/sui_settings.lua"
+}
+
+test_settings_are_backed_up_before_changes() {
+    simpleui_started "$KINDLE"
+    echo 'return { mine = true }' > "$KINDLE/koreader/settings.reader.lua"
+    run_install --drive "$KINDLE" --skip-logins
+    assert_status 0 &&
+    assert_grep 'mine = true' "$REPO"/Backups/KindlePaperWhite4_*/settings.reader.lua
+}
+
+test_dry_run_writes_nothing() {
+    simpleui_started "$KINDLE"
+    run_install --drive "$KINDLE" --skip-logins --dry-run
+    assert_status 0 &&
+    assert_output 'Dry run finished; nothing was written.' &&
+    assert_missing "$KINDLE/koreader/plugins/simpleui.koplugin" &&
+    assert_missing "$KINDLE/emergency.sh" &&
+    assert_missing "$KINDLE/koreader/settings.reader.lua" &&
+    assert_missing "$REPO/Backups"
+}
+
+test_retired_plugins_are_removed() {
+    mkdir -p "$KINDLE/koreader/plugins/rakuyomi.koplugin" "$KINDLE/koreader/rakuyomi"
+    mkdir -p "$KINDLE/koreader/patches"
+    : > "$KINDLE/koreader/patches/2-ignore-rakuyomi-history.lua"
+    run_install --drive "$KINDLE" --skip-logins
+    assert_status 0 &&
+    assert_missing "$KINDLE/koreader/plugins/rakuyomi.koplugin" &&
+    assert_missing "$KINDLE/koreader/rakuyomi" &&
+    assert_missing "$KINDLE/koreader/patches/2-ignore-rakuyomi-history.lua"
+}
+
+test_someone_elses_emergency_script_is_kept() {
+    echo 'echo mine' > "$KINDLE/emergency.sh"
+    run_install --drive "$KINDLE" --skip-logins
+    assert_status 0 &&
+    assert_output "someone else's emergency script" &&
+    assert_grep 'echo mine' "$KINDLE/emergency.sh"
+}
+
+test_missing_crash_log_fails() {
+    rm "$KINDLE/koreader/crash.log"
+    run_install --drive "$KINDLE" --skip-logins
+    assert_status 1 &&
+    assert_output 'Start KOReader on this Kindle once'
+}
+
+run_tests

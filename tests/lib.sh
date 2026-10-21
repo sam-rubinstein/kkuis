@@ -1,0 +1,92 @@
+#!/usr/bin/env bash
+# Shared helpers for the shell tests. Each test runs the installer from a copy
+# of the project in a temp folder, against a fake Kindle folder, so nothing
+# here touches the real Backups/ or servers.local.
+
+PROJECT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+
+# setup: fresh temp folder with a project copy in $REPO and a fake Kindle in $KINDLE.
+setup() {
+    WORK=$(mktemp -d "${TMPDIR:-/tmp}/kui_test.XXXXXX")
+    REPO="$WORK/repo"
+    KINDLE="$WORK/kindle"
+    mkdir -p "$REPO"
+    # Only what the installers use; the screensavers are left out to keep tests fast.
+    cp -R "$PROJECT/install.sh" "$PROJECT/recipes" "$PROJECT/tools" "$REPO/"
+    rm -f "$REPO"/tools/*.local
+    mkdir -p "$REPO/kindle"
+    for d in "$PROJECT"/kindle/*; do
+        if [ "$(basename "$d")" = screensavers ]; then
+            mkdir -p "$REPO/kindle/screensavers"
+            cp "$PROJECT/kindle/screensavers/f-01.png" "$REPO/kindle/screensavers/"
+        else
+            cp -R "$d" "$REPO/kindle/"
+        fi
+    done
+    # A locally supplied commercial font must never reach a test Kindle by accident.
+    rm -rf "$REPO/kindle/fonts/fs_me"
+    make_kindle "$KINDLE" KindlePaperWhite4
+}
+
+teardown() { rm -rf "$WORK"; }
+
+# make_kindle DIR MODEL: a Kindle where KOReader has started once.
+make_kindle() {
+    local dir=$1 model=$2
+    mkdir -p "$dir/documents" "$dir/koreader/plugins" "$dir/koreader/settings"
+    : > "$dir/koreader/reader.lua"
+    printf 'ELF\0ld-linux-armhf.so.3\0' > "$dir/koreader/luajit"
+    echo v2026.07.2 > "$dir/koreader/git-rev"
+    cat > "$dir/koreader/crash.log" <<EOF
+10/20/26-10:00:00 INFO  initializing for device $model
+10/20/26-10:00:01 INFO  framebuffer resolution: {
+    h = 1448,
+    w = 1072
+}
+10/20/26-10:00:02 INFO  Screen density set to 300 dpi
+EOF
+}
+
+# simpleui_started DIR: what Simple UI leaves after its first start.
+simpleui_started() {
+    mkdir -p "$1/koreader/settings/simpleui"
+    echo 'return {}' > "$1/koreader/settings/simpleui/sui_settings.lua"
+}
+
+# run_install ARGS...: runs install.sh, output in $OUT, exit code in $STATUS.
+run_install() {
+    OUT=$(cd "$REPO" && ./install.sh "$@" 2>&1 </dev/null)
+    STATUS=$?
+}
+
+fail_test() { printf '    %s\n' "$@" >&2; return 1; }
+
+assert_status() { [ "$STATUS" = "$1" ] || fail_test "exit code $STATUS, expected $1" "$OUT"; }
+assert_file() { [ -f "$1" ] || fail_test "missing file: $1"; }
+assert_dir() { [ -d "$1" ] || fail_test "missing folder: $1"; }
+assert_missing() { [ ! -e "$1" ] || fail_test "should not exist: $1"; }
+# assert_grep PATTERN FILE...: some FILE contains PATTERN.
+assert_grep() {
+    local pattern=$1; shift
+    grep -q -- "$pattern" "$@" 2>/dev/null || fail_test "no '$pattern' in: $*"
+}
+assert_output() {
+    case "$OUT" in *"$1"*) ;; *) fail_test "output lacks: $1" "$OUT" ;; esac
+}
+assert_no_output() {
+    case "$OUT" in *"$1"*) fail_test "output should not contain: $1" "$OUT" ;; esac
+}
+
+# run_tests: runs every test_* function in the calling file, each in a subshell.
+run_tests() {
+    local t passed=0 failed=0
+    for t in $(declare -F | awk '{ print $3 }' | grep '^test_'); do
+        if ( setup && "$t"; rc=$?; teardown; exit $rc ); then
+            passed=$((passed + 1)); printf 'ok   %s\n' "$t"
+        else
+            failed=$((failed + 1)); printf 'FAIL %s\n' "$t"
+        fi
+    done
+    printf '%s: %d passed, %d failed\n' "$(basename "$0")" "$passed" "$failed"
+    [ "$failed" = 0 ]
+}
