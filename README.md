@@ -48,7 +48,8 @@ its storage location: `./install.sh --drive 'mtp://…/Internal%20Storage'`
 (`brew install libmtp`), quit Android File Transfer and OpenMTP, and run
 `./install-mac-mtp.sh` instead of `./install.sh` (same options, same two runs).
 
-Options: `-DryRun`, `-Drive G:`, `-Scale 0.85`, `-NoAutostart`,
+Options: `-DryRun`, `-Drive G:`, `-Scale 0.9` (home screen size, 0.5 to 1.0;
+0.85 by default, less on screens smaller than 6"), `-NoAutostart`,
 `-SkipLogins` (no questions; uses `servers.local` and the Kindle's logins).
 For FS Me instead of Inclusive Sans, put your eight licensed `FS Me-*.otf`
 files in `kindle/fonts/fs_me/` and add `-UseFsMe` (PowerShell) or `--fs-me`

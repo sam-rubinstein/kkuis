@@ -31,7 +31,7 @@
 
 .PARAMETER Scale
     Home screen scale between 0.5 and 1.0, instead of the one worked out from
-    the screen size (0.85 suits a 6" 1072x1448 screen).
+    the screen size (0.85, or less on a screen smaller than 6" 1072x1448).
 
 .PARAMETER UseFsMe
     Install locally supplied FS Me fonts and use FS Me for the UI, Bookshelf,
@@ -68,6 +68,7 @@ $Lua    = Join-Path $Root 'tools\lua\lua55.exe'
 $Apply  = Join-Path $Root 'tools\apply_settings.lua'
 $MtpStageLib = Join-Path $Root 'tools\MtpStage.ps1'
 $MtpShellLib = Join-Path $Root 'tools\MtpShell.ps1'
+$HomeScaleLib = Join-Path $Root 'tools\HomeScale.ps1'
 $FsMeDir = Join-Path $Kindle 'fonts\fs_me'
 $FsMeFiles = @('FS Me-Regular.otf', 'FS Me-Bold.otf', 'FS Me-Heavy.otf',
                'FS Me-Light.otf', 'FS Me-Italic.otf', 'FS Me-Bold Italic.otf',
@@ -75,9 +76,6 @@ $FsMeFiles = @('FS Me-Regular.otf', 'FS Me-Bold.otf', 'FS Me-Heavy.otf',
 
 # KOReader version this setup was built and tested on.
 $TestedKOReader = 'v2026.07.2'
-# Screen the original Reddit setup was designed for (1264x1680 @ 300 dpi), in inches.
-$DesignWidthIn  = 1264 / 300
-$DesignHeightIn = 1680 / 300
 
 function Step($text)  { Write-Host "`n== $text" -ForegroundColor Cyan }
 function Info($text)  { Write-Host "   $text" }
@@ -116,11 +114,12 @@ function Find-Kindle {
     return $found[0]
 }
 
-foreach ($tool in @($Lua, $Apply, $MtpStageLib, $MtpShellLib)) {
+foreach ($tool in @($Lua, $Apply, $MtpStageLib, $MtpShellLib, $HomeScaleLib)) {
     if (-not (Test-Path $tool)) { Fail "Missing $tool" }
 }
 . $MtpStageLib
 . $MtpShellLib
+. $HomeScaleLib
 
 # Kindles that connect over MTP (the 2024 models, the Scribe) get no drive
 # letter. The installer then works on a local copy of what it needs from the
@@ -215,11 +214,8 @@ if ($KOVersion -ne $TestedKOReader) {
     Warn "This setup was tested on KOReader $TestedKOReader. Update KOReader if plugins misbehave."
 }
 
-# Home screen scale: the design screen at 1.0, smaller screens shrink to fit.
-if ($Scale -le 0) {
-    $ratio = [Math]::Min(($Height / $Dpi) / $DesignHeightIn, ($Width / $Dpi) / $DesignWidthIn)
-    $Scale = [Math]::Round([Math]::Min(1.0, [Math]::Max(0.5, $ratio)) * 20) / 20
-}
+# Home screen scale: 0.85 at most, smaller screens shrink to fit (tools\HomeScale.ps1).
+if ($Scale -le 0) { $Scale = Get-HomeScale -Width $Width -Height $Height -Dpi $Dpi }
 if ($Scale -lt 0.5 -or $Scale -gt 1.0) { Fail "-Scale must be between 0.5 and 1.0." }
 Info ("Home screen scale: {0:0.00}" -f $Scale)
 
