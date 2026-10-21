@@ -159,13 +159,13 @@ local set = {
     simpleui_topbar_wifi_hide_when_off = true,
 
     simpleui_bar_enabled = true,
-    -- Bookshelf, Suwayomi, Home, Shelfmark, Catalog, Power
+    -- Bookshelf, Suwayomi, Home, Shelfmark, Power
     -- (Suwayomi replaces the post's Rakuyomi: kindle/plugins/manga.koplugin asks the
     -- home server to download manga, like Shelfmark does for books)
     -- (Shelfmark from shelfmark.koplugin is not in the post)
-    -- (Catalog, KOReader's OPDS catalog for Grimmory, replaces the post's Insights)
-    simpleui_bar_tabs = { "custom_qa_1", "custom_qa_3", "homescreen", "custom_qa_4",
-                          "custom_qa_2", "power" },
+    -- (The post's Insights tab is left out; so is the Catalog tab this setup
+    -- used to have: books and manga come straight from Shelfmark and Suwayomi)
+    simpleui_bar_tabs = { "custom_qa_1", "custom_qa_3", "homescreen", "custom_qa_4", "power" },
     simpleui_bar_mode = "both",
     simpleui_bar_style = "bare",
 
@@ -189,11 +189,9 @@ local set = {
     simpleui_qs_bar_bg = "flat",
 
     -- ── Custom quick actions (nav bar tabs) ─────────────────────────────
-    simpleui_qa_list = { "custom_qa_1", "custom_qa_2", "custom_qa_3", "custom_qa_4" },
+    simpleui_qa_list = { "custom_qa_1", "custom_qa_3", "custom_qa_4" },
     simpleui_qa_custom_qa_1 = { label = "Bookshelf", dispatcher_action = "toggle_bookshelf",
                                 icon = I("bookshelf-03") },
-    simpleui_qa_custom_qa_2 = { label = "Catalog", dispatcher_action = "opds_show_catalog",
-                                icon = I("folder-open") },
     simpleui_qa_custom_qa_3 = { label = "Suwayomi", dispatcher_action = "manga_search",
                                 icon = I("workout-kicking") },
     simpleui_qa_custom_qa_4 = { label = "Shelfmark", dispatcher_action = "shelfmark_open",
@@ -254,6 +252,7 @@ return {
         "simpleui_settings_migrated_v8", "simpleui_updater_auto_check",
     },
     set = set,
-    -- Old custom actions replaced by kindle/patches/2-sui-extra-actions.lua.
-    del = { "simpleui_qa_custom_qa_5", "simpleui_qa_custom_qa_6" },
+    -- Old custom actions: 5 and 6 replaced by kindle/patches/2-sui-extra-actions.lua,
+    -- 2 was the Catalog tab (Grimmory's OPDS catalog, no longer used).
+    del = { "simpleui_qa_custom_qa_2", "simpleui_qa_custom_qa_5", "simpleui_qa_custom_qa_6" },
 }

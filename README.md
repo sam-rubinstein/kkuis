@@ -9,20 +9,22 @@ downloaded by the home server, then saved straight to the Kindle.
 |---|---|---|
 | **Shelfmark** tab | Shelfmark | Search a book; when the server has it, the Kindle saves it to `.books` and offers to open it |
 | **Suwayomi** tab (`kindle/plugins/manga.koplugin`) | Suwayomi-Server (+ Byparr) | Search manga across sources; when the server has the chapters, the Kindle saves them and offers to open the first |
-| **Catalog** tab | Grimmory (OPDS) | Browse and download anything in the library |
-| Progress sync | Grimmory | Reading position, matched by file |
 
-Manga chapters saved from Suwayomi or Catalog are filed by series
-(`.books/Manga/<Series>/`); at the end of one, **Delete & read next** fetches
-and opens the next chapter. The home screen's last page has **Clean up**
-(deletes finished books and chapters; they stay in Grimmory).
+Manga chapters are filed by series (`.books/Manga/<Series>/`); at the end of
+one, **Delete & read next** gets the next chapter from Suwayomi and opens it.
+The home screen's last page has **Clean up** (deletes finished books and
+chapters from the Kindle; the servers keep their copies).
+
+Older versions of this setup also used Grimmory (a **Catalog** tab and
+progress sync). Running the installer removes those from the Kindle; any
+other OPDS catalog or sync server you set up yourself stays.
 
 ## Requirements
 
 - Kindle: jailbroken, KOReader installed and started once.
 - PC: Windows PowerShell (`install.ps1`, bundled Lua), or bash with Lua 5.3+
   (`install.sh`, macOS/Linux/Git Bash).
-- Server: Shelfmark, Grimmory, Suwayomi-Server with Byparr. An Unraid
+- Server: Shelfmark, Suwayomi-Server with Byparr. An Unraid
   template for Suwayomi is in `server/unraid/`.
 
 ## Install
@@ -31,8 +33,8 @@ and opens the next chapter. The home screen's last page has **Clean up**
 2. Run `.\install.ps1` (or `./install.sh`). The first run copies files.
 3. Eject, start KOReader once (let Simple UI finish), close it, reconnect.
 4. Run the installer again. It asks for the **server addresses** (remembered
-   in `servers.local`) and this Kindle's **logins** (Shelfmark, Suwayomi,
-   Grimmory OPDS, Grimmory progress sync). Enter keeps what's already there.
+   in `servers.local`) and this Kindle's **logins** (Shelfmark, Suwayomi).
+   Enter keeps what's already there.
 
 **Kindles that connect over MTP** (2024 Paperwhite, Colorsoft and basic
 Kindle; the Scribe) don't show up as a drive. `.\install.ps1` finds them

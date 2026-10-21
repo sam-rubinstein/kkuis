@@ -16,9 +16,8 @@
 #
 # The model, screen size and dpi come from KOReader's own log (crash.log).
 #
-# The settings step asks for the server addresses (Shelfmark, Suwayomi,
-# Grimmory; remembered in servers.local) and for this Kindle's logins:
-# Shelfmark, Suwayomi, Grimmory's OPDS catalog and Grimmory's progress sync.
+# The settings step asks for the server addresses (Shelfmark and Suwayomi;
+# remembered in servers.local) and for this Kindle's logins to them.
 # Logins go straight onto the Kindle and are not stored on this computer.
 # Leave a username empty to keep the login the Kindle already has.
 #
@@ -559,33 +558,28 @@ read_login() {
     export "KUI_$1_USER=$user"
 }
 
-md5hex() {
-    if command -v md5sum >/dev/null 2>&1; then printf '%s' "$1" | md5sum | cut -c1-32
-    else md5 -q -s "$1"; fi
-}
-
 if [ "$SKIP_LOGINS" = 1 ] || [ "$DRY_RUN" = 1 ] || ! [ -r /dev/tty ]; then INTERACTIVE=0
 else INTERACTIVE=1; fi
 
 # ── Server addresses ────────────────────────────────────────────────────────
-# Shelfmark, Suwayomi and Grimmory are asked for here so they never live in
-# the repo. They're remembered (addresses only, no logins) in servers.local
-# next to this script, which git ignores, so later runs just confirm them.
+# Shelfmark and Suwayomi are asked for here so they never live in the repo.
+# They're remembered (addresses only, no logins) in servers.local next to
+# this script, which git ignores, so later runs just confirm them. (A
+# GRIMMORY_URL line left by older versions is ignored and dropped.)
 SERVERS_FILE="$ROOT/servers.local"
-SHELFMARK_URL= SUWAYOMI_URL= GRIMMORY_URL=
+SHELFMARK_URL= SUWAYOMI_URL=
 if [ -f "$SERVERS_FILE" ]; then
     while IFS='=' read -r key value; do
         value=$(printf '%s' "$value" | tr -d ' \r')
         case "$key" in
             SHELFMARK_URL) SHELFMARK_URL=$value ;;
             SUWAYOMI_URL)  SUWAYOMI_URL=$value ;;
-            GRIMMORY_URL)  GRIMMORY_URL=$value ;;
         esac
     done < "$SERVERS_FILE"
 fi
 if [ "$INTERACTIVE" = 1 ]; then
     step 'Server addresses (Enter keeps the one in brackets)'
-    for name in Shelfmark Suwayomi Grimmory; do
+    for name in Shelfmark Suwayomi; do
         var=$(printf '%s' "$name" | tr 'a-z' 'A-Z')_URL
         eval "current=\$$var"
         printf '   %s address, e.g. https://%s.example.com [%s]: ' "$name" \
@@ -597,10 +591,9 @@ if [ "$INTERACTIVE" = 1 ]; then
             eval "$var=\${answer%/}"
         fi
     done
-    printf 'SHELFMARK_URL=%s\nSUWAYOMI_URL=%s\nGRIMMORY_URL=%s\n' \
-        "$SHELFMARK_URL" "$SUWAYOMI_URL" "$GRIMMORY_URL" > "$SERVERS_FILE"
+    printf 'SHELFMARK_URL=%s\nSUWAYOMI_URL=%s\n' "$SHELFMARK_URL" "$SUWAYOMI_URL" > "$SERVERS_FILE"
 fi
-for name in Shelfmark Suwayomi Grimmory; do
+for name in Shelfmark Suwayomi; do
     var=$(printf '%s' "$name" | tr 'a-z' 'A-Z')_URL
     eval "value=\$$var"
     if [ -n "$value" ]; then export "KUI_$var=$value"
@@ -613,9 +606,6 @@ else
     step 'Logins (Enter on a username keeps what the Kindle has)'
     read_login SHELFMARK 'Shelfmark' && export "KUI_SHELFMARK_PASS=$LOGIN_PASS"
     read_login SUWAYOMI 'Suwayomi' && export "KUI_SUWAYOMI_PASS=$LOGIN_PASS"
-    read_login OPDS 'Grimmory OPDS' && export "KUI_OPDS_PASS=$LOGIN_PASS"
-    # KOReader stores the MD5 of the sync password, not the password.
-    read_login SYNC 'Grimmory progress sync' && export "KUI_SYNC_KEY=$(md5hex "$LOGIN_PASS")"
     LOGIN_PASS=
 fi
 

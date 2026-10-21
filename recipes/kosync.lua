@@ -1,23 +1,16 @@
--- Progress sync (settings/kosync.lua) against Grimmory's KOReader sync API.
--- The installer passes Grimmory's address (KUI_GRIMMORY_URL) and the login:
--- the username and its key (MD5 of the password, what KOReader stores) as
--- KUI_SYNC_USER / KUI_SYNC_KEY. Without them the device's are kept.
--- KOReader only falls back to its defaults when the whole table is missing,
--- so its other defaults are written out here too.
--- auto_sync is left alone (off when missing): on Kindle it only works with
--- Wi-Fi set to turn itself on (book open/close, wake). Turning it on in the
--- menu sets both.
+-- Progress sync (settings/kosync.lua). This setup used to point it at
+-- Grimmory's KOReader sync API (<Grimmory>/api/koreader); Grimmory is no
+-- longer used, so that server and its login are removed. A sync server set
+-- up on the device by hand is left alone, as are the other sync options.
 
-local base = login("GRIMMORY_URL")
-local settings = {
-    custom_server = base and (base:gsub("/+$", "") .. "/api/koreader"), -- else keep the device's
-    checksum_method = 0, -- Binary: Grimmory matches books by file hash
-    sync_forward = 1,    -- prompt
-    sync_backward = 3,   -- disabled
-}
-if login("SYNC_USER") and login("SYNC_KEY") then
-    settings.username = login("SYNC_USER")
-    settings.userkey = login("SYNC_KEY")
+local settings = current.settings
+if type(settings) ~= "table" or type(settings.custom_server) ~= "string"
+        or not settings.custom_server:match("/api/koreader/?$") then
+    return {}
 end
 
-return { merge = { settings = settings } }
+local kept = {}
+for k, v in pairs(settings) do kept[k] = v end
+kept.custom_server, kept.username, kept.userkey = nil, nil, nil
+
+return { set = { settings = kept } }
