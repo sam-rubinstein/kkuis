@@ -154,6 +154,11 @@ $KOVersion = if (Test-Path "$KO\git-rev") { (Get-Content "$KO\git-rev" -Raw).Tri
 Info "Model:    $Model"
 Info "Screen:   ${Width}x${Height} @ $Dpi dpi"
 Info "KOReader: $KOVersion ($(if ($HardFloat) { 'kindlehf' } else { 'kindle, soft-float' }))"
+# Models KOReader drives a warm light on (hasNaturalLight in its Kindle device
+# list); Simple UI's quick settings then show a Warmth row under Frontlight.
+$WarmLightModels = @('KindleOasis3', 'KindlePaperWhite5', 'KindlePaperWhite5SE', 'KindlePaperWhite6',
+                     'KindleScribe', 'KindleScribe3', 'KindleColorSoft', 'KindleScribeColorSoft')
+Info "Warm light: $(if ($WarmLightModels -contains $Model) { 'yes' } else { 'no' })"
 if ($KOVersion -ne $TestedKOReader) {
     Warn "This setup was tested on KOReader $TestedKOReader. Update KOReader if plugins misbehave."
 }
