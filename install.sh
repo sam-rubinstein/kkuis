@@ -26,7 +26,9 @@
 # On Windows the bundled tools/lua/lua55.exe is used. Set LUA=/path/to/lua to pick one.
 #
 # Usage: ./install.sh [--drive PATH] [--dry-run] [--scale N] [--fs-me]
-#   -d, --drive PATH  Kindle mount point, e.g. /Volumes/Kindle or /media/$USER/Kindle
+#   -d, --drive PATH  Kindle mount point, e.g. /Volumes/Kindle or /media/$USER/Kindle,
+#                     or the storage of an MTP Kindle as a gio location, e.g.
+#                     'mtp://Amazon_Kindle_.../Internal%20Storage' (Linux)
 #                     (found automatically when only one Kindle is connected)
 #   -n, --dry-run     show what would be changed without writing anything
 #   -s, --scale N     home screen scale between 0.5 and 1.0, instead of the one
@@ -154,18 +156,55 @@ $prefix$d"
     done <<EOF
 $candidates
 EOF
-    [ "$count" -gt 0 ] || fail "No Kindle with KOReader found. Connect it over USB (close KOReader first) or pass --drive /path/to/Kindle"
+    # None mounted: the caller looks for a Kindle over MTP.
+    [ "$count" -gt 0 ] || return 2
     [ "$count" -eq 1 ] || fail "Several Kindles connected:
 ${found}Pick one with --drive."
     printf '%s' "$found" | head -n 1
 }
 
-K=$(find_kindle) || exit 1
+TMP='' MTP_ROOT='' MTP_WORK='' LOOK_MTP=0
+cleanup() {
+    [ -z "$TMP" ] || rm -rf "$TMP"
+    [ -z "$MTP_WORK" ] || rm -rf "$MTP_WORK"
+}
+trap cleanup EXIT
+
+# Kindles that connect over MTP (the 2024 models, the Scribe) don't mount as
+# a drive. The installer then works on a local copy of what it needs from the
+# Kindle and sends the changes back at the end (tools/mtp_stage.sh).
+case "$DRIVE" in *://*) MTP_ROOT=$DRIVE ;; esac
+if [ -z "$MTP_ROOT" ]; then
+    K=$(find_kindle)
+    case $? in 0) ;; 2) LOOK_MTP=1 ;; *) exit 1 ;; esac
+fi
+if [ -n "$MTP_ROOT" ] || [ "$LOOK_MTP" = 1 ]; then
+    # shellcheck source=tools/mtp_stage.sh
+    . "$ROOT/tools/mtp_stage.sh"
+    # shellcheck source=tools/mtp_gio.sh
+    . "$ROOT/tools/mtp_gio.sh"
+    [ -n "$MTP_ROOT" ] || MTP_ROOT=$(mtp_find) ||
+        fail "No Kindle with KOReader found. Connect it over USB (close KOReader first) or pass --drive /path/to/Kindle"
+    step "Kindle on $MTP_ROOT (over MTP)"
+    info 'Close KOReader on the Kindle first: it saves its settings when it closes.'
+    MTP_WORK=$(mktemp -d "${TMPDIR:-/tmp}/kindle_ui_mtp.XXXXXX") || fail "Couldn't create a temp folder."
+    STAGE="$MTP_WORK/kindle"
+    info 'Reading the Kindle...'
+    stage_pull || fail "Couldn't read the Kindle over MTP. Nothing was changed on it."
+    K=$STAGE
+fi
 KO="$K/koreader"
+
+# send_to_kindle: over MTP, send what changed in the local copy to the Kindle.
+send_to_kindle() {
+    [ -n "$MTP_ROOT" ] && [ "$DRY_RUN" = 0 ] || return 0
+    step 'Copying to the Kindle over MTP'
+    stage_push || fail "Not everything reached the Kindle. Run the installer again."
+}
 
 # ── Identify the device ─────────────────────────────────────────────────────
 
-step "Kindle on $K"
+[ -n "$MTP_ROOT" ] || step "Kindle on $K"
 LOG="$KO/crash.log"
 [ -f "$LOG" ] || fail "No $LOG yet. Start KOReader on this Kindle once, close it, then run this again."
 
@@ -445,6 +484,7 @@ SUI="$KO/settings/simpleui/sui_settings.lua"
 MARKER="$KO/settings/kindle_ui_installed.txt"
 
 if [ ! -f "$SUI" ]; then
+    send_to_kindle
     step 'Next step'
     printf '%s' "$C_OK"
     cat <<'EOF'
@@ -557,7 +597,6 @@ if [ -f "$MARKER" ]; then FIRST_PASS=0; step 'Settings (update)'
 else FIRST_PASS=1; step 'Settings (first time)'; fi
 
 TMP=$(mktemp -d "${TMPDIR:-/tmp}/kindle_ui.XXXXXX") || fail "Couldn't create a temp folder."
-trap 'rm -rf "$TMP"' EXIT
 
 # Screen profile: the 1072x1448 profile with this Kindle's scale.
 sed -E "s/local S = [0-9.]+/local S = $SCALE/" "$ROOT/recipes/profile_1072x1448.lua" > "$TMP/profile.lua"
@@ -581,6 +620,8 @@ apply_recipe "$KO/settings/bookends.lua" "$R/bookends.lua" --merge
 if [ "$DRY_RUN" = 0 ]; then
     echo "kindle_ui installed $STAMP on $MODEL (${WIDTH}x${HEIGHT} @ $DPI dpi, scale $SCALE)" > "$MARKER"
 fi
+
+send_to_kindle
 
 # ── Done ────────────────────────────────────────────────────────────────────
 
