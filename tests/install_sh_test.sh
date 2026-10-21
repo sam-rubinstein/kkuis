@@ -32,6 +32,20 @@ test_reports_no_warm_light_on_older_models() {
     assert_output 'Warm light: no'
 }
 
+test_dpi_comes_from_the_model_when_the_log_has_none() {
+    make_kindle "$KINDLE" KindlePaperWhite6 no-dpi
+    run_install --drive "$KINDLE" --skip-logins --dry-run
+    assert_status 0 &&
+    assert_output 'Screen:   1072x1448 @ 300 dpi'
+}
+
+test_unknown_model_without_dpi_fails() {
+    make_kindle "$KINDLE" KindleFuture9 no-dpi
+    run_install --drive "$KINDLE" --skip-logins --dry-run
+    assert_status 1 &&
+    assert_output "Couldn't read the screen size"
+}
+
 test_second_run_applies_settings() {
     simpleui_started "$KINDLE"
     run_install --drive "$KINDLE" --skip-logins

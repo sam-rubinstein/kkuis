@@ -30,9 +30,11 @@ setup() {
 
 teardown() { rm -rf "$WORK"; }
 
-# make_kindle DIR MODEL: a Kindle where KOReader has started once.
+# make_kindle DIR MODEL [no-dpi]: a Kindle where KOReader has started once.
+# no-dpi: the log has no "Screen density" line, as on a Paperwhite 6.
 make_kindle() {
-    local dir=$1 model=$2
+    local dir=$1 model=$2 dpi_line='10/20/26-10:00:02 INFO  Screen density set to 300 dpi'
+    [ "$3" != no-dpi ] || dpi_line=''
     mkdir -p "$dir/documents" "$dir/koreader/plugins" "$dir/koreader/settings"
     : > "$dir/koreader/reader.lua"
     printf 'ELF\0ld-linux-armhf.so.3\0' > "$dir/koreader/luajit"
@@ -43,7 +45,7 @@ make_kindle() {
     h = 1448,
     w = 1072
 }
-10/20/26-10:00:02 INFO  Screen density set to 300 dpi
+$dpi_line
 EOF
 }
 

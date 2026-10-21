@@ -239,6 +239,16 @@ MODEL=$(echo "$DEVICE_INFO" | sed -n 1p)
 HEIGHT=$(echo "$DEVICE_INFO" | sed -n 2p)
 WIDTH=$(echo "$DEVICE_INFO" | sed -n 3p)
 DPI=$(echo "$DEVICE_INFO" | sed -n 4p)
+# KOReader logs the density only in some cases (not on a Paperwhite 6), so
+# otherwise take the model's display_dpi from KOReader's Kindle device list.
+if [ -z "$DPI" ]; then
+    case "$MODEL" in
+        KindlePaperWhite|KindlePaperWhite2) DPI=212 ;;
+        KindleVoyage|KindlePaperWhite3|KindleOasis|KindleOasis2|KindleOasis3|KindlePaperWhite4|\
+        KindlePaperWhite5|KindlePaperWhite5SE|KindlePaperWhite6|KindleBasic4|KindleBasic5|\
+        KindleScribe|KindleScribe3|KindleColorSoft|KindleScribeColorSoft) DPI=300 ;;
+    esac
+fi
 if [ -z "$HEIGHT" ] || [ -z "$WIDTH" ] || [ -z "$DPI" ]; then
     fail "Couldn't read the screen size from $LOG. Start KOReader once, close it, then run this again."
 fi
