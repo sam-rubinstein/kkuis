@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # install.sh with a Kindle that connects over MTP (Linux, through gio).
 # tests/fakes/gio stands in for GVfs: the device is a folder, reached through
-# the real gio, so URIs, listings and copies go through gio itself.
+# the real gio, so URIs, listings and copies go through gio itself. Over MTP
+# the installer sends one archive that KOReader unpacks when it next starts;
+# start_koreader runs the Kindle's own unpack patch for that.
 # shellcheck source=tests/lib.sh
 . "$(dirname "$0")/lib.sh"
 
@@ -20,20 +22,32 @@ mtp_setup() {
 # snapshot DIR: every file with its checksum, to compare before and after.
 snapshot() { (cd "$1" && find . -type f -exec cksum {} + | LC_ALL=C sort -k3); }
 
-test_finds_the_kindle_and_installs_over_mtp() {
+test_sends_one_archive_and_the_patch_that_unpacks_it() {
     mtp_setup
     run_install --skip-logins
     assert_status 0 &&
     assert_output 'over MTP' &&
     assert_output 'Model:    KindlePaperWhite4' &&
+    assert_output 'packed into one archive' &&
+    assert_output 'KOReader unpacks the update the next time it starts.' &&
     assert_output "Simple UI hasn't run on this Kindle yet" &&
+    assert_file "$DEVICE/koreader/kindle_ui_update.archive" &&
+    assert_same_file "$REPO/kindle/patches/1-kui-unpack.lua" "$DEVICE/koreader/patches/1-kui-unpack.lua" &&
+    assert_missing "$DEVICE/koreader/plugins/simpleui.koplugin"
+}
+
+test_starting_koreader_puts_everything_in_place() {
+    mtp_setup
+    run_install --skip-logins
+    assert_status 0 &&
+    start_koreader "$DEVICE" &&
+    assert_missing "$DEVICE/koreader/kindle_ui_update.archive" &&
     assert_file "$DEVICE/koreader/plugins/simpleui.koplugin/main.lua" &&
-    assert_file "$DEVICE/koreader/patches/2-sui-frontlight-min.lua" &&
+    assert_same_file "$REPO/kindle/patches/2-sui-frontlight-min.lua" "$DEVICE/koreader/patches/2-sui-frontlight-min.lua" &&
     assert_file "$DEVICE/koreader/icons/home.svg" &&
     assert_file "$DEVICE/.screensavers/f-01.png" &&
     assert_dir "$DEVICE/.books" &&
-    assert_file "$DEVICE/emergency.sh" &&
-    assert_same_file "$REPO/kindle/patches/2-sui-frontlight-min.lua" "$DEVICE/koreader/patches/2-sui-frontlight-min.lua"
+    assert_file "$DEVICE/emergency.sh"
 }
 
 test_second_run_applies_settings_on_the_kindle() {
@@ -43,10 +57,22 @@ test_second_run_applies_settings_on_the_kindle() {
     run_install --skip-logins
     assert_status 0 &&
     assert_output 'Eject the Kindle and start KOReader.' &&
+    assert_grep 'mine = true' "$REPO"/Backups/KindlePaperWhite4_*/settings.reader.lua &&
+    start_koreader "$DEVICE" &&
     assert_grep simpleui_layout "$DEVICE/koreader/settings/simpleui/sui_settings.lua" &&
     assert_grep '\["mine"\] = true' "$DEVICE/koreader/settings.reader.lua" &&
-    assert_file "$DEVICE/koreader/settings/kindle_ui_installed.txt" &&
-    assert_grep 'mine = true' "$REPO"/Backups/KindlePaperWhite4_*/settings.reader.lua
+    assert_file "$DEVICE/koreader/settings/kindle_ui_installed.txt"
+}
+
+test_an_update_koreader_never_unpacked_is_replaced() {
+    mtp_setup
+    run_install --skip-logins
+    assert_status 0 &&
+    run_install --skip-logins
+    assert_status 0 &&
+    assert_output "hasn't unpacked that update yet" &&
+    start_koreader "$DEVICE" &&
+    assert_file "$DEVICE/koreader/plugins/simpleui.koplugin/main.lua"
 }
 
 test_drive_option_takes_an_mtp_location() {
@@ -54,7 +80,7 @@ test_drive_option_takes_an_mtp_location() {
     export FAKE_MTP_HIDDEN=1
     run_install --drive 'mtp://Fake_Kindle/Internal%20Storage' --skip-logins
     assert_status 0 &&
-    assert_file "$DEVICE/koreader/plugins/simpleui.koplugin/main.lua"
+    assert_file "$DEVICE/koreader/kindle_ui_update.archive"
 }
 
 test_dry_run_changes_nothing_on_the_kindle() {
@@ -81,6 +107,7 @@ test_files_the_installer_leaves_alone_stay_as_they_are() {
     run_install --skip-logins
     assert_status 0 &&
     assert_grep notes "$REPO"/Backups/KindlePaperWhite4_*/settings/'Lëcture #1.lua' &&
+    start_koreader "$DEVICE" &&
     assert_grep notes "$DEVICE/koreader/settings/Lëcture #1.lua" &&
     assert_grep mine "$DEVICE/koreader/patches/2-my-own.lua" &&
     assert_grep other "$DEVICE/koreader/plugins/other.koplugin/main.lua" &&
@@ -98,10 +125,11 @@ test_screensavers_already_on_the_kindle_are_skipped() {
     run_install --skip-logins
     assert_status 0 &&
     assert_output '0 copied' &&
+    start_koreader "$DEVICE" &&
     assert_grep 'on the kindle' "$DEVICE/.screensavers/f-01.png"
 }
 
-test_retired_files_are_deleted_on_the_kindle() {
+test_retired_files_are_deleted_when_koreader_starts() {
     mtp_setup
     mkdir -p "$DEVICE/koreader/plugins/rakuyomi.koplugin/sub" "$DEVICE/koreader/patches" \
              "$DEVICE/koreader/cache/fontlist"
@@ -110,17 +138,18 @@ test_retired_files_are_deleted_on_the_kindle() {
     echo x > "$DEVICE/koreader/cache/fontlist/fonts.dat"
     run_install --skip-logins
     assert_status 0 &&
+    start_koreader "$DEVICE" &&
     assert_missing "$DEVICE/koreader/plugins/rakuyomi.koplugin" &&
     assert_missing "$DEVICE/koreader/patches/2-ignore-rakuyomi-history.lua" &&
     assert_missing "$DEVICE/koreader/cache/fontlist"
 }
 
-test_a_copy_that_never_arrived_fails_the_install() {
+test_an_archive_that_never_arrived_fails_the_install() {
     mtp_setup
-    export FAKE_GIO_DROP=koreader/patches
+    export FAKE_GIO_DROP=/koreader/
     run_install --skip-logins
     assert_status 1 &&
-    assert_output 'not copied: koreader/patches/2-sui-frontlight-min.lua'
+    assert_output 'not copied: koreader/kindle_ui_update.archive'
 }
 
 test_no_kindle_over_mtp_fails() {

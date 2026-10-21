@@ -202,6 +202,8 @@ A Kindle that connects over MTP (2024 models, Scribe)? Run ./install-mac-mtp.sh 
     STAGE="$MTP_WORK/kindle"
     info 'Reading the Kindle...'
     stage_pull || fail "Couldn't read the Kindle over MTP. Nothing was changed on it."
+    [ "$STAGE_PENDING" = 0 ] ||
+        warn "KOReader hasn't started since the last install, so it hasn't unpacked that update yet. This run replaces it."
     K=$STAGE
 fi
 KO="$K/koreader"
@@ -211,6 +213,7 @@ send_to_kindle() {
     [ -n "$MTP_ROOT" ] && [ "$DRY_RUN" = 0 ] || return 0
     step 'Copying to the Kindle over MTP'
     stage_push || fail "Not everything reached the Kindle. Run the installer again."
+    info 'KOReader unpacks the update the next time it starts.'
 }
 
 # ── Identify the device ─────────────────────────────────────────────────────

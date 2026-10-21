@@ -141,6 +141,9 @@ if (-not $K) {
         Remove-Item -LiteralPath $MtpWork -Recurse -Force -ErrorAction SilentlyContinue
         Fail "Couldn't read the Kindle over MTP. Nothing was changed on it.`n$_"
     }
+    if ($MtpState.Pending) {
+        Warn "KOReader hasn't started since the last install, so it hasn't unpacked that update yet. This run replaces it."
+    }
     $K = $MtpState.Stage
 }
 $KO = "$K\koreader"
@@ -152,9 +155,10 @@ function Send-ToKindle {
         Step 'Copying to the Kindle over MTP'
         try { $sent = Invoke-StagePush -Transport $MtpTransport -State $MtpState }
         catch {
-            Fail "Not everything reached the Kindle. Run the installer again.`n$_`nAnything moved off the Kindle is in $MtpWork\trash"
+            Fail "Not everything reached the Kindle. Run the installer again.`n$_"
         }
-        Info "$($sent.Sent) files sent, $($sent.Created) folders created, $($sent.Deleted) removed"
+        Info "$($sent.Sent) files and $($sent.Created) folders added or updated, $($sent.Deleted) to delete: sent as one archive"
+        Info 'KOReader unpacks the update the next time it starts.'
     }
     Remove-Item -LiteralPath $MtpWork -Recurse -Force -ErrorAction SilentlyContinue
 }

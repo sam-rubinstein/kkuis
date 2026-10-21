@@ -31,6 +31,11 @@ test_installs_over_mtp_with_libmtp() {
     assert_output 'over MTP' &&
     assert_output 'Model:    KindlePaperWhite4' &&
     assert_output './install-mac-mtp.sh' &&
+    assert_file "$KINDLE/koreader/kindle_ui_update.archive" &&
+    assert_file "$KINDLE/koreader/patches/1-kui-unpack.lua" &&
+    assert_missing "$KINDLE/koreader/plugins/simpleui.koplugin" &&
+    assert_no_anomalies &&
+    start_koreader "$KINDLE" &&
     assert_file "$KINDLE/koreader/plugins/simpleui.koplugin/main.lua" &&
     assert_file "$KINDLE/koreader/patches/2-sui-frontlight-min.lua" &&
     assert_file "$KINDLE/.screensavers/f-01.png" &&
@@ -47,20 +52,25 @@ test_second_run_applies_settings_and_replaces_files() {
     run_mac_install --skip-logins
     assert_status 0 &&
     assert_output 'Eject the Kindle and start KOReader.' &&
+    start_koreader "$KINDLE" &&
     assert_grep simpleui_layout "$KINDLE/koreader/settings/simpleui/sui_settings.lua" &&
     assert_file "$KINDLE/koreader/settings/kindle_ui_installed.txt" &&
     assert_same_file "$REPO/kindle/patches/2-sui-frontlight-min.lua" "$KINDLE/koreader/patches/2-sui-frontlight-min.lua" &&
     assert_no_anomalies
 }
 
-test_running_twice_reuses_folders_and_files() {
+test_running_twice_replaces_the_archive() {
     mac_setup
     simpleui_started "$KINDLE"
     run_mac_install --skip-logins
     assert_status 0 &&
+    start_koreader "$KINDLE" &&
     run_mac_install --skip-logins
     assert_status 0 &&
     assert_output 'Settings (update)' &&
+    run_mac_install --skip-logins
+    assert_status 0 &&
+    assert_output "hasn't unpacked that update yet" &&
     assert_no_anomalies
 }
 
@@ -74,15 +84,16 @@ test_dry_run_changes_nothing_on_the_kindle() {
     assert_equal "$(snapshot "$KINDLE")" "$before" 'the Kindle changed during a dry run'
 }
 
-test_retired_folders_are_emptied_then_deleted() {
+test_retired_folders_are_deleted_when_koreader_starts() {
     mac_setup
     mkdir -p "$KINDLE/koreader/plugins/rakuyomi.koplugin/sub"
     echo x > "$KINDLE/koreader/plugins/rakuyomi.koplugin/sub/main.lua"
     echo x > "$KINDLE/koreader/plugins/rakuyomi.koplugin/_meta.lua"
     run_mac_install --skip-logins
     assert_status 0 &&
-    assert_missing "$KINDLE/koreader/plugins/rakuyomi.koplugin" &&
-    assert_no_anomalies
+    assert_no_anomalies &&
+    start_koreader "$KINDLE" &&
+    assert_missing "$KINDLE/koreader/plugins/rakuyomi.koplugin"
 }
 
 test_files_the_installer_leaves_alone_stay_as_they_are() {
@@ -94,17 +105,18 @@ test_files_the_installer_leaves_alone_stay_as_they_are() {
     echo covers > "$KINDLE/koreader/settings/bookinfo_cache.sqlite3"
     run_mac_install --skip-logins
     assert_status 0 &&
+    start_koreader "$KINDLE" &&
     assert_grep mine "$KINDLE/koreader/patches/2-my-own.lua" &&
     assert_grep book "$KINDLE/documents/book.epub" &&
     assert_grep covers "$KINDLE/koreader/settings/bookinfo_cache.sqlite3"
 }
 
-test_a_copy_that_never_arrived_fails_the_install() {
+test_an_archive_that_never_arrived_fails_the_install() {
     mac_setup
-    export FAKE_MTP_DROP=/koreader/patches
+    export FAKE_MTP_DROP=/koreader
     run_mac_install --skip-logins
     assert_status 1 &&
-    assert_output 'not copied: koreader/patches/2-sui-frontlight-min.lua'
+    assert_output 'not copied: koreader/kindle_ui_update.archive'
 }
 
 test_no_kindle_connected_fails() {

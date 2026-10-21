@@ -6,8 +6,11 @@
 #      local folder (the stage), with empty stand-ins for files it only looks
 #      for, skips or deletes,
 #   2. the installer runs on the stage as if it were the Kindle,
-#   3. Invoke-StagePush sends back only what the installer changed (new and
-#      changed files, new folders, deletions) and checks everything arrived.
+#   3. Invoke-StagePush packs what the installer changed (new and changed
+#      files, new folders, a list of what to delete) into one zip and sends
+#      it, with the patch that unpacks it (kindle/patches/1-kui-unpack.lua)
+#      the next time KOReader starts. Copying ~1,300 files one by one over
+#      MTP isn't reliable; two files are. It checks both arrived whole.
 #
 # A transport (tools/MtpShell.ps1) does the MTP part: a hashtable of
 # scriptblocks. Paths are relative to the Kindle's top folder with "/"
@@ -17,8 +20,8 @@
 #                    if the folder can't be read
 #   Get REL LOCAL    copy a file to LOCAL (may wait for GetDone)
 #   GetDone          finish the copies Get queued
-#   Apply PLAN STAGE run the steps of Get-StagePlan: rm (Type d: with all it
-#                    holds), mkdir (parents come first), put (from STAGE)
+#   Apply STEPS STAGE  run mkdir steps (parents first), then put steps
+#                    (replace or create the file from STAGE)
 #   Refresh          forget anything cached about the Kindle's files
 
 # Folders whose entries become empty stand-ins: the installer only checks
@@ -31,6 +34,11 @@ $StageFiles = @('koreader/crash.log', 'koreader/luajit', 'koreader/git-rev',
 # Folders copied in full: settings are read, merged and backed up. The cover
 # cache is left out, as in the backup: it is large and never changed.
 $StageTrees = @('koreader/settings')
+# The update archive and its delete list (names kindle/patches/1-kui-unpack.lua
+# looks for), and the patch itself, which must already be there to unpack it.
+$StageArchive = 'koreader/kindle_ui_update.archive'
+$StageDeleteList = 'kindle_ui_delete.txt'
+$StageUnpacker = 'koreader/patches/1-kui-unpack.lua'
 
 function Join-StageRel([string]$Rel, [string]$Name) {
     if ($Rel) { "$Rel/$Name" } else { $Name }
@@ -59,11 +67,9 @@ function Invoke-StagePull {
     New-Item -ItemType Directory -Force -Path $Stage | Out-Null
     $seen = @{}                    # path -> entry, for everything listed
     $expected = @{}                # path -> size, for every real copy
-    $listed = @{}                  # folders whose contents are all known
     $standinFiles = @{}            # empty stand-ins (not real copies)
     $list = {
         param($Rel)
-        $listed[$Rel] = $true
         foreach ($e in @(& $Transport.List $Rel)) {
             $path = Join-StageRel $Rel $e.Name
             $seen[$path] = $e
@@ -120,30 +126,16 @@ function Invoke-StagePull {
     [pscustomobject]@{
         Stage    = $Stage
         Manifest = Get-StageSnapshot $Stage
-        Listed   = $listed
         Standins = $standinFiles
+        # An archive from an earlier run that KOReader hasn't unpacked yet.
+        Pending  = [bool]($seen[$StageArchive] -and $seen[$StageArchive].Type -eq 'f')
         # Stand-ins written after this go back even when still empty.
         Pulled   = [datetime]::UtcNow
     }
 }
 
-# The folder on the Kindle that holds PATH and whose contents were never
-# read (a plugin or font folder: only its name was listed), or $null.
-function Get-StageUnit($State, [string]$Path) {
-    $p = $Path
-    while ($p.Contains('/')) {
-        $p = $p.Substring(0, $p.LastIndexOf('/'))
-        if ($State.Manifest[$p] -eq 'd') {
-            if ($State.Listed.ContainsKey($p)) { return $null }
-            return $p
-        }
-    }
-    $null
-}
-
-# The steps that bring the Kindle in line with the stage, in order:
-# deletions, new folders (parents first), then files. Each step's Unit is
-# from Get-StageUnit, for transports that replace such folders whole.
+# The changes in the stage since Invoke-StagePull, in order: deletions,
+# new folders (parents first), then new and changed files.
 function Get-StagePlan {
     param([Parameter(Mandatory)] $State)
     $was = $State.Manifest
@@ -154,12 +146,12 @@ function Get-StagePlan {
         if ($now.ContainsKey($path)) { continue }
         # Inside a folder that is deleted anyway.
         if ($gone -and $path.StartsWith("$gone/")) { continue }
-        $steps.Add([pscustomobject]@{ Op = 'rm'; Type = $was[$path]; Path = $path; Unit = $null })
+        $steps.Add([pscustomobject]@{ Op = 'rm'; Path = $path })
         if ($was[$path] -eq 'd') { $gone = $path } else { $gone = $null }
     }
     foreach ($path in @($now.Keys | Sort-Object)) {
         if ($now[$path] -eq 'd' -and -not $was.ContainsKey($path)) {
-            $steps.Add([pscustomobject]@{ Op = 'mkdir'; Type = 'd'; Path = $path; Unit = (Get-StageUnit $State $path) })
+            $steps.Add([pscustomobject]@{ Op = 'mkdir'; Path = $path })
         }
     }
     foreach ($path in @($now.Keys | Sort-Object)) {
@@ -169,22 +161,64 @@ function Get-StagePlan {
         $changed = -not $was.ContainsKey($path) -or $was[$path] -ne $now[$path] -or
             ($State.Standins.ContainsKey($path) -and
              (Get-Item -Force -LiteralPath (Get-StageLocal $State.Stage $path)).LastWriteTimeUtc -gt $State.Pulled)
-        if ($changed) { $steps.Add([pscustomobject]@{ Op = 'put'; Type = 'f'; Path = $path; Unit = (Get-StageUnit $State $path) }) }
+        if ($changed) { $steps.Add([pscustomobject]@{ Op = 'put'; Path = $path }) }
     }
     $steps.ToArray()
 }
 
-# Sends the changes to the Kindle and checks they all arrived. Returns the
-# counts; throws with the list of what didn't make it.
+# Packs PLAN into the stage's update archive (a zip, the delete list first)
+# and returns what goes over MTP: the unpack patch (with any new folders it
+# needs) when it changed, then the archive when there is one.
+function Compress-StagePlan {
+    param([Parameter(Mandatory)] $State, [AllowEmptyCollection()] [object[]]$Plan)
+    $send = New-Object System.Collections.Generic.List[object]
+    foreach ($s in $Plan) {
+        if (($s.Op -eq 'mkdir' -and $StageUnpacker.StartsWith("$($s.Path)/")) -or
+            ($s.Op -eq 'put' -and $s.Path -eq $StageUnpacker)) { $send.Add($s) }
+    }
+    $removed = @($Plan | Where-Object Op -eq 'rm' | ForEach-Object Path)
+    $packed = @($Plan | Where-Object { $_.Op -ne 'rm' -and $_.Path -ne $StageUnpacker })
+    if ($removed.Count + $packed.Count -eq 0) { return $send.ToArray() }
+
+    Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
+    $zipPath = Get-StageLocal $State.Stage $StageArchive
+    Remove-Item -LiteralPath $zipPath -Force -ErrorAction SilentlyContinue
+    $zip = [System.IO.Compression.ZipFile]::Open($zipPath, [System.IO.Compression.ZipArchiveMode]::Create)
+    try {
+        if ($removed.Count -gt 0) {
+            $writer = New-Object System.IO.StreamWriter($zip.CreateEntry($StageDeleteList).Open())
+            try { $writer.Write(($removed -join "`n") + "`n") } finally { $writer.Dispose() }
+        }
+        foreach ($s in $packed) {
+            if ($s.Op -eq 'mkdir') {
+                $null = $zip.CreateEntry("$($s.Path)/")
+            } else {
+                # Stored, not compressed: unpacking then needs nothing beyond
+                # libarchive itself on the Kindle (like the plain tar of install.sh).
+                $null = [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
+                    $zip, (Get-StageLocal $State.Stage $s.Path), $s.Path,
+                    [System.IO.Compression.CompressionLevel]::NoCompression)
+            }
+        }
+    } finally { $zip.Dispose() }
+    $send.Add([pscustomobject]@{ Op = 'put'; Path = $StageArchive })
+    $send.ToArray()
+}
+
+# Sends the changes to the Kindle and checks they arrived. Returns the counts
+# of what was packed; throws with the list of what didn't make it.
 function Invoke-StagePush {
     param([Parameter(Mandatory)] [hashtable]$Transport, [Parameter(Mandatory)] $State)
     $plan = @(Get-StagePlan -State $State)
-    if ($plan.Count -gt 0) { & $Transport.Apply $plan $State.Stage }
-    & $Transport.Refresh
+    $send = @(Compress-StagePlan -State $State -Plan $plan)
+    if ($send.Count -gt 0) {
+        & $Transport.Apply $send $State.Stage
+        & $Transport.Refresh
+    }
 
-    # Fresh listings of every folder the plan touched.
+    # Fresh listings of every folder the sending touched.
     $listed = @{}
-    foreach ($s in $plan) {
+    foreach ($s in $send) {
         $parent = if ($s.Path.Contains('/')) { $s.Path.Substring(0, $s.Path.LastIndexOf('/')) } else { '' }
         if ($listed.ContainsKey($parent)) { continue }
         $entries = @{}
@@ -192,15 +226,13 @@ function Invoke-StagePush {
         catch { Write-Verbose "Couldn't list ${parent}: $_" }   # its steps are reported below
         $listed[$parent] = $entries
     }
-    $bad = @(foreach ($s in $plan) {
+    $bad = @(foreach ($s in $send) {
         $parent = if ($s.Path.Contains('/')) { $s.Path.Substring(0, $s.Path.LastIndexOf('/')) } else { '' }
         $e = $listed[$parent][($s.Path -split '/')[-1]]
-        switch ($s.Op) {
-            'put'   { $size = (Get-Item -Force -LiteralPath (Get-StageLocal $State.Stage $s.Path)).Length
-                      if (-not $e -or $e.Type -ne 'f' -or $e.Size -ne $size) { "not copied: $($s.Path)" } }
-            'mkdir' { if (-not $e -or $e.Type -ne 'd') { "folder not created: $($s.Path)" } }
-            'rm'    { if ($e) { "not deleted: $($s.Path)" } }
-        }
+        if ($s.Op -eq 'put') {
+            $size = (Get-Item -Force -LiteralPath (Get-StageLocal $State.Stage $s.Path)).Length
+            if (-not $e -or $e.Type -ne 'f' -or $e.Size -ne $size) { "not copied: $($s.Path)" }
+        } elseif (-not $e -or $e.Type -ne 'd') { "folder not created: $($s.Path)" }
     })
     if ($bad.Count -gt 0) { throw "Not everything reached the Kindle:`n  $($bad -join "`n  ")" }
     [pscustomobject]@{

@@ -89,31 +89,21 @@ mtp_get_done() {
 mtp_refresh() { rm -f "$MTP_WORK/$LIBMTP_TREE"; }
 
 # mtp_apply PLAN, in connections the device can follow:
-#   1. deletions: what was retired (folders emptied first, deepest first) and
-#      the old copy of every file to be sent, as sending never replaces;
+#   1. the old copy of every file to be sent, as sending never replaces;
 #   2. new folders, one depth per connection, as mtp-connect looks parents up
 #      in the folder list it read when connecting;
 #   3. the files.
 mtp_apply() {
-    local op a b path depth max
+    local op a b depth max
     local -a args=()
     _libmtp_tree || return 1
-    while IFS=$TAB read -r op a b; do
-        case "$op" in
-            rm)  if [ "$a" = d ]; then
-                     awk -F'\t' -v p="$b" 'index($3, p "/") == 1 || $3 == p { print $1 "\t" $3 }' "$MTP_WORK/$LIBMTP_TREE" |
-                         LC_ALL=C sort -t "$TAB" -k1,1r -k2,2r | cut -f2 > "$MTP_WORK/libmtp.rm"
-                     while IFS= read -r path; do args+=(--delete "/$path"); done < "$MTP_WORK/libmtp.rm"
-                 else
-                     args+=(--delete "/$b")
-                 fi ;;
-            put) _libmtp_has f "$a" && args+=(--delete "/$a") ;;
-        esac
+    while IFS=$TAB read -r op a; do
+        [ "$op" = put ] && _libmtp_has f "$a" && args+=(--delete "/$a")
     done < "$1"
     _libmtp_run "${args[@]}"
 
     # Folders that aren't there yet, by depth.
-    while IFS=$TAB read -r op a b; do
+    while IFS=$TAB read -r op a; do
         [ "$op" = mkdir ] || continue
         _libmtp_has d "$a" && continue
         depth=$(printf '%s' "$a" | tr -cd / | wc -c | tr -d ' ')
@@ -129,7 +119,7 @@ mtp_apply() {
     done
 
     args=()
-    while IFS=$TAB read -r op a b; do
+    while IFS=$TAB read -r op a; do
         [ "$op" = put ] || continue
         _libmtp_safe "$a" || return 1
         b=/$a; b=${b%/*}
