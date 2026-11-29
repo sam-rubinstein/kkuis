@@ -70,6 +70,8 @@ Settings files are backed up to `Backups/` before every change.
   actions, manga filing and next chapter, clean up, frontlight and warm light
   Min buttons, top swipe always opens quick settings…). The warm light row shows on Kindles that have
   one; the installer prints `Warm light: yes` for them.
+  Swipe down from either top corner to open Quick Actions. Side swipes that
+  start below the top menu area keep their assigned light controls.
 - `kindle/fonts/`, `kindle/icons/`, `kindle/screensavers/`: UI assets.
 - `kindle/autostart/`: optional KOReader start on boot.
 - `server/unraid/`: Suwayomi server template.
