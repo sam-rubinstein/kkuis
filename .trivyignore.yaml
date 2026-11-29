@@ -1,0 +1,6 @@
+# Findings Trivy may skip, each limited to the files listed.
+secrets:
+  # A public quotation attribution, not personal data.
+  - id: personal-2
+    paths:
+      - "kindle/plugins/simpleui.koplugin/modules/quotes.lua"

@@ -1,0 +1,10 @@
+# Trivy reads the YAML ignore file only when told to.
+ignorefile: .trivyignore.yaml
+
+scan:
+  # Git-ignored local data (Kindle settings backups, saved server
+  # addresses): it holds personal details on purpose and is never pushed.
+  skip-dirs:
+    - Backups
+  skip-files:
+    - "**/*.local"
