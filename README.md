@@ -59,6 +59,24 @@ files in `kindle/fonts/fs_me/` and add `-UseFsMe` (PowerShell) or `--fs-me`
 local and are copied to the Kindle only when the option is used.
 Settings files are backed up to `Backups/` before every change.
 
+### Or install from the Kindle itself (no computer)
+
+On a Kindle with the newer jailbreak (it has KPM: `;kpm` commands work in
+the home screen search bar), with KOReader installed and Wi-Fi on:
+
+1. Type each line into the home screen search bar and press Enter:
+   `;kpm add-repo https://sam-rubinstein.github.io/kindle-koreader-ui-setup/kpm/manifest.json`,
+   then `;kpm update`, then `;kpm install kindle_ui`.
+2. Tap **kindle_ui** in the library. It downloads the newest version and sets
+   everything up on its own: KOReader opens and closes once, then opens with
+   the new home screen. Progress shows at the top of the screen.
+
+Tap **kindle_ui** again any time to update. Nothing is asked: server
+addresses and logins already on the Kindle are kept. On a new Kindle, enter
+them in KOReader's menu: Search > Shelfmark > Server, and
+Search > Suwayomi (manga) > Server. A log is kept in
+`kindle_ui/install.log`; settings backups in `kindle_ui/app/Backups/`.
+
 ## Layout
 
 - `install.ps1`, `install.sh`: the installers (same steps).
@@ -74,6 +92,10 @@ Settings files are backed up to `Backups/` before every change.
   start below the top menu area keep their assigned light controls.
 - `kindle/fonts/`, `kindle/icons/`, `kindle/screensavers/`: UI assets.
 - `kindle/autostart/`: optional KOReader start on boot.
+- `kpm/kindle_ui/`: the KPM package for installing from the Kindle;
+  `tools/on_kindle.sh` is what it runs. `tools/build_kpm_repo.sh` and
+  `tools/make_release.sh` build the KPM repository (GitHub Pages) and the
+  release zip (pushing a `v*` tag publishes it).
 - `server/unraid/`: Suwayomi server template.
 - `tools/`: settings helper, SSH helper, and bundled Windows Lua.
 - `tests/`: installer tests on a fake Kindle folder. Run `tests/run.sh`.
