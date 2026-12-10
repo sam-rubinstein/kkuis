@@ -11,6 +11,9 @@ local HS = "simpleui_hs_"
 
 local set = {
     simpleui_enabled = true,
+    -- Skip Simple UI's welcome screens: this setup replaces what they choose,
+    -- and the installer on the Kindle closes KOReader while they'd be shown.
+    simpleui_onboarding_done = true,
 
     -- ── Home screen layout ──────────────────────────────────────────────
     simpleui_layout = { pages = {

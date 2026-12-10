@@ -118,6 +118,13 @@ EOF
     done
 }
 
+test_simple_ui_welcome_screens_are_marked_done() {
+    simpleui_started "$KINDLE"
+    run_install --drive "$KINDLE" --skip-logins
+    assert_status 0 &&
+    assert_equal "$(setting "$KINDLE/koreader/settings/simpleui/sui_settings.lua" simpleui_onboarding_done)" true 'welcome screens done'
+}
+
 test_settings_are_backed_up_before_changes() {
     simpleui_started "$KINDLE"
     echo 'return { mine = true }' > "$KINDLE/koreader/settings.reader.lua"
