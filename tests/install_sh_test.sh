@@ -78,6 +78,35 @@ test_second_run_applies_settings() {
     assert_grep simpleui_layout "$KINDLE/koreader/settings/simpleui/sui_settings.lua"
 }
 
+# What the settings pass writes with LUA set to the given Lua, on a copy of
+# the fake Kindle in DIR (numbers of every kind in the existing settings).
+settings_with_lua() {
+    local lua=$1 dir=$2
+    rm -rf "$dir" && cp -R "$KINDLE" "$dir"
+    # shellcheck disable=SC2034 # OUT and STATUS are read by the assert_* helpers
+    OUT=$(cd "$REPO" && LUA=$lua ./install.sh --drive "$dir" --skip-logins 2>&1 </dev/null)
+    STATUS=$?
+    rm -f "$dir/koreader/settings/kindle_ui_installed.txt" # has the time of the run
+}
+
+test_settings_are_the_same_with_luajit_and_lua_5_1() {
+    simpleui_started "$KINDLE"
+    cat > "$KINDLE/koreader/settings.reader.lua" <<'EOF'
+return { mine = { whole = 3.0, big = 1e15, part = 0.85, below = -2, list = { 1, 2.5 } } }
+EOF
+    local lua reference
+    reference=$(find_lua)
+    settings_with_lua "$reference" "$WORK/reference"
+    assert_status 0 || return 1
+    for lua in luajit lua5.1; do
+        command -v "$lua" >/dev/null 2>&1 || { fail_test "$lua is needed for this test"; return 1; }
+        settings_with_lua "$lua" "$WORK/$lua"
+        assert_status 0 || return 1
+        diff -r "$WORK/reference/koreader" "$WORK/$lua/koreader" >&2 ||
+            { fail_test "settings written with $lua differ from $reference"; return 1; }
+    done
+}
+
 test_settings_are_backed_up_before_changes() {
     simpleui_started "$KINDLE"
     echo 'return { mine = true }' > "$KINDLE/koreader/settings.reader.lua"

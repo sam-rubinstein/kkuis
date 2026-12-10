@@ -21,7 +21,7 @@
 # Logins go straight onto the Kindle and are not stored on this computer.
 # Leave a username empty to keep the login the Kindle already has.
 #
-# Needs Lua 5.3 or newer (lua5.4 from your package manager, or Homebrew's lua).
+# Needs Lua 5.1 or newer, or LuaJIT (lua5.4 from your package manager, or Homebrew's lua).
 # On Windows the bundled tools/lua/lua55.exe is used. Set LUA=/path/to/lua to pick one.
 #
 # Usage: ./install.sh [--drive PATH] [--dry-run] [--scale N] [--fs-me]
@@ -106,15 +106,15 @@ find_lua() {
         MINGW*|MSYS*|CYGWIN*)
             if [ -x "$ROOT/tools/lua/lua55.exe" ]; then echo "$ROOT/tools/lua/lua55.exe"; return; fi ;;
     esac
-    for l in lua5.5 lua55 lua5.4 lua54 lua5.3 lua53 lua; do
+    for l in lua5.5 lua55 lua5.4 lua54 lua5.3 lua53 lua luajit lua5.1 lua51; do
         if command -v "$l" >/dev/null 2>&1; then echo "$l"; return; fi
     done
 }
 
 LUA_BIN=$(find_lua)
-[ -n "$LUA_BIN" ] || fail "Lua 5.3 or newer is needed (e.g. 'brew install lua' or 'sudo apt install lua5.4')."
-"$LUA_BIN" -e 'assert(math.type, "Lua 5.3+ needed")' >/dev/null 2>&1 ||
-    fail "$LUA_BIN is too old: Lua 5.3 or newer is needed. Set LUA=/path/to/lua."
+[ -n "$LUA_BIN" ] || fail "Lua is needed (e.g. 'brew install lua' or 'sudo apt install lua5.4')."
+"$LUA_BIN" -e 'assert(_VERSION:match("^Lua 5%.[1-9]"), "Lua 5.1+ needed")' >/dev/null 2>&1 ||
+    fail "$LUA_BIN can't be used: Lua 5.1 or newer, or LuaJIT, is needed. Set LUA=/path/to/lua."
 [ -f "$APPLY" ] || fail "Missing $APPLY"
 
 # Windows-native Lua wants Windows paths.
