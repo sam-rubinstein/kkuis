@@ -57,9 +57,17 @@ simpleui_started() {
     echo 'return {}' > "$1/koreader/settings/simpleui/sui_settings.lua"
 }
 
+# installer ARGS...: runs install.sh from the project copy. KUI_SHELL picks the
+# shell (default: its #! line), e.g. "busybox sh"; KUI_BIN is a folder put
+# first on PATH, e.g. one with only busybox's commands, as on a Kindle.
+installer() {
+    # shellcheck disable=SC2086 # KUI_SHELL is a command with arguments
+    (cd "$REPO" && PATH="${KUI_BIN:+$KUI_BIN:}$PATH" $KUI_SHELL ./install.sh "$@" 2>&1 </dev/null)
+}
+
 # run_install ARGS...: runs install.sh, output in $OUT, exit code in $STATUS.
 run_install() {
-    OUT=$(cd "$REPO" && ./install.sh "$@" 2>&1 </dev/null)
+    OUT=$(installer "$@")
     STATUS=$?
 }
 
