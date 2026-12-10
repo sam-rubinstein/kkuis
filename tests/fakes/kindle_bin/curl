@@ -1,0 +1,10 @@
+#!/bin/sh
+# Fake curl ... -o FILE URL: "downloads" $FAKE_ZIP, or fails like an HTTP
+# error when FAKE_CURL_FAIL is set.
+out='' url=''
+while [ $# -gt 0 ]; do
+    case "$1" in -o) out=$2; shift 2 ;; -*) shift ;; *) url=$1; shift ;; esac
+done
+echo "curl $url" >> "$FAKE_STATE/events"
+[ -z "${FAKE_CURL_FAIL:-}" ] || { echo 'curl: (22) The requested URL returned error: 404' >&2; exit 22; }
+cp "$FAKE_ZIP" "$out"

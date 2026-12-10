@@ -1,0 +1,6 @@
+#!/bin/sh
+# Fake pkill -SIGNAL -f PATTERN: stops the fake KOReader. With
+# FAKE_IGNORE_TERM set it only stops on -KILL.
+echo "pkill $1" >> "$FAKE_STATE/events"
+if [ "$1" = -KILL ] || [ -z "${FAKE_IGNORE_TERM:-}" ]; then rm -f "$FAKE_STATE/koreader_running"; fi
+exit 0
