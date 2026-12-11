@@ -65,7 +65,7 @@ On a Kindle with the newer jailbreak (it has KPM: `;kpm` commands work in
 the home screen search bar), with KOReader installed and Wi-Fi on:
 
 1. Type each line into the home screen search bar and press Enter:
-   `;kpm add-repo https://sam-rubinstein.github.io/kindle-koreader-ui-setup/kpm/manifest.json`,
+   `;kpm add-repo https://sam-rubinstein.github.io/kkuis/kpm/manifest.json`,
    then `;kpm update`, then `;kpm install kindle_ui`.
 2. Tap **kindle_ui** in the library. It downloads the newest version and sets
    everything up on its own: KOReader opens and closes once, then opens with

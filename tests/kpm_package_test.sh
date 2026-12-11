@@ -67,7 +67,7 @@ test_launch_downloads_the_release_and_starts_the_install() {
     release_zip 1
     in_package launch.sh
     assert_status 0 &&
-    assert_grep 'releases/latest/download/kindle_ui.zip' "$FAKE_STATE/events" &&
+    assert_grep 'https://github.com/sam-rubinstein/kkuis/releases/latest/download/kindle_ui.zip' "$FAKE_STATE/events" &&
     assert_equal "$(cat "$(APP)/version.txt")" 1 'unpacked release' &&
     started 1 &&
     assert_grep "^setsid sh $(APP)/tools/on_kindle.sh" "$FAKE_STATE/events"
