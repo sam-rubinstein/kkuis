@@ -1,7 +1,7 @@
 name: KPM repository
 
 # Publishes the KPM repository (tools/build_kpm_repo.sh) on GitHub Pages, at
-# https://sam-rubinstein.github.io/kindle-koreader-ui-setup/kpm/manifest.json.
+# https://sam-rubinstein.github.io/kkuis/kpm/manifest.json.
 # Needs Settings > Pages > Source: GitHub Actions.
 on:
   push:

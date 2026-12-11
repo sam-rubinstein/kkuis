@@ -3,7 +3,7 @@
 # newest kindle_ui release into /mnt/us/kindle_ui/app and starts installing
 # it (tools/on_kindle.sh, which shows its progress on the screen). A failed
 # download leaves the release already there as it was.
-URL=${KUI_URL:-https://github.com/sam-rubinstein/kindle-koreader-ui-setup/releases/latest/download/kindle_ui.zip}
+URL=${KUI_URL:-https://github.com/sam-rubinstein/kkuis/releases/latest/download/kindle_ui.zip}
 DIR=${KUI_TOP:-/mnt/us}/kindle_ui
 APP=$DIR/app
 NEW=$DIR/app.new

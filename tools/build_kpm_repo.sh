@@ -1,7 +1,7 @@
 #!/bin/sh
 # build_kpm_repo.sh OUTDIR: builds the KPM repository that GitHub Pages
 # serves, so a Kindle can add it with
-#   ;kpm add-repo https://sam-rubinstein.github.io/kindle-koreader-ui-setup/kpm/manifest.json
+#   ;kpm add-repo https://sam-rubinstein.github.io/kkuis/kpm/manifest.json
 # OUTDIR/kpm/manifest.json is the repository manifest (manifest_version 2);
 # OUTDIR/kpm/packages/kindle_ui/ holds the kindle_ui package (kpm/kindle_ui)
 # as a .kpkg: a gzip tar with the package's files at its top. Only files
