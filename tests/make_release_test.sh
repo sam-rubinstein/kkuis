@@ -23,6 +23,7 @@ test_zip_has_what_installing_on_the_kindle_needs() {
     assert_in_zip README.md &&
     assert_in_zip recipes/simpleui.lua &&
     assert_in_zip tools/apply_settings.lua &&
+    assert_in_zip tools/on_kindle.sh &&
     assert_in_zip kindle/plugins/simpleui.koplugin/main.lua &&
     assert_in_zip kindle/patches/1-kui-unpack.lua &&
     assert_in_zip kindle/autostart/emergency.sh

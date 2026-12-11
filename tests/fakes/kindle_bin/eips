@@ -1,0 +1,4 @@
+#!/bin/sh
+# Fake eips COL ROW TEXT: records what would be on the Kindle's screen.
+shift 2
+echo "$*" >> "$FAKE_STATE/screen"

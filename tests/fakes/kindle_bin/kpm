@@ -1,0 +1,14 @@
+#!/bin/sh
+# Fake KPM. "kpm launch koreader ..." starts a fake KOReader: it marks itself
+# running and, as a real first start does, writes crash.log and Simple UI's
+# settings (FAKE_SUI=none: Simple UI never gets that far). Every call is
+# recorded in $FAKE_STATE/events.
+echo "kpm $*" >> "$FAKE_STATE/events"
+[ "$1 $2" = "launch koreader" ] || exit 0
+: > "$FAKE_STATE/koreader_running"
+ko=$KUI_TOP/koreader
+[ -f "$ko/crash.log" ] || cp "$FAKE_STATE/crash.log" "$ko/crash.log"
+if [ "${FAKE_SUI:-}" != none ] && [ ! -f "$ko/settings/simpleui/sui_settings.lua" ]; then
+    mkdir -p "$ko/settings/simpleui"
+    echo 'return { simpleui_settings_migrated_v2 = true }' > "$ko/settings/simpleui/sui_settings.lua"
+fi

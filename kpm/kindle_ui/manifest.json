@@ -1,0 +1,10 @@
+{
+  "manifest_version": 2,
+  "id": "kindle_ui",
+  "name": "kindle_ui",
+  "author": "sam-rubinstein",
+  "description": "Sets up KOReader on this Kindle (home screen, fonts, plugins, settings). Tap kindle_ui in the library to install or update to the newest release.",
+  "version": [1, 0, 0],
+  "dependencies": [],
+  "supported_platforms": null
+}

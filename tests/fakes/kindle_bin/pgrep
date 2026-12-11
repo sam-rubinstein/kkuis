@@ -1,0 +1,3 @@
+#!/bin/sh
+# Fake pgrep: finds the fake KOReader while it runs.
+[ -f "$FAKE_STATE/koreader_running" ]

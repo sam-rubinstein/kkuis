@@ -1,0 +1,3 @@
+#!/bin/sh
+# Fake setsid: records the command it would start in its own session.
+echo "setsid $*" >> "$FAKE_STATE/events"
