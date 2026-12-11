@@ -78,7 +78,8 @@ while [ $# -gt 0 ]; do
 done
 
 if [ -t 1 ]; then
-    C_STEP=$'\033[36m'; C_WARN=$'\033[33m'; C_FAIL=$'\033[31m'; C_OK=$'\033[32m'; C_DRY=$'\033[35m'; C_END=$'\033[0m'
+    ESC=$(printf '\033')   # printf, not bash's dollar-quoting: the Kindle's busybox sh may lack it
+    C_STEP="${ESC}[36m"; C_WARN="${ESC}[33m"; C_FAIL="${ESC}[31m"; C_OK="${ESC}[32m"; C_DRY="${ESC}[35m"; C_END="${ESC}[0m"
 else
     C_STEP=; C_WARN=; C_FAIL=; C_OK=; C_DRY=; C_END=
 fi

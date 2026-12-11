@@ -20,6 +20,17 @@ test_first_run_copies_files_and_asks_to_start_koreader() {
     assert_missing "$KINDLE/koreader/settings/kindle_ui_installed.txt"
 }
 
+test_colours_work_on_a_terminal_in_a_posix_shell() {
+    # On a terminal (SSH on a Kindle) the output is coloured; busybox sh, the
+    # Kindle's only shell, need not understand bash's $'...' quoting.
+    command -v script >/dev/null 2>&1 || { fail_test 'script (util-linux) is needed'; return 1; }
+    local shell=${KUI_SHELL:-dash}
+    OUT=$(cd "$REPO" && PATH="${KUI_BIN:+$KUI_BIN:}$PATH" \
+        script -qc "$shell ./install.sh --drive '$KINDLE' --skip-logins --dry-run" /dev/null </dev/null 2>&1)
+    assert_output "$(printf '\033[36m== ')" &&
+    assert_no_output '\033'
+}
+
 test_reports_warm_light_on_models_that_have_it() {
     make_kindle "$KINDLE" KindlePaperWhite6
     run_install --drive "$KINDLE" --skip-logins --dry-run
@@ -84,7 +95,7 @@ settings_with_lua() {
     local lua=$1 dir=$2
     rm -rf "$dir" && cp -R "$KINDLE" "$dir"
     # shellcheck disable=SC2034 # OUT and STATUS are read by the assert_* helpers
-    OUT=$(cd "$REPO" && LUA=$lua ./install.sh --drive "$dir" --skip-logins 2>&1 </dev/null)
+    OUT=$(LUA=$lua installer --drive "$dir" --skip-logins)
     STATUS=$?
     rm -f "$dir/koreader/settings/kindle_ui_installed.txt" # has the time of the run
 }
