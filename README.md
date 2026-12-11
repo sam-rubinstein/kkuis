@@ -22,7 +22,7 @@ other OPDS catalog or sync server you set up yourself stays.
 ## Requirements
 
 - Kindle: jailbroken, KOReader installed and started once.
-- PC: Windows PowerShell (`install.ps1`, bundled Lua), or bash with Lua 5.3+
+- PC: Windows PowerShell (`install.ps1`, bundled Lua), or bash with Lua 5.1+ or LuaJIT
   (`install.sh`, macOS/Linux/Git Bash).
 - Server: Shelfmark, Suwayomi-Server with Byparr. An Unraid
   template for Suwayomi is in `server/unraid/`.

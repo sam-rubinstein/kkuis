@@ -3,8 +3,9 @@
 -- KOReader's font dirs (koreader/fonts/*, /mnt/us/fonts).
 
 local UI_FONT = ui_font == "fsme" and "FS Me-Regular.otf" or "InclusiveSans-Regular.otf"
-local MEM_ICON = "\xee\xa9\x9a"  -- U+EA5A codicon chip, same glyph as Simple UI's status bar
-local HDD_ICON = "\xef\x82\xa0"  -- nf-fa-hdd_o
+-- Decimal escapes (not \x..): the Kindle's own Lua 5.1 reads only these.
+local MEM_ICON = "\238\169\154"  -- U+EA5A codicon chip, same glyph as Simple UI's status bar
+local HDD_ICON = "\239\130\160"  -- nf-fa-hdd_o
 
 -- Colors are stored as { grey = byte }; the menu's "% black on screen" maps to
 -- byte = 255 - pct * 2.55 (day mode).
@@ -95,7 +96,7 @@ return {
                 alignment = "left",
             },
             description = {
-                template = "[if:rating]%rating \xC2\xB7 [/if]%description",
+                template = "[if:rating]%rating \194\183 [/if]%description",
                 font_face = UI_FONT, font_size = 14, bold = false, alignment = "left",
             },
             progress = {
